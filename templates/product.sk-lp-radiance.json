@@ -502,7 +502,7 @@
           "type": "spec",
           "settings": {
             "label": "Sertifisering",
-            "value": "CE, RoHS, FDA (510(k))"
+            "value": "CE, RoHS"
           }
         },
         "spec_6": {
