@@ -24,6 +24,12 @@
     feilmelding: da står teksten som i kilden. Gjøres her, ikke i artikkelen, av
     samme grunn som over: innholdet synkes inn og ville blitt overskrevet.
 
+  - Black Week (30.11.2026): innlegget om Dr. Dennis Gross lovet at prisen
+    på Radiance Face gikk opp etter 30. november. Prisen blir stående, så de
+    tre formuleringene fjernes her (tabellcelle, kjøpsråd, FAQ-svar – det
+    siste treffer også FAQPage-schemaet i innlegget, så de to er like).
+    Rettes teksten i kildesystemet, slutter reglene å treffe og kan slettes.
+
   Bruk: {%- render 'sk-article-body', html: article.content -%}
   Kan fanges med capture når innholdet skal bearbeides videre.
 {%- endcomment -%}
@@ -47,6 +53,10 @@
   assign sab_html = sab_html | replace: 'velge en LED-maske <em>primært</em>', 'velge en <a href="https://www.skinora.no/">LED-maske</a> <em>primært</em>'
   assign sab_html = sab_html | replace: 'lys fra en <a href="https://www.skinora.no/products/skinora-radiance-face">LED-maske</a> kan bidra', 'lys fra en <a href="https://www.skinora.no/">LED-maske</a> kan bidra'
   assign sab_html = sab_html | replace: 'Skinora Radiance Face er en <a href="https://www.skinora.no/products/skinora-radiance-face">LED-maske</a> i myk, matt silikon', '<a href="https://www.skinora.no/products/skinora-radiance-face">Skinora Radiance Face</a> er en LED-maske i myk, matt silikon'
+
+  assign sab_html = sab_html | replace: '<td>3 690 kr (Black Week til 30.11, deretter 5 690 kr)</td>', '<td>3 690 kr</td>'
+  assign sab_html = sab_html | replace: ' og er den rimeligste av dem under Black Week.', ' og er den rimeligste av dem.'
+  assign sab_html = sab_html | replace: 'Skinora Radiance Face koster 3 690 kr til 30. november, deretter 5 690 kr.', 'Skinora Radiance Face koster 3 690 kr.'
 
   assign sab_blocked = 'alvaskin,alva-skin,shark,iviskin,omnilux,currentbody' | split: ','
   if sab_html contains '<a '
