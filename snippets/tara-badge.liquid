@@ -1,18 +1,20 @@
 {%- comment -%}
-  tara-badge — TARA Pro Age-nominasjonsmerke (KUN Radiance Face)
+  tara-badge — TARA Pro Age-vinnermerke (KUN Radiance Face)
   ----------------------------------------------------------------
-  Rendrer bare når bryteren i Temainnstillinger → TARA-nominasjon er på, bildet
+  Rendrer bare når bryteren i Temainnstillinger → TARA Pro Age er på, bildet
   er satt OG produktet er Radiance Face. Handle-sjekken ligger her, ikke hos
   kallerne, så merket ikke kan havne på Clear, Neck eller andre produkter selv
   om en seksjon gjenbrukes.
 
-  Merket brukes uendret slik TARA leverte det. Aldri «vinner» eller «kåret»:
-  alt-teksten og merket sier nominert.
+  Merket brukes uendret slik TARA leverte det. Fra 30.11.2026 er det
+  vinnermerket («Favoritter 2026 vinner»); før det sto nominasjonsmerket her.
+  Alt-teksten følger merket.
 
   Parametre:
     product : produktobjekt (påkrevd – uten det rendres ingenting)
-    variant : 'product' (standard, ved tittel/pris) | 'hero' (LP-hero) | 'card'
-              (hjørnet av produktkortbildet; aldri lenket, kortet er en lenke)
+    variant : 'product' (standard, ved tittel/pris) | 'hero' (LP-hero) | 'home'
+              (forsidens hero, sk-dynamic-banner) | 'card' (hjørnet av
+              produktkortbildet; aldri lenket, kortet er en lenke)
     eager   : true når merket ligger over brettekanten (ellers loading="lazy")
 
   CSS: assets/tara-badge.css, lastet fra theme.liquid kun når merket er på.
@@ -25,7 +27,7 @@
   endif
   assign tb_variant = variant | default: 'product'
   assign tb_url = settings.tara_badge_url | strip
-  assign tb_alt = 'Nominert til TARA Pro Age-favoritter 2026'
+  assign tb_alt = 'Vinner av TARA Pro Age-favoritter 2026'
   assign tb_loading = 'lazy'
   if eager
     assign tb_loading = 'eager'

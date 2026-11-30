@@ -977,6 +977,8 @@
 
 <section class="sk-dynamic-banner sk-dynamic-banner--cta-{{ section.settings.sk_banner_cta_position_mobile }}{% if kampanje %} sk-dynamic-banner--kampanje{% endif %}{% if section.settings.sk_banner_dark %} sk-dynamic-banner--dark{% endif %}">
   <h1 class="visually-hidden">Skinora® Norge – LED-maske for anti-aging, glød og problemhud</h1>
+  {%- comment -%} TARA Pro Age-vinnermerket (gjelder Radiance Face) – se snippets/tara-badge.liquid {%- endcomment -%}
+  {%- render 'tara-badge', product: all_products['skinora-radiance-face'], variant: 'home', eager: true -%}
   <div class="page-width">
     <div class="sk-dynamic-banner__container">
       <div class="sk-dynamic-banner__content">

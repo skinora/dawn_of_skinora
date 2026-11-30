@@ -1853,16 +1853,16 @@
     ]
   },
   {
-    "name": "TARA-nominasjon",
+    "name": "TARA Pro Age",
     "settings": [
       {
         "type": "paragraph",
-        "content": "Merket for nominasjonen til TARA Pro Age-favoritter 2026. Gjelder KUN Skinora Radiance Face: det vises bare på Radiance-produktsiden, Radiance-landingssidene og i Radiance-kortet i lister, uansett hva som er valgt her. Bruk merket nøyaktig slik TARA leverte det, og skriv aldri «vinner» eller «kåret» – merket sier nominert."
+        "content": "Vinnermerket fra TARA Pro Age-favoritter 2026. Gjelder KUN Skinora Radiance Face: det vises på forsidens hero, Radiance-produktsiden, Radiance-landingssidene og i Radiance-kortet i lister, uansett hva som er valgt her. Bruk merket nøyaktig slik TARA leverte det."
       },
       {
         "type": "checkbox",
         "id": "tara_badge_enabled",
-        "label": "Vis TARA-nominasjonsmerke",
+        "label": "Vis TARA-merket",
         "default": false
       },
       {

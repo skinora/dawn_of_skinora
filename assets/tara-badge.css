@@ -32,6 +32,15 @@
   z-index: 3;
 }
 
+/* På forsidens hero (sk-dynamic-banner): samme hjørneplassering som i
+   LP-heroen. Seksjonen er position: relative. */
+.tara-badge--home {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 3;
+}
+
 /* Lite merke i hjørnet av produktkortbildet */
 .tara-badge--card {
   position: absolute;
@@ -78,6 +87,12 @@
   }
 
   .tara-badge--hero {
+    width: var(--tara-w-lg);
+  }
+
+  .tara-badge--home {
+    top: var(--space-6);
+    right: var(--space-6);
     width: var(--tara-w-lg);
   }
 }
