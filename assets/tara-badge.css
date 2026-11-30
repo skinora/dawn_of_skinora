@@ -41,6 +41,18 @@
   z-index: 3;
 }
 
+/* Mobil (heroens eget brekkpunkt): teksten ligger øverst i full bredde, så
+   hjørnet øverst til høyre dekket overskriften. Merket står nede til venstre
+   i bildet i stedet. */
+@media (max-width: 700px) {
+  .tara-badge--home {
+    top: auto;
+    right: auto;
+    bottom: var(--space-4);
+    left: var(--space-4);
+  }
+}
+
 /* Lite merke i hjørnet av produktkortbildet */
 .tara-badge--card {
   position: absolute;
