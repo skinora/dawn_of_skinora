@@ -61,6 +61,17 @@
   --btn-focus-ring: 0 0 0 3px rgba(48, 39, 62, 0.25);
 }
 
+/* Utenfor landingssidene (des. 2026): knappene står i vanlig setningsform uten
+   sperring. Versaler med sperring var det sterkeste enkeltsignalet på at
+   siden var av eldre dato. Landingssidene (malene sk-lp*, kjent på
+   body-klassen template-…-sk-lp-…) er holdt utenfor med vilje: de skal ikke
+   røres, og A/B-testen der skal ikke få en ny variabel. Tokenene settes på
+   body, så hver knapp arver dem uten at en eneste knapperegel er endret. */
+body:not([class*='-sk-lp']) {
+  --btn-tracking: 0;
+  --btn-transform: none;
+}
+
 /* =============================================================================
    BASE BUTTON — typography, layout, transitions
    Targets new utility classes + ALL legacy CTA classes.

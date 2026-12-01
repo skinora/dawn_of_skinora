@@ -131,6 +131,18 @@
      Flyttet hit saa den faktisk kan naas. */
   --hairline: color-mix(in srgb, var(--ink-700) 12%, transparent);
 
+  /* ---------- HJØRNER (des. 2026) ----------
+     Temaet hadde 6, 7.5, 10, 12, 14, 16, 17.28 og 20 px om hverandre – hver
+     seksjon sin egen. To verdier dekker alt:
+     --radius-panel  kort, felt, bokser og skjemafelt. 12 px fordi knappene
+                     (buttons.css --btn-radius) allerede står der; flater og
+                     knapper skal ha samme hjørne.
+     --radius-tag    små merker inne i en flate («Spar 35 %», «Best verdi»).
+     Bilder har fortsatt skarpe hjørner (sk-base.css), og 999px er forbeholdt
+     faktiske sirkler og av/på-brytere. */
+  --radius-panel: 12px;
+  --radius-tag: 6px;
+
   /* ---------- LP CONTAINER SYSTEM ----------
      Three standard widths every LP section snaps to, plus one
      horizontal gutter. Component-internal widths (cards, badges,

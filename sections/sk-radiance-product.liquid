@@ -346,6 +346,19 @@
             </div>
           {% endif %}
 
+          {%- comment -%}
+            KJØPSBOKSEN (des. 2026). Variantvalg, pris, kampanjestripe og
+            kjøpsknapp står i ÉN flate, så blikket finner pris og knapp samme
+            sted. På desktop er .sk-buybox et rolig felt med egen rekkefølge
+            (se «KJØPSBOKS PÅ DESKTOP» i CSS-en). På mobil er den
+            display: contents: barna blir søsken av resten av kolonnen og
+            sorteres med `order`, nøyaktig som før.
+
+            data-sk-buy-wrapper lå tidligere først i .sk-purchase. Den er
+            flyttet hit uendret; JS-en finner den med querySelector og bryr seg
+            ikke om hvor i treet den står.
+          {%- endcomment -%}
+          <div class="sk-buybox">
           <!-- OFFER SELECTOR (Single vs Bundle) -->
           <div class="sk-offer-cards" data-sk-offer-cards>
             <!-- SINGLE -->
@@ -557,43 +570,44 @@
           {%- endcomment -%}
           {% render 'sk-campaign-banner', product: product, layout: 'inline' %}
 
+          <!-- Buy buttons wrapper (we toggle this) -->
+          <div data-sk-buy-wrapper>
+            {% if shop.enabled_payment_types.size > 0 %}
+              {%- assign excluded_payment_types = 'american_express,unionpay' | split: ',' -%}
+              <div class="payment-icons">
+                <ul class="payment-icons__list">
+                  {% for type in shop.enabled_payment_types %}
+                    {%- unless excluded_payment_types contains type -%}
+                      <li class="payment-icons__item">
+                        <img
+                        src="{{ type | payment_type_img_url }}"
+                        alt="{{ type | replace: '_', ' ' | capitalize }}"
+                        width="38"
+                        height="24"
+                        loading="lazy"
+                      >
+                      </li>
+                    {%- endunless -%}
+                  {% endfor %}
+                  {%- comment -%} Vipps - Third-party payment gateway not in Shopify's native list {%- endcomment -%}
+                  {% if settings.show_vipps_payment_icon %}
+                    <li class="payment-icons__item">
+                      <img src="{{ 'icon-vipps.svg' | asset_url }}" alt="Vipps" height="22" width="55">
+                    </li>
+                  {% endif %}
+                </ul>
+              </div>
+            {% endif %}
+            {% render 'sk-radiance-buy-buttons',
+              product: product,
+              product_form_id: product_form_id,
+              section_id: section.id
+            %}
+          </div>
+          </div>
+
           <!-- PURCHASE -->
           <div class="sk-purchase">
-            <!-- Buy buttons wrapper (we toggle this) -->
-            <div data-sk-buy-wrapper>
-              {% if shop.enabled_payment_types.size > 0 %}
-                {%- assign excluded_payment_types = 'american_express,unionpay' | split: ',' -%}
-                <div class="payment-icons">
-                  <ul class="payment-icons__list">
-                    {% for type in shop.enabled_payment_types %}
-                      {%- unless excluded_payment_types contains type -%}
-                        <li class="payment-icons__item">
-                          <img
-                          src="{{ type | payment_type_img_url }}"
-                          alt="{{ type | replace: '_', ' ' | capitalize }}"
-                          width="38"
-                          height="24"
-                          loading="lazy"
-                        >
-                        </li>
-                      {%- endunless -%}
-                    {% endfor %}
-                    {%- comment -%} Vipps - Third-party payment gateway not in Shopify's native list {%- endcomment -%}
-                    {% if settings.show_vipps_payment_icon %}
-                      <li class="payment-icons__item">
-                        <img src="{{ 'icon-vipps.svg' | asset_url }}" alt="Vipps" height="22" width="55">
-                      </li>
-                    {% endif %}
-                  </ul>
-                </div>
-              {% endif %}
-              {% render 'sk-radiance-buy-buttons',
-                product: product,
-                product_form_id: product_form_id,
-                section_id: section.id
-              %}
-            </div>
-
             {%- comment -%}
               SKINORA PDP – kan fjernes
               «Gratis frakt i Norge» og «Prøv hjemme i 30 dager» er flyttet
