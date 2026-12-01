@@ -242,12 +242,12 @@
 
 .sk-led-stats__explanation em {
   font-style: italic;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--ink-900);
 }
 
 .sk-led-stats__explanation strong {
-  font-weight: 500;
-  color: #ffffff;
+  font-weight: var(--fw-medium);
+  color: var(--ink-900);
 }
 
 /* ── EMPTY STATE NOTE (only used in design_mode, not on storefront) ── */
