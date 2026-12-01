@@ -25,6 +25,11 @@
      merkevaren mot lavpris. Brukes kun til besparelse og ja-svar, aldri som
      flatefarge eller i typografi. */
   --accent-green: #2f7d5b;
+  /* «Spar X %»-merkene (produktside og klebrig kjøpslinje): samme grønn,
+     trukket mot aubergine i teksten og tynnet ut mot hvitt i flaten, så
+     merket står rolig ved siden av det lilla. */
+  --accent-green-ink: color-mix(in srgb, var(--accent-green) 70%, var(--ink-900));
+  --accent-green-tint: color-mix(in srgb, var(--accent-green) 12%, var(--paper-0));
   /* Black Friday-boksen (snippets/sk-bf-box.liquid): varm svart med gullkant.
      Kun for den ene boksen og bildene til kampanjen, ikke flatefarge ellers. */
   --bf-black: #0e0b10;

@@ -179,9 +179,9 @@ body:has(cart-drawer.active) .sk-radiance-sticky-bottom-bar--portal {
   display: inline-block;
   font-size: var(--fs-xs); /* var 0.8rem = 8px */
   font-weight: 600;
-  color: var(--sk-brand, var(--ink-900));
-  background: color-mix(in srgb, var(--color-lilac, #cdb7ed) 30%, #fff);
-  border: 1.5px solid var(--sk-brand, var(--ink-900));
+  color: var(--accent-green-ink);
+  background: var(--accent-green-tint);
+  border: 1.5px solid var(--accent-green);
   padding: 0.2em 0.5em;
   border-radius: 4px;
   line-height: 1.3;

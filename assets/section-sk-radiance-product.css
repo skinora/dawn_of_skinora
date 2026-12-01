@@ -633,8 +633,8 @@
     margin: 0.75rem calc(var(--sk-card-pad-x, 0.75rem) * -1) calc(var(--sk-card-pad-b, 0.9rem) * -1);
     font-size: var(--fs-xs); /* var 1.15rem = 11,5px ved 10px rot */
     font-weight: 600;
-    color: var(--sk-brand, var(--ink-900));
-    background: color-mix(in srgb, var(--color-lilac, #cdb7ed) 30%, #fff);
+    color: var(--accent-green-ink);
+    background: var(--accent-green-tint);
     border: none;
     padding: 0.55em 0.6em;
     border-radius: 0;
@@ -851,9 +851,9 @@
     display: inline-block;
     font-size: 1.6rem;
     font-weight: 600;
-    color: var(--sk-brand, var(--ink-900));
-    background: color-mix(in srgb, var(--color-lilac, #cdb7ed) 30%, #fff);
-    border: 1.5px solid var(--sk-brand, var(--ink-900));
+    color: var(--accent-green-ink);
+    background: var(--accent-green-tint);
+    border: 1.5px solid var(--accent-green);
     padding: 0.25em 0.75em;
     border-radius: 6px;
     line-height: 1.3;
