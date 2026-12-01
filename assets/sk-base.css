@@ -737,7 +737,6 @@ body[class*='-sk-lp'] .sk-section-heading {
 .header .list-menu__item {
   color: var(--color-neutral-4) !important;
   font-size: var(--sk-font-size-large);
-  text-transform: uppercase;
   font-style: italic;
 }
 
