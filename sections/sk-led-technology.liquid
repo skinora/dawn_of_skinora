@@ -8,10 +8,9 @@
   }
 
   .sk-led-technology__content {
-    max-width: 920px;
-    margin: 0 auto var(--sk-led-area-gap);
-    text-align: center;
-    padding: 0 1.25rem;
+    max-width: var(--measure-wide);
+    margin: 0 0 var(--sk-led-area-gap);
+    text-align: start;
   }
 
   .sk-led-technology__benefits {
@@ -99,9 +98,9 @@
     flex: 0 0 auto;
     max-width: 380px;
     scroll-snap-align: start;
-    border-radius: var(--popup-corner-radius);
-    background-color: var(--color-white);
-    border: 1px solid rgba(var(--color-foreground), 0.35);
+    border-radius: var(--radius-panel);
+    background-color: var(--paper-0);
+    border: 1px solid var(--hairline);
     box-sizing: border-box;
     padding: clamp(1.1rem, 3vw, 2.4rem);
     display: flex;
@@ -109,7 +108,6 @@
     gap: clamp(0.8rem, 1.5vw, 1.4rem);
     align-items: flex-start;
     text-align: left;
-    box-shadow: 0 12px 30px rgba(var(--color-shadow), 0.08);
     overflow: visible;
   }
 
@@ -117,8 +115,9 @@
     font-size: clamp(1.6rem, 3vw, 2rem);
     color: var(--color-brand);
     margin: 0 0 0.45rem;
-    line-height: 1.4;
-    font-weight: 600;
+    line-height: var(--lh-snug);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--tracking-tight);
   }
 
   .sk-led-technology__card-body {
@@ -130,10 +129,8 @@
   }
 
   .sk-led-technology__card-link {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 500;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
     color: var(--color-ink-dark);
     text-decoration: none;
     align-self: flex-start;
@@ -169,17 +166,13 @@
     position: absolute;
     top: clamp(-0.85rem, -0.5vw, -0.45rem);
     right: clamp(-0.85rem, -0.5vw, -0.45rem);
-    padding: 0.65rem 1.25rem;
-    border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: 0.25em;
-    font-size: clamp(1rem, 1.4vw, 1.4rem);
-    font-weight: 600;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-tag);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
     background: var(--color-ink-dark);
     color: var(--color-white);
-    box-shadow: 0 12px 20px rgba(15, 10, 30, 0.25);
     z-index: 2;
-    opacity: 0.95;
     pointer-events: none;
     font-family: var(--font-heading-family);
     white-space: nowrap;
@@ -373,8 +366,8 @@
 <section class="sk-led-technology">
   <div class="page-width">
     <div class="sk-led-technology__content">
-      <div class="sk-section-header sk-section-header--center">
-        <h2 class="sk-section-heading sk-section-heading--h1 sk-section-header__title">
+      <div class="sk-section-header sk-section-header--left">
+        <h2 class="sk-section-heading sk-section-header__title">
           {{ section.settings.heading_text }}
         </h2>
         <p class="sk-section-header__subtitle sk-copy-lead">

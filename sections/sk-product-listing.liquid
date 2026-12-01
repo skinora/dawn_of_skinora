@@ -8,12 +8,11 @@
     margin-top: 0;
   }
 
+  /* Venstrestilt over rutenettet (des. 2026), som overskriftene ellers. */
   .sk-product-listing__header {
-    text-align: center;
-    margin-bottom: 50px;
-    width: 65%;
-    margin: auto;
-    margin-bottom: 70px;
+    max-width: var(--measure-wide);
+    margin: 0 0 var(--space-7);
+    text-align: start;
   }
 
   .sk-product-listing__title {
@@ -153,9 +152,7 @@
     text-align: center;
     background: var(--color-brand);
     color: var(--color-white);
-    box-shadow: 0 15px 25px rgba(15, 10, 30, 0.3);
     z-index: 2;
-    opacity: 0.95;
     pointer-events: none;
     font-family: var(--font-heading-family);
   }
@@ -189,10 +186,10 @@
   }
 
   .sk-product-card__title {
-    font-size: 1.9rem;
-    font-weight: var(--fw-semibold);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-snug);
+    letter-spacing: var(--tracking-tight);
   }
 
   .sk-product-card__rating {
@@ -332,10 +329,6 @@
     }
   }
   @media screen and (max-width: 749px) {
-    .sk-section-heading {
-      font-size: var(--sk-mobile-heading-size);
-      line-height: var(--sk-mobile-heading-line);
-    }
     .sk-section-body {
       font-size: var(--sk-mobile-body-size);
       line-height: var(--sk-mobile-body-line);

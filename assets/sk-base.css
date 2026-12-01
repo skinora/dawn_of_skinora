@@ -349,6 +349,15 @@ html {
   color: inherit; /* do not override section-specific colors */
 }
 
+/* Landingssidene (malene sk-lp*) skal ikke roeres mens A/B-testen gaar. De
+   bruker ikke denne klassen selv, men bunnteksten gjoer det, saa den faar
+   beholde den gamle formen der. Fjernes naar landingssidene tas med. */
+body[class*='-sk-lp'] .sk-section-heading {
+  font-weight: var(--fw-semibold);
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
 .sk-section-heading--hxl {
   font-size: var(--section-heading-hxl);
   line-height: var(--section-heading-hxl-line);
@@ -672,17 +681,18 @@ html {
   }
 }
 
+/* Menyen staar i setningsform paa alle bredder (des. 2026). Paa desktop sto
+   den i versaler med 0,12em sperring; mobil har hatt vanlig skrift lenge. */
 .sk-header .header__menu-item {
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   font-size: 1.2rem;
   color: var(--color-neutral-4);
 }
 
-@media screen and (max-width: 989px) {
-  .sk-header .header__menu-item {
-    letter-spacing: normal;
-    text-transform: none;
+/* Landingssidene beholder den gamle menyen til A/B-testen er over. */
+@media screen and (min-width: 990px) {
+  body[class*='-sk-lp'] .sk-header .header__menu-item {
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 }
 
