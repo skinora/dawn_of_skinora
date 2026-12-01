@@ -305,14 +305,18 @@
       padding: 3rem 0 4rem;
     }
 
+    /* Rytmen i tekstkolonnen paa desktop: 12 px flex-gap er grunntakten,
+       og gruppene (tittel / paastand + stjerner / paagang + pills / kort)
+       skilles med 4–8 px ekstra. Foer var gapet 20 px med marger oppaa,
+       saa det sto 32–45 px luft mellom hver linje over kortene. */
     .sk-hero-content {
-      gap: 2rem;
+      gap: var(--space-3);
     }
 
     .sk-eyebrow {
       font-size: 1.35rem;
       letter-spacing: 0.12em;
-      margin-bottom: 0.75rem;
+      margin-bottom: var(--space-2);
       text-transform: uppercase;
       font-weight: 500;
       color: var(--color-neutral-2, #6b6b76);
@@ -321,16 +325,22 @@
     .sk-product-title {
       font-size: clamp(2.8rem, 3vw, 3.8rem);
       line-height: 0.45;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0;
       font-weight: var(--fw-semibold);
     }
 
-    /* Marg ned til 4 px: .sk-hero-content har allerede 10 px flex-gap, saa
-       de to stablet seg og ga 20 px foer stjernene i det hele tatt begynte. */
+    /* 4 px over (pluss gapet) skiller paastanden fra tittelgruppen;
+       typography.css sin «h1 + p»-marg paa 16 px nulles dermed her.
+       Ingen marg under: stjerneknappen har 8 px egen padding. */
     .sk-product-subtitle {
       font-size: 1.9rem;
       line-height: 1.6;
-      margin-bottom: var(--space-1);
+      margin: var(--space-1) 0 0;
+    }
+
+    /* Paagang-linjen: gapet og stjerneknappens padding er luft nok. */
+    .sk-demand {
+      margin-top: 0;
     }
 
     .sk-offer-card__title {
@@ -652,8 +662,10 @@
       letter-spacing: -0.01em;
     }
 
+    /* 8 px over (pluss flex-gapet) skiller kortene fra pills-raden. */
     .sk-offer-cards {
       gap: 1.5rem;
+      margin-top: var(--space-2);
     }
 
     .sk-offer-card {
