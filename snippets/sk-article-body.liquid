@@ -30,6 +30,11 @@
     siste treffer også FAQPage-schemaet i innlegget, så de to er like).
     Rettes teksten i kildesystemet, slutter reglene å treffe og kan slettes.
 
+  - Face + Neck-prisen (01.12.2026): tre innlegg (Omnilux, CurrentBody,
+    Alvaskin) oppga en gammel pakkepris som tekst. Tallet byttes her med
+    prisen fra produktet skinora-radiance-face-neck-1, så det følger
+    Shopify og ikke må rettes igjen ved neste prisendring.
+
   Bruk: {%- render 'sk-article-body', html: article.content -%}
   Kan fanges med capture når innholdet skal bearbeides videre.
 {%- endcomment -%}
@@ -57,6 +62,24 @@
   assign sab_html = sab_html | replace: '<td>3 690 kr (Black Week til 30.11, deretter 5 690 kr)</td>', '<td>3 690 kr</td>'
   assign sab_html = sab_html | replace: ' og er den rimeligste av dem under Black Week.', ' og er den rimeligste av dem.'
   assign sab_html = sab_html | replace: 'Skinora Radiance Face koster 3 690 kr til 30. november, deretter 5 690 kr.', 'Skinora Radiance Face koster 3 690 kr.'
+
+  assign sab_fn = all_products['skinora-radiance-face-neck-1']
+  if sab_fn.price > 0
+    assign sab_fn_whole = sab_fn.price | divided_by: 100
+    assign sab_fn_k = sab_fn_whole | divided_by: 1000
+    assign sab_fn_r = sab_fn_whole | modulo: 1000 | prepend: '000' | slice: -3, 3
+    assign sab_fn_kr = sab_fn_k | append: ' ' | append: sab_fn_r | append: ' kr'
+    assign sab_fn_new = '<td><strong>' | append: sab_fn_kr | append: '</strong></td>'
+    assign sab_html = sab_html | replace: '<td><strong>6 190 kr</strong></td>', sab_fn_new
+    assign sab_fn_new = '</a>, for ' | append: sab_fn_kr | append: '. Du kan prøve begge'
+    assign sab_html = sab_html | replace: '</a>, for 6 190 kr. Du kan prøve begge', sab_fn_new
+    assign sab_fn_new = 'Radiance Face og Radiance Neck koster ' | append: sab_fn_kr | append: ' samlet'
+    assign sab_html = sab_html | replace: 'Radiance Face og Radiance Neck koster 6 690 kr samlet', sab_fn_new
+    assign sab_fn_new = 'eller Face + Neck-pakke ' | append: sab_fn_kr | append: '</td>'
+    assign sab_html = sab_html | replace: 'eller Face + Neck-pakke 6 690 kr</td>', sab_fn_new
+    assign sab_fn_new = 'mot ' | append: sab_fn_kr | append: ' for Skinoras Face + Neck-pakke'
+    assign sab_html = sab_html | replace: 'mot 6 690 kr for Skinoras Face + Neck-pakke', sab_fn_new
+  endif
 
   assign sab_blocked = 'alvaskin,alva-skin,shark,iviskin,omnilux,currentbody' | split: ','
   if sab_html contains '<a '
