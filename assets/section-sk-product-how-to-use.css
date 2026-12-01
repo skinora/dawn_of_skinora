@@ -46,7 +46,7 @@
   aspect-ratio: 4 / 5;
   max-height: 640px;
   background: rgb(var(--color-background));
-  border-radius: 16px;
+  border-radius: 0;
   width: 100%;
   max-width: none;
   grid-column: 1 / 2;
@@ -72,9 +72,14 @@
     display: block;
   }
 
+  /* Egen rolle i stedet for .sk-section-heading--h1 sin midtstilling:
+     overskriften står til venstre over stegene, som i de andre seksjonene. */
   .sk-product-how-to-use .sk-how-to-use__heading {
-    text-align: inherit;
     margin: 0;
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-snug);
+    text-align: start;
+    color: var(--ink-900);
   }
 
   .sk-product-how-to-use .sk-how-to-use__subtitle {
@@ -222,10 +227,6 @@
 
   }
   @media screen and (max-width: 749px) {
-    .sk-section-heading {
-      font-size: var(--sk-mobile-heading-size);
-      line-height: var(--sk-mobile-heading-line);
-    }
     .sk-section-body {
       font-size: var(--sk-mobile-body-size);
       line-height: var(--sk-mobile-body-line);

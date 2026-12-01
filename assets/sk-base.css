@@ -337,11 +337,16 @@ html {
 }
 
 /* Reusable section heading utility */
+/* Seksjonsoverskriftene (des. 2026): setningsform, medium vekt og tett
+   sperring – samme rolle som h2 i typography.css. Sto tidligere i versaler
+   med 600 og 0,08em sperring, og var grunnen til at forsiden og de eldre
+   produktseksjonene leste som en annen nettside enn de nye. Størrelsen
+   settes fortsatt av --h1/--h2/--h3-modifikatorene under. */
 .sk-section-heading {
-  font-weight: 600;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-tight);
   margin: 0 0 0.6rem;
   color: inherit; /* do not override section-specific colors */
-  text-transform: uppercase;
 }
 
 .sk-section-heading--hxl {
@@ -426,19 +431,12 @@ html {
 }
 
 .sk-section-header__title {
-  font-size: 2.9rem;
-  font-weight: 600;
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-medium);
   margin: 0;
   color: inherit;
-  line-height: var(--section-heading-h1-line);
-  text-transform: uppercase;
-  letter-spacing: var(--sk-section-title-spacing);
-}
-
-@media (max-width: 767px) {
-  .sk-section-header__title {
-    font-size: 2.5rem;
-  }
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
 }
 
 .sk-section-header--center .sk-section-header__title,

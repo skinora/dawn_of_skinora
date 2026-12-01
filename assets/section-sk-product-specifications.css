@@ -19,7 +19,7 @@
 /* Controlled media height on desktop */
 .sk-product-specifications .sk-specs__media{
   position:relative;
-  border-radius:clamp(16px, 1.2vw, 20px);
+  border-radius: var(--radius-panel);
   overflow:hidden;
   height:100%;
   min-height:clamp(416px, 62vh, 640px);
@@ -55,10 +55,9 @@
   align-items:center;
   gap:clamp(8px, 1vw, 12px);
   padding:clamp(8px, 1vw, 12px) clamp(8px, 1.6vw, 16px);
-  border-radius:999px;
+  border-radius: var(--radius-tag);
   background:rgba(255,255,255,.88);
-  border:1px solid rgba(0,0,0,.10);
-  box-shadow:0 8px 24px rgba(0,0,0,.12);
+  border:1px solid var(--hairline);
   font-family:var(--font-body-family);
   font-size:13px;
   line-height:1;
@@ -83,14 +82,14 @@
 }
 
 .sk-product-specifications .sk-specs__h{
-  margin:0 0 clamp(8px, 1vw, 12px) 0;
-  font-family:var(--font-heading-family);
-  font-weight:600;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  font-size:clamp(22px,2.2vw,34px);
-  line-height:1.15;
-  color:rgb(var(--sk-color-heading-text));
+  margin:0 0 var(--space-3) 0;
+  font-family: var(--ff-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  text-transform: none;
+  color: var(--ink-900);
 }
 
 .sk-product-specifications .sk-specs__sub{
@@ -104,9 +103,9 @@
 
 /* Card */
 .sk-product-specifications .sk-specs__card{
-  background:rgba(0,0,0,.04);
-  border:1px solid rgba(0,0,0,.10);
-  border-radius:16px;
+  background: var(--paper-150);
+  border:1px solid var(--hairline);
+  border-radius: var(--radius-panel);
   overflow:hidden;
 }
 
@@ -292,7 +291,7 @@
   .sk-product-specifications .sk-specs__media{
     width:100%;
     height:calc(var(--u) * 80);
-    border-radius:calc(var(--u) * 4);
+    border-radius: var(--radius-panel);
     overflow:hidden;
     background: rgba(0,0,0,.02);
   }
@@ -340,7 +339,7 @@
   }
 
   .sk-product-specifications .sk-specs__card{
-    border-radius:calc(var(--u) * 4);
+    border-radius: var(--radius-panel);
     background:rgba(0,0,0,.015);
     border-color:rgba(0,0,0,.09);
   }

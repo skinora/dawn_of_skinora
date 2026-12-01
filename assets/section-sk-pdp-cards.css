@@ -85,7 +85,7 @@
   position: relative;
   margin: 0;
   padding: var(--space-5);
-  border-radius: 16px;
+  border-radius: var(--radius-panel);
   background: var(--paper-150);
 }
 
