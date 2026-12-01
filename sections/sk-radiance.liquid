@@ -9,6 +9,13 @@
     padding-bottom: calc({{section.settings.padding_bottom}} * 0.1rem);
   }
 
+  /* Samme bredde som de nyere seksjonene (--lp-w-wide), ikke temaets fulle
+     sidebredde – se sk-product-listing.liquid. */
+  .sk-radiance .page-width {
+    max-width: var(--lp-w-wide);
+    padding-inline: var(--lp-gutter);
+  }
+
   .sk-radiance__inner {
     display: grid;
     grid-template-columns: 1fr;
