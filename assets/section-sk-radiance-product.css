@@ -306,8 +306,7 @@
     }
 
     /* Rytmen i tekstkolonnen paa desktop: 12 px flex-gap er grunntakten,
-       og gruppene (tittel / paastand + stjerner / paagang + pills / kort)
-       skilles med 4–8 px ekstra. Foer var gapet 20 px med marger oppaa,
+       og tittelgruppen skilles fra resten med 4–8 px ekstra. Foer var gapet 20 px med marger oppaa,
        saa det sto 32–45 px luft mellom hver linje over kortene. */
     .sk-hero-content {
       gap: var(--space-3);
@@ -662,10 +661,8 @@
       letter-spacing: -0.01em;
     }
 
-    /* 8 px over (pluss flex-gapet) skiller kortene fra pills-raden. */
     .sk-offer-cards {
       gap: 1.5rem;
-      margin-top: var(--space-2);
     }
 
     .sk-offer-card {
