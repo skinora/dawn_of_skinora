@@ -73,11 +73,16 @@ header-drawer {
   padding: 0;
 }
 
+/* Menyen staar i setningsform (des. 2026); den sto i versaler. */
 .sk-header .sk-header__inline-menu .header__menu-item {
   font-style: normal;
   letter-spacing: clamp(-0.01em, 0.08vw, 0.05em) !important;
-  text-transform: uppercase;
   font-size: 1.6rem; /* Base font size for large screens */
+}
+
+/* Landingssidene (malene sk-lp*) beholder versalene til A/B-testen er over. */
+body[class*='-sk-lp'] .sk-header .sk-header__inline-menu .header__menu-item {
+  text-transform: uppercase;
 }
 /* Mobile drawer typography */
 .menu-drawer__menu-item,

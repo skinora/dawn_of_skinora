@@ -8,6 +8,14 @@
     margin-top: 0;
   }
 
+  /* Samme bredde som de nyere seksjonene (--lp-w-wide), ikke temaets fulle
+     sidebredde. Forsiden vekslet mellom 1 360 og 1 170 px fra seksjon til
+     seksjon, saa venstrekanten hoppet 105 px annenhver gang. */
+  .sk-product-listing .page-width {
+    max-width: var(--lp-w-wide);
+    padding-inline: var(--lp-gutter);
+  }
+
   /* Venstrestilt over rutenettet (des. 2026), som overskriftene ellers. */
   .sk-product-listing__header {
     max-width: var(--measure-wide);
@@ -127,34 +135,24 @@
     font-size: var(--sk-font-size-xxs);
   }
 
-  /* Sto på font-size 0.75rem = 7,5 px (roten er 62,5 %) og 0.35em sperring
-     i en fast 120 px sirkel. Et langt enkeltord som «PAKKERABATT» får ikke
-     plass der i lesbar størrelse, så sirkelen vokser nå med det lengste
-     ordet (min-content) og holder 120 px som minimum. Flerordstekst som
-     «LIMITED EDITION» brytes fortsatt over to linjer i 120 px. */
+  /* Merket er en liten etikett oppe til venstre paa bildet (des. 2026). Det
+     var en 120 px sirkel med skygge som hang utenfor kortets hjoerne. */
   .sk-product-card__badge {
     position: absolute;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: min-content;
-    min-width: 120px;
-    aspect-ratio: 1;
-    box-sizing: border-box;
-    border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 2;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-tag);
+    font-family: var(--ff-sans);
     font-size: var(--fs-xs);
     font-weight: var(--fw-semibold);
-    top: -30px;
-    right: -20px;
-    padding: 0 var(--space-3);
-    text-align: center;
+    line-height: var(--lh-relaxed);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
     background: var(--color-brand);
     color: var(--color-white);
-    z-index: 2;
     pointer-events: none;
-    font-family: var(--font-heading-family);
   }
 
   .sk-product-card__badge[data-badge-target='secondary'] {

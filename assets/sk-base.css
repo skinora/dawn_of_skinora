@@ -681,19 +681,11 @@ body[class*='-sk-lp'] .sk-section-heading {
   }
 }
 
-/* Menyen staar i setningsform paa alle bredder (des. 2026). Paa desktop sto
-   den i versaler med 0,12em sperring; mobil har hatt vanlig skrift lenge. */
+/* Versaler og sperring er fjernet herfra (des. 2026). De hadde uansett ingen
+   virkning: section-header.css setter menyens form med hoeyere spesifisitet. */
 .sk-header .header__menu-item {
   font-size: 1.2rem;
   color: var(--color-neutral-4);
-}
-
-/* Landingssidene beholder den gamle menyen til A/B-testen er over. */
-@media screen and (min-width: 990px) {
-  body[class*='-sk-lp'] .sk-header .header__menu-item {
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
 }
 
 .sk-header .header__menu-item span {

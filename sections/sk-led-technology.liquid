@@ -7,6 +7,14 @@
     padding: 0 0 clamp(2rem, 3vw, 3rem);
   }
 
+  /* Samme bredde som de nyere seksjonene (--lp-w-wide), ikke temaets fulle
+     sidebredde. Forsiden vekslet mellom 1 360 og 1 170 px fra seksjon til
+     seksjon, saa venstrekanten hoppet 105 px annenhver gang. */
+  .sk-led-technology .page-width {
+    max-width: var(--lp-w-wide);
+    padding-inline: var(--lp-gutter);
+  }
+
   .sk-led-technology__content {
     max-width: var(--measure-wide);
     margin: 0 0 var(--sk-led-area-gap);
