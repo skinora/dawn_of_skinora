@@ -292,8 +292,8 @@
       display: flex;
       justify-content: center;
       flex-wrap: nowrap;
-      gap: clamp(2rem, 3vw, 3rem);
-      padding-inline: clamp(1.5rem, 4vw, 3.5rem);
+      gap: var(--space-5);
+      padding-inline: 0;
       overflow: visible;
       scroll-snap-type: none;
       padding-bottom: clamp(1rem, 2vw, 1.5rem);
@@ -303,19 +303,16 @@
       display: none;
     }
 
-    /* Tre kort à fast 420 px trenger ~1360 px. Mellom 900 og ~1360 px
-       rant raden ut på begge sider (justify-content: center) og html
-       klipper overflyt: på 1024 px startet første kort på −155 px. Nå
-       krymper kortene med vinduet (en tredjedel av bredden minus marger
-       og mellomrom), med 420 px som tak — fra ~1400 px er alt som før. */
+    /* Kortene deler bredden til seksjonens egen container likt (des. 2026).
+       Før var de 420 px brede med egne marger, så raden ble bredere enn
+       overskriften over og sto 90 px lenger ut på hver side. */
     .sk-led-technology__card {
-      flex: 0 0 auto;
-      width: min(420px, calc((100vw - 2 * var(--space-6) - 2 * clamp(2rem, 3vw, 3rem)) / 3));
+      flex: 1 1 0;
+      width: auto;
       min-width: 0;
-      max-width: 420px;
-      padding: clamp(1.25rem, 2vw, 1.9rem) clamp(1.35rem, 2.5vw, 2.1rem);
+      max-width: none;
+      padding: var(--card-padding);
       box-sizing: border-box;
-      aspect-ratio: 1.55 / 1;
     }
 
     .sk-led-technology__card-title,
