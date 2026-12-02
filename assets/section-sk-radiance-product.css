@@ -1397,6 +1397,14 @@
       margin-top: var(--space-1);
     }
     .sk-offer-cards { order: 8; }
+    /* «Sammenlign maskene» hører til variantvalget. Uten egen order sto den
+       på 0 – altså over tittelen, rett under bildene – og tok 29 px der
+       sertifiseringsraden nå står. Lik order som kortene: DOM-rekkefølgen
+       legger den rett under dem. */
+    .sk-compare-link {
+      order: 8;
+      margin: var(--space-2) 0;
+    }
 
     .sk-trust-inline { order: 9; }
     .payment-icons,
@@ -2129,5 +2137,63 @@
     grid-column: 1;
     grid-row: 2;
     align-self: start;
+  }
+}
+
+/* Under 990 px er rutenettet én kolonne. Raden skal stå rett under bildene,
+   foran tekstkolonnen, så rekkefølgen snus med order. */
+@media (max-width: 989px) {
+  .sk-hero-certs {
+    order: 1;
+  }
+
+  .sk-hero-content {
+    order: 2;
+  }
+}
+
+/* Mobil: én lav rad som kan sveipes sidelengs. Tre merker under hverandre
+   var 152 px høyt, og alt over kjøpsknappen går av høyden over folden.
+   Raden er 40 px; det tredje merket stikker synlig ut til høyre, så det
+   leser som en rad man kan dra i. */
+@media (max-width: 768px) {
+  .sk-hero-certs {
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+    margin: var(--space-2) 0 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sk-hero-certs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sk-hero-cert {
+    flex: none;
+    gap: var(--space-2);
+  }
+
+  .sk-hero-cert__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sk-hero-cert__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sk-hero-cert__text {
+    gap: 0;
+  }
+
+  .sk-hero-cert__label {
+    letter-spacing: var(--tracking-normal);
+  }
+
+  .sk-hero-cert__value {
+    font-size: var(--fs-sm);
   }
 }
