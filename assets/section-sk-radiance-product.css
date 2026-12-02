@@ -2026,3 +2026,86 @@
     margin: 0;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SERTIFISERINGSRAD (des. 2026)
+   ══════════════════════════════════════════════════════════════════════════
+   Tredje barn av .sk-hero-grid. Under 990 px er rutenettet én kolonne, og
+   raden kommer etter tekstkolonnen. Fra 990 px legges den under galleriet:
+   tekstkolonnen spenner begge rader, og rad to er 1fr slik at all ekstra
+   høyde havner der – ellers ville den blitt delt likt og skjøvet raden
+   bort fra galleriet. */
+.sk-hero-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sk-hero-cert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sk-hero-cert__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink-900);
+  border-radius: var(--radius-tag);
+  color: var(--ink-900);
+}
+
+.sk-hero-cert__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sk-hero-cert__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sk-hero-cert__label {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.sk-hero-cert__value {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-normal);
+  color: var(--ink-900);
+}
+
+@media (min-width: 990px) {
+  .sk-hero-grid {
+    grid-template-rows: auto 1fr;
+    row-gap: 0;
+  }
+
+  .sk-hero-content {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .sk-hero-certs {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+}
