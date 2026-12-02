@@ -622,29 +622,6 @@
               </span>
             </div>
 
-            {% assign trust_badges_source = product_info.trust_badges | default: blank %}
-            {% assign trust_badges_value = trust_badges_source.value | default: trust_badges_source %}
-            {% assign trust_badges_size = trust_badges_value | size %}
-            {% if trust_badges_value != blank and trust_badges_size > 0 %}
-              <div class="sk-payment sk-trust-icons">
-                {% for badge in trust_badges_value %}
-                  {% assign badge_img = badge.url | default: badge.image | default: badge.src | default: badge %}
-                  {% assign badge_alt = badge.alt | default: badge.alt_text | default: product.title %}
-                  {% if badge_img != blank %}
-                    <span class="sk-trust-icon">
-                      <img
-                        src="{{ badge_img | image_url: width: 60 }}"
-                        alt="{{ badge_alt }}"
-                        width="60"
-                        height="22"
-                        loading="lazy"
-                      >
-                    </span>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            {% endif %}
-
             {% if product_info.radiance_content.value != blank %}
               <div class="sk-hero-info">
                 {{ product_info.radiance_content | metafield_tag }}

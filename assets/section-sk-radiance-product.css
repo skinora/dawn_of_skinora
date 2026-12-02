@@ -717,16 +717,6 @@
     width: 260px;
   }
 
-  @media (max-width: 768px) {
-    .sk-trust-icons {
-      gap: 0.25rem;
-    }
-
-    .sk-trust-icon {
-      flex: 1 1 80px;
-      max-width: 120px;
-    }
-  }
 
   @media (max-width: 989px) {
     .sk-offer-card__inner {
@@ -980,71 +970,10 @@
     }
   }
 
-  @media (max-width: 768px) {
-    .sk-trust-icons {
-      gap: 0.15rem;
-    }
-
-    .sk-trust-icon {
-      flex: 1 1 0;
-      max-width: 120px;
-    }
-  }
-  .sk-trust-icons {
-    display: flex;
-    gap: 0.15rem;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    opacity: 0.7;
-    overflow-x: hidden;
-  }
-
-  .sk-trust-icon {
-    flex: 1 1 0px;
-    max-width: 120px;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .sk-trust-icon img {
-    width: auto;
-    max-width: 100%;
-    max-height: clamp(64px, 9vw, 90px);
-    height: auto;
-    display: block;
-  }
 
   /* Mobil: 3 badges per rad (3+2 = maks 2 rader), moderat sirkelstørrelse.
      6-spors grid der hver badge spenner 2 spor, slik at de to siste kan
      sentreres på nederste rad. Desktop uendret. */
-  @media (max-width: 480px) {
-    .sk-trust-icons {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1rem 1.2rem;
-      justify-items: center;
-    }
-
-    .sk-trust-icon {
-      grid-column: span 2;
-      max-width: none;
-    }
-
-    .sk-trust-icon img {
-      width: 100%;
-      max-width: 115px;
-      max-height: none;
-    }
-
-    /* Ved 5 badges: fjerde badge forskyves ett spor slik at nederste
-       rad (badge 4 og 5) står sentrert under de tre første */
-    .sk-trust-icon:nth-child(4):nth-last-child(2) {
-      grid-column: 2 / span 2;
-    }
-  }
 
   /* =============================
      PURCHASE STACK REFINEMENT
@@ -1061,11 +990,6 @@
      utsolgt, og inline vinner over denne regelen. */
   .sk-buybox [data-sk-buy-wrapper] {
     display: contents;
-  }
-
-  .sk-trust-icons {
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
   }
 
   /* =============================
@@ -1407,8 +1331,7 @@
     }
 
     .sk-trust-inline { order: 9; }
-    .payment-icons,
-    .sk-payment { order: 10; }
+    .payment-icons { order: 10; }
 
     /* Gitteret mellom galleri og tekstkolonne. 15 px dødluft midt i
        hoeydebudsjettet over folden. */
