@@ -2003,6 +2003,10 @@
   gap: var(--space-3);
 }
 
+/* Rolig uttrykk (des. 2026): grå flate uten ramme, grå strek, og ett lite
+   rødt element i hvert ikon. Mørk ramme og halvfet tekst i tre merker ble
+   for mye rett over tittelen på mobil. Det røde er maskens eget lys
+   (--led-magenta) og brukes bare på den ene detaljen. */
 .sk-hero-cert__icon {
   flex: none;
   display: inline-flex;
@@ -2010,9 +2014,13 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--ink-900);
   border-radius: var(--radius-tag);
-  color: var(--ink-900);
+  background: var(--paper-150);
+  color: var(--ink-400);
+}
+
+.sk-hero-cert__accent {
+  stroke: var(--led-magenta);
 }
 
 .sk-hero-cert__icon svg {
@@ -2033,16 +2041,16 @@
   line-height: var(--lh-snug);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--ink-400);
 }
 
 .sk-hero-cert__value {
   font-family: var(--ff-sans);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-snug);
   letter-spacing: var(--tracking-normal);
-  color: var(--ink-900);
+  color: var(--ink-500);
 }
 
 @media (min-width: 990px) {
@@ -2116,9 +2124,5 @@
   .sk-hero-cert__label {
     letter-spacing: var(--tracking-normal);
     text-transform: none;
-  }
-
-  .sk-hero-cert__value {
-    font-size: var(--fs-sm);
   }
 }
