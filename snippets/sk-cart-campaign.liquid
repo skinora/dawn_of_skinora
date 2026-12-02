@@ -37,7 +37,12 @@
   assign ck_was = 0
   assign ck_save = 0
 
-  if ck_live contains '1'
+  # Besparelsen vises når varen har en ordinærpris over prisen (compare_at),
+  # uansett om kampanjen i temainnstillingene er på (des. 2026). Før var hele
+  # løkka låst bak sk-campaign-live, så da kampanjedatoen gikk ut 30.11
+  # forsvant «Du sparer» fra kurven selv om prisene fortsatt var satt ned.
+  # Bare fristen ('deadline') og DEV-forhåndsvisningen følger kampanjen.
+  if cart.item_count > 0
     # Én løkke dekker både varelinjene og summen. Prisregelen (compare_at, ellers
     # DEV-forhåndsvisning) står dermed ett sted – to kopier ville drevet fra
     # hverandre, og da hadde varelinjene og totalen lovet ulike tall.
@@ -46,7 +51,7 @@
 
       if ck_item.variant.compare_at_price > ck_item.variant.price
         assign ck_line_was = ck_item.variant.compare_at_price
-      elsif settings.kampanje_forhandsvis_ordinaerpris > 0
+      elsif ck_live contains '1' and settings.kampanje_forhandsvis_ordinaerpris > 0
         # Forhåndsvisningsprisen er ETT tall for hele butikken, så den treffer
         # bare riktig når kurven inneholder ett produkt. Den er kun ment for
         # testing på DEV – på det publiserte temaet skal feltet stå tomt.
@@ -114,16 +119,18 @@
       </s>
 
     {%- when 'deadline' -%}
-      {%- capture ck_date -%}{%- render 'sk-campaign-date' -%}{%- endcapture -%}
-      {%- capture ck_bw_live -%}{%- render 'sk-bw-live' -%}{%- endcapture -%}
-      {%- if ck_bw_live contains '1' -%}
-        <p class="sk-cart-campaign__deadline">
-          Black Friday-prisene gjelder <strong>hele november</strong>
-        </p>
-      {%- elsif ck_date != blank -%}
-        <p class="sk-cart-campaign__deadline">
-          {{ 'sections.cart.campaign_cart_until_html' | t: date: ck_date }}
-        </p>
+      {%- if ck_live contains '1' -%}
+        {%- capture ck_date -%}{%- render 'sk-campaign-date' -%}{%- endcapture -%}
+        {%- capture ck_bw_live -%}{%- render 'sk-bw-live' -%}{%- endcapture -%}
+        {%- if ck_bw_live contains '1' -%}
+          <p class="sk-cart-campaign__deadline">
+            Black Friday-prisene gjelder <strong>hele november</strong>
+          </p>
+        {%- elsif ck_date != blank -%}
+          <p class="sk-cart-campaign__deadline">
+            {{ 'sections.cart.campaign_cart_until_html' | t: date: ck_date }}
+          </p>
+        {%- endif -%}
       {%- endif -%}
   {%- endcase -%}
 {%- endif -%}

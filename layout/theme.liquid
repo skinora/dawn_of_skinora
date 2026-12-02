@@ -97,10 +97,12 @@
     {%- endcomment -%}
     {{ 'sk-quiz.css' | asset_url | stylesheet_tag }}
 
-    {%- comment -%} Kampanjestripe – lastes kun når kampanjen faktisk er på {%- endcomment -%}
-    {%- if settings.kampanje_aktiv -%}
-      {{ 'sk-campaign.css' | asset_url | stylesheet_tag }}
-    {%- endif -%}
+    {%- comment -%}
+      Kampanjestripe og «Du sparer» i handlekurven. Lastes alltid: kurven
+      viser besparelsen så lenge varen har en ordinærpris over prisen, også
+      når kampanjebryteren er av.
+    {%- endcomment -%}
+    {{ 'sk-campaign.css' | asset_url | stylesheet_tag }}
 
     {%- comment -%}
       Black Week-trappen i handlekurven – lastes kun mens Black Week går.
