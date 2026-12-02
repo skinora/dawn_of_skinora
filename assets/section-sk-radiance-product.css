@@ -364,6 +364,9 @@
      nulles her, scoped til heroen, slik at kortene staar urort. */
   .sk-product-reviews .sk-stars {
     margin-top: 0;
+    /* Knappen har 12 px sidepolstring for trykkflaten. Uten denne står
+       stjernene 12 px innrykket i forhold til tittelen og prisen. */
+    margin-left: calc(var(--space-3) * -1);
   }
 
   /* =============================
@@ -762,7 +765,7 @@
     font-size: 3.2rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-    color: var(--color-neutral-4, #49494a);
+    color: var(--ink-900);
     line-height: 1;
     position: relative;
     min-height: 1em;
@@ -805,17 +808,24 @@
   }
 
   @media (max-width: 767px) {
+    /* Prisraden på mobil (des. 2026): venstrestilt på samme kant som
+       tittelen, med 12 px mellom tallene. Den sto midtstilt med 40 px
+       mellomrom, så pris, førpris og merke leste som tre løse biter. */
     .sk-shared-price .sk-radiance-price .sk-price__current {
-      font-size: 2.5rem;
+      font-size: var(--fs-price);
     }
     .sk-shared-price .sk-radiance-price .sk-price__value {
-      font-size: 1.6rem;
+      font-size: var(--fs-md);
     }
+    /* Var 1.15rem = 11,5 px, under caption-gulvet på 13 px. */
     .sk-shared-price .sk-radiance-price .sk-price__badge {
-      font-size: 1.15rem;
+      align-self: center;
+      font-size: var(--fs-xs);
     }
     .sk-shared-price .sk-radiance-price .sk-price {
-      min-height: 2.8rem;
+      justify-content: flex-start;
+      gap: var(--space-3);
+      min-height: 0;
     }
   }
 
@@ -1103,11 +1113,16 @@
       font-size: 1.2rem;
     }
 
+    /* --fs-hero: 28 px på mobil, som lesegulvet for H1 krever. Sto på 23 px. */
     .sk-product-title {
-      font-size: 2.3rem;
+      font-size: var(--fs-hero);
       font-weight: var(--fw-medium);
       margin: 0 0 var(--space-1);
       line-height: 1.18;
+    }
+
+    .sk-product-title__type {
+      margin-top: var(--space-1);
     }
 
     .sk-product-subtitle {
@@ -1355,7 +1370,12 @@
        andre order-verdiene må renummereres. */
     .sk-risk-reversal {
       order: 4;
-      margin: var(--space-1) 0 var(--space-2);
+      margin: var(--space-2) 0;
+    }
+    /* 15 px, så garantien står på én linje i 375 px. På 17 px brakk den til
+       to, og de 21 pikslene gikk rett av høyden over folden. */
+    .sk-risk-reversal__primary {
+      font-size: var(--fs-sm);
     }
     .sk-campaign--inline { order: 5; }
 
@@ -1389,8 +1409,10 @@
     }
 
     .sk-shared-price {
+      justify-content: flex-start;
       margin-block: 0;
       padding-block: 0;
+      text-align: start;
     }
 
     /* Tittelen hadde 4 px under seg oppaa flex-gapet. Over folden teller
