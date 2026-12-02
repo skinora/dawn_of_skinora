@@ -2160,7 +2160,9 @@
   .sk-hero-certs {
     flex-wrap: nowrap;
     gap: var(--space-4);
-    margin: var(--space-2) 0 0;
+    /* Rutenettet legger 4 px på hver side: 8 px opp mot bildene, 12 px ned
+       mot tittelen. */
+    margin: var(--space-1) 0 var(--space-2);
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
