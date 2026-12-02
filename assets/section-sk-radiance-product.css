@@ -2152,29 +2152,28 @@
   }
 }
 
-/* Mobil: én lav rad som kan sveipes sidelengs. Tre merker under hverandre
-   var 152 px høyt, og alt over kjøpsknappen går av høyden over folden.
-   Raden er 40 px; det tredje merket stikker synlig ut til høyre, så det
-   leser som en rad man kan dra i. */
+/* Mobil: to rader. Øverst to merker side om side, under dem det tredje i
+   full bredde. Standardnumrene skal være synlige uten å sveipe. Første
+   kolonne er så bred som innholdet, andre tar resten; den lille teksten
+   står i vanlig skrift her, for i versaler får «Hudvennlig materiale»
+   ikke plass ved siden av det første merket. */
 @media (max-width: 768px) {
   .sk-hero-certs {
-    flex-wrap: nowrap;
-    gap: var(--space-4);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2) var(--space-3);
     /* Rutenettet legger 4 px på hver side: 8 px opp mot bildene, 12 px ned
        mot tittelen. */
     margin: var(--space-1) 0 var(--space-2);
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .sk-hero-certs::-webkit-scrollbar {
-    display: none;
   }
 
   .sk-hero-cert {
-    flex: none;
     gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .sk-hero-cert:nth-child(3) {
+    grid-column: 1 / -1;
   }
 
   .sk-hero-cert__icon {
@@ -2193,6 +2192,7 @@
 
   .sk-hero-cert__label {
     letter-spacing: var(--tracking-normal);
+    text-transform: none;
   }
 
   .sk-hero-cert__value {
