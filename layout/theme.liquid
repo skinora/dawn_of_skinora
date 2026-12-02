@@ -521,7 +521,16 @@
           assign sk_col_from = sk_col_from | strip
         endif
       -%}
-      <title>Rødlysmaske for moden hud{% if sk_col_from != blank %} – fra {{ sk_col_from }}{% endif %} | Skinora</title>
+      {%- comment -%}
+        Tittelen bærer det sterkeste salgsargumentet: mens TARA-merket er på,
+        er det prisen Radiance Face vant. Fra-prisen står da i beskrivelsen
+        under. Uten merket står fra-prisen i tittelen, som før.
+      {%- endcomment -%}
+      {%- if settings.tara_badge_enabled -%}
+        <title>Rødlysmaske for moden hud – Tara Pro Age-vinner 2026 | Skinora</title>
+      {%- else -%}
+        <title>Rødlysmaske for moden hud{% if sk_col_from != blank %} – fra {{ sk_col_from }}{% endif %} | Skinora</title>
+      {%- endif -%}
       <meta
         name="description"
         content="Rødlysmaske med rødt og nær-infrarødt lys, utviklet i Norge for moden hud. {% if sk_col_from != blank %}Fra {{ sk_col_from }}, gratis frakt{% else %}Gratis frakt{% endif %} og 30 dager pengene tilbake."
