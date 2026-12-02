@@ -103,7 +103,31 @@
       { "@type": "PropertyValue", "name": "Power draw (typical / max)", "value": "5–6 W / 12 W" },
       { "@type": "PropertyValue", "name": "Battery", "value": "4000 mAh" },
       { "@type": "PropertyValue", "name": "Material", "value": "Medical-grade silicone" },
-      { "@type": "PropertyValue", "name": "Timer", "value": "1–30 min" }
+      { "@type": "PropertyValue", "name": "Timer", "value": "1–30 min" },
+      {%- comment -%}
+        Sikkerhetsstandarder (des. 2026). Samme tre som vises i raden under
+        bildegalleriet (sk-radiance-product.liquid), og de gjelder alle
+        maskene. Beskrivelsen sier hva standarden dekker – ikke hva vi har
+        målt – så en agent kan sitere den uten å gjette.
+      {%- endcomment -%}
+      {
+        "@type": "PropertyValue",
+        "name": "Eye safety standard",
+        "value": "IEC 60601-2-57",
+        "description": "Safety standard for non-laser light source equipment intended for therapeutic and cosmetic use, including photobiological (eye) safety."
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Skin-contact material standard",
+        "value": "ISO 10993",
+        "description": "Biological evaluation (biocompatibility) of materials in contact with the skin."
+      },
+      {
+        "@type": "PropertyValue",
+        "name": "Hazardous substances",
+        "value": "RoHS compliant",
+        "description": "EU Directive 2011/65/EU restricting hazardous substances such as lead, mercury and cadmium in electrical equipment."
+      }
       {%- if sk_bundle -%}
       ,{ "@type": "PropertyValue", "name": "Included devices", "value": "Skinora Radiance Face, Skinora Radiance Neck" }
       {%- endif -%}
