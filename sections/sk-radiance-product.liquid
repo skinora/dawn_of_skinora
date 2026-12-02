@@ -663,7 +663,8 @@
         {%- endcomment -%}
         {%- assign sk_cert_1 = section.settings.cert_1_value | strip -%}
         {%- assign sk_cert_2 = section.settings.cert_2_value | strip -%}
-        {%- if sk_cert_1 != blank or sk_cert_2 != blank -%}
+        {%- assign sk_cert_3 = section.settings.cert_3_value | strip -%}
+        {%- if sk_cert_1 != blank or sk_cert_2 != blank or sk_cert_3 != blank -%}
           <ul class="sk-hero-certs" aria-label="Sikkerhetsstandarder">
             {%- if sk_cert_1 != blank -%}
               <li class="sk-hero-cert">
@@ -684,6 +685,17 @@
                 <span class="sk-hero-cert__text">
                   <span class="sk-hero-cert__label">{{ section.settings.cert_2_label | escape }}</span>
                   <span class="sk-hero-cert__value">{{ sk_cert_2 | escape }}</span>
+                </span>
+              </li>
+            {%- endif -%}
+            {%- if sk_cert_3 != blank -%}
+              <li class="sk-hero-cert">
+                <span class="sk-hero-cert__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg>
+                </span>
+                <span class="sk-hero-cert__text">
+                  <span class="sk-hero-cert__label">{{ section.settings.cert_3_label | escape }}</span>
+                  <span class="sk-hero-cert__value">{{ sk_cert_3 | escape }}</span>
                 </span>
               </li>
             {%- endif -%}
@@ -804,6 +816,18 @@
       "id": "cert_2_value",
       "label": "2 – standard",
       "default": "ISO 10993"
+    },
+    {
+      "type": "text",
+      "id": "cert_3_label",
+      "label": "3 – liten tekst",
+      "default": "Kontrollert for farlige stoffer"
+    },
+    {
+      "type": "text",
+      "id": "cert_3_value",
+      "label": "3 – standard",
+      "default": "RoHS"
     },
     {
       "type": "header",
