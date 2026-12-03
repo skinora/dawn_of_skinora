@@ -42,7 +42,7 @@
 {%- if description != blank %}
 <g:description>{{ description | escape }}</g:description>
 {%- endif %}
-<g:link>{{ shop.url }}{{ variant.url | escape }}</g:link>
+{%- if product.handle == 'skinora-radiance-face-neck-1' -%}<g:link>{{ shop.url }}/products/skinora-radiance-face</g:link>{%- else -%}<g:link>{{ shop.url }}{{ variant.url | escape }}</g:link>{%- endif -%} 
 {%- if image %}
 <g:image_link>{{ image_url | escape }}</g:image_link>
 {%- endif %}
