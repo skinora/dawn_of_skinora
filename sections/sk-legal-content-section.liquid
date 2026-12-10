@@ -10,8 +10,22 @@
 {%- assign page_title = page.metafields.custom.legal_title -%}
 {%- assign page_content = page.metafields.custom.legal_content -%}
 
+{%- comment -%}
+  Tekst som bor i temaet vinner over metafelt og sideinnhold. En side
+  flyttes hit ved aa legge til en `when` med sidens handle.
+{%- endcomment -%}
+{%- assign theme_heading = blank -%}
+{%- assign theme_content = blank -%}
+{%- case page.handle -%}
+  {%- when 'retur-og-angrerett' -%}
+    {%- assign theme_heading = 'Retur & Angrerett' -%}
+    {%- capture theme_content -%}{%- render 'sk-legal-retur-og-angrerett' -%}{%- endcapture -%}
+{%- endcase -%}
+
 {%- assign resolved_heading = section.settings.heading -%}
-{%- if page_title != blank -%}
+{%- if theme_heading != blank -%}
+  {%- assign resolved_heading = theme_heading -%}
+{%- elsif page_title != blank -%}
   {%- assign resolved_heading = page_title.value -%}
 {%- elsif page.title != blank -%}
   {%- assign resolved_heading = page.title -%}
@@ -26,9 +40,15 @@
         </h1>
       {%- endif -%}
 
-      {%- if page_content != blank or page.content != blank or section.settings.content != blank -%}
+      {%- if theme_content != blank
+        or page_content != blank
+        or page.content != blank
+        or section.settings.content != blank
+      -%}
         <div class="sk-content-section__content">
-          {%- if page_content != blank -%}
+          {%- if theme_content != blank -%}
+            {{ theme_content }}
+          {%- elsif page_content != blank -%}
             {{ page_content | metafield_tag }}
           {%- elsif page.content != blank -%}
             {{ page.content }}
