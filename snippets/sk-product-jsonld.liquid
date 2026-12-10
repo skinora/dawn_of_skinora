@@ -182,7 +182,7 @@
           }
           {%- comment -%}
             Gratis frakt paastaas bare der siden selv viser det: seksjonen
-            sender pj_free_shipping. Leveringstid (2–5 virkedager) er fra
+            sender pj_free_shipping. Leveringstid (2–4 virkedager) er fra
             /policies/shipping-policy.
           {%- endcomment -%}
           {%- if pj_free_shipping -%}
@@ -196,7 +196,7 @@
               "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "NO" },
               "deliveryTime": {
                 "@type": "ShippingDeliveryTime",
-                "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+                "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "DAY" }
               }
             }
           {%- endif -%}
