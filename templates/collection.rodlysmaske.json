@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "guide": {
@@ -40,28 +49,28 @@
           "type": "choice",
           "settings": {
             "title": "1. Se på bølgelengdene, ikke fargene.",
-            "text": "Mange masker reklamerer med sju farger. Det som betyr noe, er om bølgelengdene er valgt med tanke på huden din. Radiance Face bruker 630, 830 og 1072 nm – rødt lys og to nivåer av nær-infrarødt lys."
+            "text": "Mange masker reklamerer med sju farger. Mot rynker og slapp hud er det rødt og nær-infrarødt lys som er best undersøkt. Radiance Face bruker 630, 830 og 1072 nm – rødt lys og to nivåer av nær-infrarødt lys."
           }
         },
         "choice_2": {
           "type": "choice",
           "settings": {
-            "title": "2. Velg etter huden din.",
+            "title": "3. Velg etter huden din.",
             "text": "Moden hud og problemhud trenger ulike bølgelengder. Derfor har vi egne masker for hvert behov i stedet for én maske med mange programmer."
           }
         },
         "choice_3": {
           "type": "choice",
           "settings": {
-            "title": "3. Passform og dekning.",
-            "text": "Lyset virker best når masken ligger nær huden. Glem ikke halsen – det er der mange først ser tegn til alder."
+            "title": "4. Passform og dekning.",
+            "text": "Lyset virker best når masken ligger tett mot huden. En myk silikonmaske følger ansiktet bedre enn en stiv maske med luft mellom lyset og huden. Glem ikke halsen – det er der mange først ser tegn til alder."
           }
         },
         "choice_4": {
           "type": "choice",
           "settings": {
-            "title": "4. Kjøp med trygghet.",
-            "text": "Velg et merke som står bak produktet. Hos oss kan du prøve i 30 dager, og du får pengene tilbake hvis masken ikke er noe for deg."
+            "title": "5. Kjøp med trygghet.",
+            "text": "Velg et merke som oppgir hvem som står bak, og som har CE-merking og øyebeskyttelse. Hos oss kan du prøve i 30 dager, og du får pengene tilbake hvis masken ikke er noe for deg."
           }
         },
         "step_1": {
@@ -130,14 +139,131 @@
             "question": "Kan jeg dele opp betalingen?",
             "answer": "Ja, du kan betale med Klarna i kassen."
           }
+        },
+        "proof_clinic": {
+          "type": "proof",
+          "settings": {
+            "title": "Anbefalt av hudklinikk",
+            "text": "Kosmetisk dermatologisk sykepleier"
+          }
+        },
+        "proof_tara": {
+          "type": "proof",
+          "settings": {
+            "title": "Vinner «High tech»",
+            "text": "Taras Pro Age Favoritter 2026, kåret av leserne"
+          }
+        },
+        "proof_standards": {
+          "type": "proof",
+          "settings": {
+            "title": "Sikkerhetsstandarder",
+            "text": "IEC 60601-2-57 · ISO 10993 · RoHS"
+          }
+        },
+        "proof_1072": {
+          "type": "proof",
+          "settings": {
+            "title": "Eneste med 1072 nm",
+            "text": "av maskene i sammenligningen vår som selges i Norge"
+          }
+        },
+        "row_skinora": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Skinora Radiance Face",
+            "product": "skinora-radiance-face",
+            "nm": "630, 830 og <strong>1072</strong>",
+            "mw": "Opptil 37, ved hudkontakt",
+            "price": "",
+            "highlight": true
+          }
+        },
+        "row_omnilux": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Omnilux Contour Face",
+            "nm": "633 og 830",
+            "mw": "Ca. 30",
+            "price": "5 290 kr",
+            "highlight": false
+          }
+        },
+        "row_currentbody": {
+          "type": "compare_row",
+          "settings": {
+            "name": "CurrentBody (original)",
+            "nm": "633 og 830",
+            "mw": "Ikke oppgitt",
+            "price": "3 809 kr",
+            "highlight": false
+          }
+        },
+        "row_lumared": {
+          "type": "compare_row",
+          "settings": {
+            "name": "LumaRed Glow",
+            "nm": "460, 630, 660 og 850",
+            "mw": "Opptil 46",
+            "price": "5 990 kr",
+            "highlight": false
+          }
+        },
+        "row_theraface": {
+          "type": "compare_row",
+          "settings": {
+            "name": "TheraFace Mask",
+            "nm": "415, 630 og 830",
+            "mw": "55–73, etter modus",
+            "price": "6 675 kr",
+            "highlight": false
+          }
+        },
+        "choice_light": {
+          "type": "choice",
+          "settings": {
+            "title": "2. Krev oppgitt lysstyrke.",
+            "text": "Antall lysdioder sier lite om hvor mye lys som når huden. Se etter lysstyrken i mW/cm² og anbefalt behandlingstid, som til sammen gir dosen. Tre av de åtte maskene i sammenligningen vår oppgir ikke lysstyrken i det hele tatt. Radiance Face gir opptil 37 mW/cm² når masken ligger mot huden."
+          }
+        },
+        "faq_best": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvilken rødlysmaske er best?",
+            "answer": "Det finnes ingen uavhengig norsk test som kårer en vinner. Mot rynker og slapp hud bør masken ha rødt og nær-infrarødt lys oppgitt i nanometer, oppgitt lysstyrke og ligge tett mot huden. I <a href=\"/blogs/nyheter/led-maske-best-i-test\">vår sammenligning av åtte LED-masker</a> er Radiance Face den eneste som selges i Norge med 1072 nm i tillegg til 630 og 830 nm."
+          }
+        },
+        "faq_ir": {
+          "type": "faq",
+          "settings": {
+            "question": "Hva er forskjellen på rødlysmaske og infrarød maske?",
+            "answer": "Det er stort sett det samme. En «infrarød maske» legger vekt på det nær-infrarøde lyset, som når dypere ned i huden enn det røde. De fleste gode maskene har begge deler, og det er kombinasjonen som er best undersøkt."
+          }
+        },
+        "faq_safe": {
+          "type": "faq",
+          "settings": {
+            "question": "Er rødlysmaske trygt?",
+            "answer": "Rødt lys ser ut til å være trygt på kort sikt, og masken avgir ikke UV-lys. Bruk øyebeskyttelsen som følger med. Snakk med lege først hvis du bruker legemidler som gjør huden lysømfintlig, har rosacea eller er gravid."
+          }
         }
       },
       "block_order": [
+        "proof_clinic",
+        "proof_tara",
+        "proof_standards",
+        "proof_1072",
+        "row_skinora",
+        "row_omnilux",
+        "row_currentbody",
+        "row_lumared",
+        "row_theraface",
         "note_face",
         "note_set",
         "note_neck",
         "note_clear",
         "choice_1",
+        "choice_light",
         "choice_2",
         "choice_3",
         "choice_4",
@@ -145,7 +271,10 @@
         "step_2",
         "step_3",
         "faq_1",
+        "faq_best",
         "faq_2",
+        "faq_ir",
+        "faq_safe",
         "faq_3",
         "faq_4",
         "faq_5",
@@ -154,7 +283,7 @@
       ],
       "settings": {
         "heading": "Rødlysmaske",
-        "intro": "LED-masker med rødt og nær-infrarødt lys, utviklet i Norge for hud som har begynt å endre seg. Ti minutter om kvelden, hjemme hos deg.",
+        "intro": "Rødlysmasker med rødt og nær-infrarødt lys, utviklet i Norge for hud som har begynt å endre seg. Ti minutter om kvelden, hjemme hos deg.",
         "trust_1": "Prøv i 30 dager – pengene tilbake",
         "trust_2": "Gratis frakt i hele Norge",
         "trust_3": "Del opp betalingen med Klarna",
@@ -163,16 +292,34 @@
         "button_guide": "Hvilken passer meg?",
         "card_button": "Se masken",
         "what_heading": "Hva er en rødlysmaske?",
-        "what_text": "<p>En rødlysmaske er en LED-maske som gir huden rødt og nær-infrarødt lys. Lyset trenger inn i huden uten varme og uten å skade overflaten. Rødt og nær-infrarødt lys er studert i en rekke kliniske studier på hud, og derfor brukes det i dag både på klinikk og hjemme.</p><p>Forskjellen mellom maskene ligger ikke i hvor mange farger de har, men i hvilke bølgelengder som brukes, og om masken ligger tett nok mot huden.</p>",
+        "what_text": "<p>En rødlysmaske er en LED-maske som gir huden rødt og nær-infrarødt lys. Lyset varmer ikke og skader ikke overflaten, og masken avgir ikke UV-lys. Det er samme type lys som brukes på hudklinikker, men masken bruker du hjemme.</p><p>Lyset tas opp av mitokondriene i hudcellene og kan øke energiproduksjonen i dem. Det støtter fibroblastene, cellene som lager kollagen og elastin. Rødt lys (rundt 630 nm) virker mest i de øvre hudlagene. Nær-infrarødt lys (830 nm) når dypere ned i læderhuden, og 1072 nm når enda lenger. Derfor ser du etter begge deler i en maske mot rynker og slapp hud.</p><p>Forskjellen mellom maskene ligger ikke i hvor mange farger de har, men i hvilke bølgelengder som brukes, hvor sterkt lyset er, og om masken ligger tett nok mot huden. Les mer om <a href=\"/blogs/nyheter/630-830-og-1072-nm-hva-bolgelengdene-faktisk-betyr\">hva 630, 830 og 1072 nm betyr</a>.</p>",
         "choose_heading": "Slik velger du rødlysmaske",
         "mature_heading": "Laget for moden hud",
         "mature_text": "<p>Mange LED-masker selges som et trendprodukt. Skinora er laget for kvinner med hud som har begynt å endre seg, og som vil ha en enkel kveldsrutine med noe som faktisk er gjennomtenkt. Ingen apper, ingen kompliserte programmer. Ta på masken, slapp av i ti minutter, og fortsett med hudpleien din.</p>",
         "use_heading": "Slik bruker du den",
         "use_note": "Bruk masken 3–5 ganger i uken. Lysbehandling virker gradvis, så bruk den jevnlig i 8–12 uker før du vurderer resultatet.",
         "faq_heading": "Spørsmål og svar",
-        "cta_heading": "Prøv i 30 dager.",
+        "cta_heading": "Prøv i 30 dager – pengene tilbake",
         "cta_text": "Bruk masken hjemme i en måned. Er du ikke fornøyd, får du pengene tilbake.",
-        "cta_button": "Velg din maske"
+        "cta_button": "Velg din maske",
+        "proof_label": "Derfor velger de Skinora",
+        "proof_image": "shopify://shop_images/Karoline-TheSkinMedispa_jpg.webp",
+        "proof_image_alt": "Karoline Mørch Lilledrange, kosmetisk dermatologisk sykepleier ved The Skin i Skien",
+        "proof_quote": "«Vi har testet flere LED-masker. Skinora var den som ga best passform og effekt. Nå er det den vi anbefaler.»",
+        "proof_name": "Karoline Mørch Lilledrange, kosmetisk dermatologisk sykepleier ved <a href=\"https://the-skin.no/om-oss/\">The Skin</a> i Skien, som også forhandler Skinora",
+        "proof_rating_text": "fra [antall] anmeldelser av maskene i nettbutikken vår",
+        "proof_icon_color": "#00b67a",
+        "compare_heading": "Radiance Face mot de kjente maskene",
+        "compare_text": "<p>Tallene er produsentenes egne, hentet fra produktsidene deres 11. desember 2026. Konkurrentenes priser er ordinære priser hos norske forhandlere eller hos produsenten.</p>",
+        "compare_col_name": "Maske",
+        "compare_col_nm": "Lys (nm)",
+        "compare_col_mw": "Lysstyrke (mW/cm²)",
+        "compare_col_price": "Pris",
+        "compare_note": "<p><strong>Dette viser tabellen:</strong> Radiance Face er den eneste av disse med 1072 nm, og den rimeligste. LumaRed og TheraFace oppgir sterkere lys, men sterkere er ikke automatisk bedre. Det er dosen, altså lysstyrke ganger tid, som teller. Se alle åtte maskene med fordeler og ulemper i <a href=\"/blogs/nyheter/led-maske-best-i-test\">LED-maske best i test</a>.</p>",
+        "science_heading": "Hva forskningen viser",
+        "science_text": "<p>I en randomisert, kontrollert studie med 136 deltakere fikk de som ble behandlet med rødt eller bredspektret lys to ganger i uken, signifikant høyere kollagentetthet og glattere hud etter 30 behandlinger enn kontrollgruppen (Wunsch og Matuschka, 2014). En nyere dobbeltblind studie av en hjemmemaske med rødt og nær-infrarødt lys fant signifikant bedring i kråkeføtter sammenlignet med en maske uten virksomt lys (Park mfl., 2025).</p><p>Mange av studiene er små, og resultatene varierer fra person til person. Felles for dem er jevn bruk over flere uker. Les mer i <a href=\"/blogs/nyheter/rodlysmaske-hva-forskningen-faktisk-har-undersokt\">gjennomgangen vår av forskningen på rødlysmasker</a>.</p>",
+        "safety_heading": "Er rødlysmaske trygt?",
+        "safety_text": "<p>American Academy of Dermatology skriver at rødt lys ser ut til å være trygt på kort sikt, og LED-masker avgir ikke UV-lys. Radiance Face oppfyller IEC 60601-2-57, sikkerhetsstandarden for utstyr med lys som ikke er laser, ISO 10993 for hudvennlig materiale og RoHS for farlige stoffer i elektronikk. Radiance Face og Clear leveres med øyebeskyttelse i silikon.</p><p>Bruker du legemidler som gjør huden lysømfintlig, har du rosacea eller er du gravid, snakk med lege før du begynner. Les mer om <a href=\"/blogs/nyheter/gravid-hudpleie-sikkerhet-led-masker-under-graviditet\">LED-maske under graviditet</a>.</p>"
       }
     }
   },

@@ -502,13 +502,17 @@
     {%- elsif request.page_type == 'collection' and collection.handle == 'rodlysmaske' -%}
       {%- comment -%}
         Bare samlingen «rodlysmaske». Fra-prisen er prisen på den rimeligste
-        masken i samlingen, regnet ut av sk-lp-pricing (samme tall og samme
+        rødlysmasken i samlingen (Clear er en kvisemaske og telles ikke med),
+        regnet ut av sk-lp-pricing (samme tall og samme
         skrivemåte som kortene på siden). Liquid har ingen collection.price_min,
         derfor løkken. Uten produkter skrives tittel og beskrivelse uten pris.
       {%- endcomment -%}
       {%- liquid
         assign sk_col_cheapest = nil
         for sk_col_p in collection.products
+          if sk_col_p.handle == 'skinora-clear'
+            continue
+          endif
           if sk_col_cheapest == nil or sk_col_p.price < sk_col_cheapest.price
             assign sk_col_cheapest = sk_col_p
           endif
@@ -533,7 +537,7 @@
       {%- endif -%}
       <meta
         name="description"
-        content="Rødlysmaske med rødt og nær-infrarødt lys, utviklet i Norge for moden hud. {% if sk_col_from != blank %}Fra {{ sk_col_from }}, gratis frakt{% else %}Gratis frakt{% endif %} og 30 dager pengene tilbake."
+        content="Rødlysmaske med rødt lys, 830 og 1072 nm, utviklet i Norge for moden hud. Anbefalt av hudklinikk. {% if sk_col_from != blank %}Fra {{ sk_col_from }}, gratis frakt{% else %}Gratis frakt{% endif %} og 30 dager pengene tilbake."
       >
     {%- else -%}
       <title>

@@ -357,3 +357,217 @@
     padding-block: var(--space-section-lg);
   }
 }
+
+/* ---------- Kjøpetriggere under ingressen ---------- */
+.sk-cg__proof {
+  max-width: 880px;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-5) var(--space-4);
+  background: var(--paper-150);
+  border-radius: 18px;
+  text-align: left;
+}
+
+.sk-cg .sk-cg__proof-label {
+  margin-bottom: var(--space-4);
+  color: var(--ink-900);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.sk-cg__proof-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  margin: 0 0 var(--space-5);
+}
+
+.sk-cg__proof-img {
+  display: block;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+}
+
+.sk-cg__proof-text {
+  flex: 1 1 260px;
+}
+
+.sk-cg__proof-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sk-cg .sk-cg__proof-quote p {
+  color: var(--ink-900);
+  font-family: var(--ff-serif);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+}
+
+.sk-cg__proof-name {
+  margin-top: var(--space-2);
+  color: var(--ink-500);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.sk-cg__proof-name a,
+.sk-cg__prose a {
+  color: var(--ink-900);
+  text-decoration: underline;
+}
+
+.sk-cg__proof-tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.sk-cg__proof-tiles li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-0);
+  border-radius: 12px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.sk-cg__proof-tiles strong {
+  display: block;
+  color: var(--ink-900);
+  font-weight: var(--fw-semibold);
+}
+
+.sk-cg__proof-tiles strong + span {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--ink-500);
+  font-size: var(--fs-xs);
+}
+
+.sk-cg__proof-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--sk-cg-proof-icon);
+  color: var(--paper-0);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-none);
+}
+
+.sk-cg .sk-cg__proof-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
+}
+
+.sk-cg__proof-rating strong {
+  color: var(--ink-900);
+}
+
+.sk-cg__proof-boxes {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.sk-cg__proof-boxes span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--sk-cg-proof-icon);
+  color: var(--paper-0);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-none);
+}
+
+/* ---------- Sammenligningstabell ---------- */
+.sk-cg__table-wrap {
+  margin-top: var(--space-5);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sk-cg__table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+
+.sk-cg__table th,
+.sk-cg__table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--ink-300);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sk-cg__table thead th {
+  color: var(--ink-500);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.sk-cg__table tbody th {
+  color: var(--ink-900);
+  font-weight: var(--fw-medium);
+}
+
+.sk-cg__table tr.is-ours {
+  background: var(--paper-150);
+}
+
+.sk-cg__table tr.is-ours a {
+  color: inherit;
+}
+
+.sk-cg__table strong {
+  color: var(--ink-900);
+  font-weight: var(--fw-semibold);
+}
+
+.sk-cg .sk-cg__table-note {
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .sk-cg__proof {
+    padding: var(--space-6);
+  }
+
+  .sk-cg__proof-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Grid-barn krymper ikke under innholdet sitt: uten min-width 0 gjør
+   tabellen (min 540 px) hele guide-kolonnen bredere enn skjermen på mobil. */
+.sk-cg__stack > * {
+  min-width: 0;
+}

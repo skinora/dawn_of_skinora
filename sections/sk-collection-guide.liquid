@@ -24,6 +24,8 @@
 {%- assign cg_choices = section.blocks | where: 'type', 'choice' -%}
 {%- assign cg_steps = section.blocks | where: 'type', 'step' -%}
 {%- assign cg_faqs = section.blocks | where: 'type', 'faq' -%}
+{%- assign cg_proofs = section.blocks | where: 'type', 'proof' -%}
+{%- assign cg_rows = section.blocks | where: 'type', 'compare_row' -%}
 {%- assign cg_s = section.settings -%}
 
 <div class="sk-cg">
@@ -66,6 +68,57 @@
     {%- endif -%}
     {%- if collection.description != blank -%}
       <div class="sk-cg__desc rte">{{ collection.description }}</div>
+    {%- endif -%}
+    {%- comment -%} Kjøpetriggere: fagperson, priser og standarder, høyt oppe {%- endcomment -%}
+    {%- if cg_s.proof_quote != blank or cg_proofs.size > 0 -%}
+      {%- assign cg_pf_color = cg_s.proof_icon_color | default: '#00b67a' -%}
+      <div class="sk-cg__proof" style="--sk-cg-proof-icon: {{ cg_pf_color }};">
+        {%- if cg_s.proof_label != blank -%}
+          <p class="sk-cg__proof-label">{{ cg_s.proof_label }}</p>
+        {%- endif -%}
+        {%- if cg_s.proof_quote != blank -%}
+          <figure class="sk-cg__proof-person">
+            {%- if cg_s.proof_image != blank -%}
+              {%- assign cg_pf_alt = cg_s.proof_image.alt | default: cg_s.proof_image_alt -%}
+              {{
+                cg_s.proof_image
+                | image_url: width: 360
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '180, 360',
+                  sizes: '150px',
+                  class: 'sk-cg__proof-img',
+                  alt: cg_pf_alt
+              }}
+            {%- endif -%}
+            <div class="sk-cg__proof-text">
+              <blockquote class="sk-cg__proof-quote"><p>{{ cg_s.proof_quote }}</p></blockquote>
+              {%- if cg_s.proof_name != blank -%}
+                <figcaption class="sk-cg__proof-name">{{ cg_s.proof_name }}</figcaption>
+              {%- endif -%}
+            </div>
+          </figure>
+        {%- endif -%}
+        {%- if cg_proofs.size > 0 -%}
+          <ul class="sk-cg__proof-tiles">
+            {%- for cg_pb in cg_proofs -%}
+              <li {{ cg_pb.shopify_attributes }}>
+                <span class="sk-cg__proof-icon" aria-hidden="true">★</span>
+                <span>
+                  <strong>{{ cg_pb.settings.title }}</strong>
+                  {%- if cg_pb.settings.text != blank -%}<span>{{ cg_pb.settings.text }}</span>{%- endif -%}
+                </span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if cg_rev_n > 0 and cg_s.proof_rating_text != blank -%}
+          <p class="sk-cg__proof-rating">
+            <span class="sk-cg__proof-boxes" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>
+            <span><strong>{{ cg_rev_txt }} av 5</strong> {{ cg_s.proof_rating_text | replace: '[antall]', cg_rev_n }}</span>
+          </p>
+        {%- endif -%}
+      </div>
     {%- endif -%}
     {%- if cg_s.trust_1 != blank or cg_s.trust_2 != blank or cg_s.trust_3 != blank or cg_s.trust_4 != blank -%}
       <ul class="sk-cg__trust">
@@ -145,6 +198,50 @@
         </div>
       {%- endif -%}
 
+      {%- if cg_rows.size > 0 -%}
+        <div>
+          <h2>{{ cg_s.compare_heading }}</h2>
+          {%- if cg_s.compare_text != blank -%}
+            <div class="sk-cg__prose">{{ cg_s.compare_text }}</div>
+          {%- endif -%}
+          <div class="sk-cg__table-wrap">
+            <table class="sk-cg__table">
+              <thead>
+                <tr>
+                  <th scope="col">{{ cg_s.compare_col_name }}</th>
+                  <th scope="col">{{ cg_s.compare_col_nm }}</th>
+                  <th scope="col">{{ cg_s.compare_col_mw }}</th>
+                  <th scope="col">{{ cg_s.compare_col_price }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for cg_r in cg_rows -%}
+                  {%- assign cg_r_price = cg_r.settings.price -%}
+                  {%- if cg_r.settings.product != blank -%}
+                    {%- capture cg_r_price -%}{%- render 'sk-lp-pricing', product: cg_r.settings.product, part: 'pris' -%}{%- endcapture -%}
+                  {%- endif -%}
+                  <tr{% if cg_r.settings.highlight %} class="is-ours"{% endif %} {{ cg_r.shopify_attributes }}>
+                    <th scope="row">
+                      {%- if cg_r.settings.product != blank -%}
+                        <a href="{{ cg_r.settings.product.url }}">{{ cg_r.settings.name }}</a>
+                      {%- else -%}
+                        {{ cg_r.settings.name }}
+                      {%- endif -%}
+                    </th>
+                    <td>{{ cg_r.settings.nm }}</td>
+                    <td>{{ cg_r.settings.mw }}</td>
+                    <td>{{ cg_r_price | strip }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+          {%- if cg_s.compare_note != blank -%}
+            <div class="sk-cg__prose sk-cg__table-note">{{ cg_s.compare_note }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
       {%- if cg_choices.size > 0 -%}
         <div>
           <h2>{{ cg_s.choose_heading }}</h2>
@@ -156,10 +253,24 @@
         </div>
       {%- endif -%}
 
+      {%- if cg_s.science_heading != blank -%}
+        <div>
+          <h2>{{ cg_s.science_heading }}</h2>
+          <div class="sk-cg__prose">{{ cg_s.science_text }}</div>
+        </div>
+      {%- endif -%}
+
       {%- if cg_s.mature_heading != blank -%}
         <div>
           <h2>{{ cg_s.mature_heading }}</h2>
           <div class="sk-cg__prose">{{ cg_s.mature_text }}</div>
+        </div>
+      {%- endif -%}
+
+      {%- if cg_s.safety_heading != blank -%}
+        <div>
+          <h2>{{ cg_s.safety_heading }}</h2>
+          <div class="sk-cg__prose">{{ cg_s.safety_text }}</div>
         </div>
       {%- endif -%}
 
@@ -272,46 +383,327 @@
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "header", "content": "Hero" },
-    { "type": "text", "id": "heading", "label": "H1", "info": "Tomt = samlingens tittel." },
-    { "type": "textarea", "id": "intro", "label": "Ingress" },
-    { "type": "text", "id": "trust_1", "label": "Tillitslinje 1" },
-    { "type": "text", "id": "trust_2", "label": "Tillitslinje 2" },
-    { "type": "text", "id": "trust_3", "label": "Tillitslinje 3" },
-    { "type": "text", "id": "trust_4", "label": "Tillitslinje 4" },
-    { "type": "text", "id": "button_grid", "label": "Knapp til produktene", "default": "Se maskene" },
-    { "type": "text", "id": "button_guide", "label": "Knapp til guiden", "default": "Hvilken passer meg?" },
-
-    { "type": "header", "content": "Produktkort" },
-    { "type": "text", "id": "card_button", "label": "Kortknapp", "default": "Se masken" },
-
-    { "type": "header", "content": "Guide" },
-    { "type": "text", "id": "what_heading", "label": "Hva er … (overskrift)" },
-    { "type": "richtext", "id": "what_text", "label": "Hva er … (tekst)" },
-    { "type": "text", "id": "choose_heading", "label": "Slik velger du (overskrift)" },
-    { "type": "text", "id": "mature_heading", "label": "Moden hud (overskrift)" },
-    { "type": "richtext", "id": "mature_text", "label": "Moden hud (tekst)" },
-    { "type": "text", "id": "use_heading", "label": "Slik bruker du den (overskrift)" },
-    { "type": "textarea", "id": "use_note", "label": "Merknad under trinnene" },
-
-    { "type": "header", "content": "Spørsmål og svar" },
-    { "type": "text", "id": "faq_heading", "label": "Overskrift", "default": "Spørsmål og svar" },
-
-    { "type": "header", "content": "Avsluttende CTA" },
-    { "type": "text", "id": "cta_heading", "label": "Overskrift" },
-    { "type": "textarea", "id": "cta_text", "label": "Tekst" },
-    { "type": "text", "id": "cta_button", "label": "Knapp", "default": "Velg din maske" }
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "H1",
+      "info": "Tomt = samlingens tittel."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Ingress"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Tillitslinje 1"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Tillitslinje 2"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Tillitslinje 3"
+    },
+    {
+      "type": "text",
+      "id": "trust_4",
+      "label": "Tillitslinje 4"
+    },
+    {
+      "type": "text",
+      "id": "button_grid",
+      "label": "Knapp til produktene",
+      "default": "Se maskene"
+    },
+    {
+      "type": "text",
+      "id": "button_guide",
+      "label": "Knapp til guiden",
+      "default": "Hvilken passer meg?"
+    },
+    {
+      "type": "header",
+      "content": "Kjøpetriggere (under ingressen)"
+    },
+    {
+      "type": "text",
+      "id": "proof_label",
+      "label": "Etikett"
+    },
+    {
+      "type": "image_picker",
+      "id": "proof_image",
+      "label": "Bilde av fagpersonen"
+    },
+    {
+      "type": "text",
+      "id": "proof_image_alt",
+      "label": "Alt-tekst for bildet",
+      "info": "Brukes hvis bildet ikke har egen alt-tekst."
+    },
+    {
+      "type": "textarea",
+      "id": "proof_quote",
+      "label": "Sitat"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "proof_name",
+      "label": "Hvem som sier det"
+    },
+    {
+      "type": "text",
+      "id": "proof_rating_text",
+      "label": "Tekst etter snittkarakteren",
+      "info": "[antall] byttes ut med antall anmeldelser."
+    },
+    {
+      "type": "color",
+      "id": "proof_icon_color",
+      "label": "Farge på stjerneikonene",
+      "default": "#00b67a"
+    },
+    {
+      "type": "header",
+      "content": "Sammenligning"
+    },
+    {
+      "type": "text",
+      "id": "compare_heading",
+      "label": "Overskrift"
+    },
+    {
+      "type": "richtext",
+      "id": "compare_text",
+      "label": "Tekst over tabellen"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_name",
+      "label": "Kolonne 1",
+      "default": "Maske"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_nm",
+      "label": "Kolonne 2",
+      "default": "Lys (nm)"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_mw",
+      "label": "Kolonne 3",
+      "default": "Lysstyrke (mW/cm²)"
+    },
+    {
+      "type": "text",
+      "id": "compare_col_price",
+      "label": "Kolonne 4",
+      "default": "Pris"
+    },
+    {
+      "type": "richtext",
+      "id": "compare_note",
+      "label": "Tekst under tabellen"
+    },
+    {
+      "type": "header",
+      "content": "Forskning og sikkerhet"
+    },
+    {
+      "type": "text",
+      "id": "science_heading",
+      "label": "Forskning (overskrift)"
+    },
+    {
+      "type": "richtext",
+      "id": "science_text",
+      "label": "Forskning (tekst)"
+    },
+    {
+      "type": "text",
+      "id": "safety_heading",
+      "label": "Sikkerhet (overskrift)"
+    },
+    {
+      "type": "richtext",
+      "id": "safety_text",
+      "label": "Sikkerhet (tekst)"
+    },
+    {
+      "type": "header",
+      "content": "Produktkort"
+    },
+    {
+      "type": "text",
+      "id": "card_button",
+      "label": "Kortknapp",
+      "default": "Se masken"
+    },
+    {
+      "type": "header",
+      "content": "Guide"
+    },
+    {
+      "type": "text",
+      "id": "what_heading",
+      "label": "Hva er … (overskrift)"
+    },
+    {
+      "type": "richtext",
+      "id": "what_text",
+      "label": "Hva er … (tekst)"
+    },
+    {
+      "type": "text",
+      "id": "choose_heading",
+      "label": "Slik velger du (overskrift)"
+    },
+    {
+      "type": "text",
+      "id": "mature_heading",
+      "label": "Moden hud (overskrift)"
+    },
+    {
+      "type": "richtext",
+      "id": "mature_text",
+      "label": "Moden hud (tekst)"
+    },
+    {
+      "type": "text",
+      "id": "use_heading",
+      "label": "Slik bruker du den (overskrift)"
+    },
+    {
+      "type": "textarea",
+      "id": "use_note",
+      "label": "Merknad under trinnene"
+    },
+    {
+      "type": "header",
+      "content": "Spørsmål og svar"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "Overskrift",
+      "default": "Spørsmål og svar"
+    },
+    {
+      "type": "header",
+      "content": "Avsluttende CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Overskrift"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_text",
+      "label": "Tekst"
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "Knapp",
+      "default": "Velg din maske"
+    }
   ],
   "blocks": [
+    {
+      "type": "proof",
+      "name": "Kjøpetrigger",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tittel"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Undertekst"
+        }
+      ]
+    },
+    {
+      "type": "compare_row",
+      "name": "Sammenligning: rad",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Maske"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Eget produkt",
+          "info": "Velg for våre egne masker: prisen hentes fra produktet og navnet lenker dit."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "nm",
+          "label": "Lys (nm)"
+        },
+        {
+          "type": "text",
+          "id": "mw",
+          "label": "Lysstyrke"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Pris",
+          "info": "Brukes når ingen produkt er valgt."
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Uthev raden",
+          "default": false
+        }
+      ]
+    },
     {
       "type": "product_note",
       "name": "Produktnotat",
       "limit": 8,
       "settings": [
-        { "type": "product", "id": "product", "label": "Produkt" },
-        { "type": "text", "id": "name", "label": "Kortnavn", "info": "Tomt = produkttittelen." },
-        { "type": "text", "id": "link", "label": "Lenke", "info": "Tomt = produktets egen side. Settet lenker til Radiance Face, der Face + Neck velges." },
-        { "type": "textarea", "id": "text", "label": "Velg denne hvis …" }
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produkt"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Kortnavn",
+          "info": "Tomt = produkttittelen."
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Lenke",
+          "info": "Tomt = produktets egen side. Settet lenker til Radiance Face, der Face + Neck velges."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Velg denne hvis …"
+        }
       ]
     },
     {
@@ -319,8 +711,16 @@
       "name": "Slik velger du: punkt",
       "limit": 8,
       "settings": [
-        { "type": "text", "id": "title", "label": "Tittel" },
-        { "type": "textarea", "id": "text", "label": "Tekst" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tittel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Tekst"
+        }
       ]
     },
     {
@@ -328,7 +728,11 @@
       "name": "Slik bruker du den: trinn",
       "limit": 8,
       "settings": [
-        { "type": "text", "id": "text", "label": "Trinn" }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Trinn"
+        }
       ]
     },
     {
@@ -336,13 +740,24 @@
       "name": "Spørsmål",
       "limit": 20,
       "settings": [
-        { "type": "text", "id": "question", "label": "Spørsmål" },
-        { "type": "textarea", "id": "answer", "label": "Svar", "info": "Tekst, lenker (<a href>) er tillatt. Samme tekst vises på siden og i FAQ-schemaet, der uten lenketagger." }
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Spørsmål"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Svar",
+          "info": "Tekst, lenker (<a href>) er tillatt. Samme tekst vises på siden og i FAQ-schemaet, der uten lenketagger."
+        }
       ]
     }
   ],
   "presets": [
-    { "name": "SK Rødlysmaske-guide" }
+    {
+      "name": "SK Rødlysmaske-guide"
+    }
   ]
 }
 {% endschema %}
