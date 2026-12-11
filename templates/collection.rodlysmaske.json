@@ -143,8 +143,8 @@
         "proof_clinic": {
           "type": "proof",
           "settings": {
-            "title": "Anbefalt av hudklinikk",
-            "text": "Kosmetisk dermatologisk sykepleier"
+            "title": "Anbefalt av sykepleier",
+            "text": "Kosmetisk dermatologisk sykepleier på hudklinikk"
           }
         },
         "proof_tara": {
