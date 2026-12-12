@@ -112,6 +112,7 @@
         "tall_1": {
           "type": "tall",
           "settings": {
+            "icon": "effekt",
             "label": "Effekt opptil",
             "value": "47",
             "unit": "mW/cm²",
@@ -121,6 +122,7 @@
         "tall_2": {
           "type": "tall",
           "settings": {
+            "icon": "tid",
             "label": "Økt",
             "value": "10",
             "unit": "minutter",
@@ -130,6 +132,7 @@
         "tall_3": {
           "type": "tall",
           "settings": {
+            "icon": "bolgelengde",
             "label": "Bølgelengder",
             "value": "3",
             "note": "415 · 630 · 830 nm"
@@ -138,6 +141,7 @@
         "tall_4": {
           "type": "tall",
           "settings": {
+            "icon": "batteri",
             "label": "Batteri",
             "value": "ca. 15",
             "unit": "økter",
