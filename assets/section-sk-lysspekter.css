@@ -11,7 +11,7 @@
 
 .sk-lysspekter__container {
   width: 100%;
-  max-width: var(--lp-w-text);
+  max-width: var(--lp-w-wide);
   margin-inline: auto;
   padding-inline: var(--lp-gutter);
 }
@@ -93,7 +93,7 @@
 .sk-lysspekter__stat-number {
   font-family: var(--ff-serif);
   font-size: var(--fs-3xl);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
 }
@@ -141,5 +141,54 @@
 
   .sk-lysspekter__stat-number {
     font-size: var(--fs-2xl);
+  }
+}
+
+/* ---------- Desktop: samme bredde som de andre seksjonene, større tall ---------- */
+@media (min-width: 990px) {
+  .sk-lysspekter__header {
+    margin-bottom: var(--space-6);
+  }
+
+  .sk-lysspekter__card {
+    padding: var(--space-7);
+  }
+
+  /* Grafen er 588 × 356. Ubegrenset ville den blitt over 650 px høy i full
+     bredde, så den holdes sentrert på 960 px. */
+  .sk-lysspekter__graph {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .sk-lysspekter__stats {
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  .sk-lysspekter__stat {
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .sk-lysspekter__stat-label {
+    font-size: var(--fs-sm);
+  }
+
+  .sk-lysspekter__stat-number {
+    font-size: var(--fs-4xl);
+  }
+
+  .sk-lysspekter__stat-unit {
+    font-size: var(--fs-lg);
+  }
+
+  .sk-lysspekter__stat-note {
+    font-size: var(--fs-sm);
+  }
+
+  .sk-lysspekter__footnote {
+    margin-top: var(--space-5);
+    font-size: var(--fs-sm);
   }
 }
