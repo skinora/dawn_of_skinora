@@ -1,0 +1,219 @@
+/* =============================================================
+   sk-lysspekter — nøkkeltall + lysspekter-graf
+   Tokens fra assets/typography.css (lastes globalt).
+   Venstrestilt hode som naboseksjonene (sk-pdp-cards, sk-cproof):
+   eyebrow, strek og H2. Tallkortene ligger over grafen.
+   ============================================================= */
+
+.sk-lysspekter {
+  padding-block: var(--space-section-md);
+  background: var(--paper-0);
+}
+
+.sk-lysspekter__inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+/* ---------- Hode ---------- */
+.sk-lysspekter__header {
+  margin: 0 0 var(--space-6);
+}
+
+.sk-lysspekter__eyebrow {
+  margin: 0 0 var(--space-3);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-relaxed);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.sk-lysspekter__heading {
+  margin: 0;
+  font-family: var(--ff-serif);
+  font-size: var(--fs-3xl);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+
+.sk-lysspekter__heading::before {
+  content: "";
+  display: block;
+  width: var(--space-7);
+  height: 2px;
+  margin-bottom: var(--space-5);
+  background: var(--ink-900);
+}
+
+.sk-lysspekter__intro {
+  max-width: var(--measure-intro);
+  margin: var(--space-4) 0 0;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--ink-500);
+}
+
+.sk-lysspekter__intro p {
+  margin: 0;
+}
+
+/* ---------- Tallkort (over grafen) ---------- */
+.sk-lysspekter__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
+.sk-lysspekter__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  background: var(--paper-0);
+}
+
+.sk-lysspekter__stat-icon {
+  display: block;
+  width: var(--space-5);
+  height: var(--space-5);
+  margin-bottom: var(--space-1);
+  color: var(--ink-900);
+}
+
+.sk-lysspekter__stat-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sk-lysspekter__stat-label {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.sk-lysspekter__stat-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  margin: 0;
+  color: var(--ink-900);
+}
+
+.sk-lysspekter__stat-number {
+  font-family: var(--ff-serif);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.sk-lysspekter__stat-unit {
+  font-family: var(--ff-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+  color: var(--ink-500);
+}
+
+.sk-lysspekter__stat-note {
+  margin: 0;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  color: var(--ink-500);
+}
+
+/* ---------- Grafen ---------- */
+.sk-lysspekter__card {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  background: var(--paper-0);
+}
+
+.sk-lysspekter__graph {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sk-lysspekter__footnote {
+  margin: var(--space-4) 0 0;
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--ink-400);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 990px) {
+  .sk-lysspekter__header {
+    margin-bottom: var(--space-7);
+  }
+
+  .sk-lysspekter__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .sk-lysspekter__stat {
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .sk-lysspekter__stat-icon {
+    width: var(--space-6);
+    height: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .sk-lysspekter__stat-label {
+    font-size: var(--fs-sm);
+  }
+
+  .sk-lysspekter__stat-number {
+    font-size: var(--fs-4xl);
+  }
+
+  .sk-lysspekter__stat-unit {
+    font-size: var(--fs-lg);
+  }
+
+  .sk-lysspekter__stat-note {
+    font-size: var(--fs-sm);
+  }
+
+  .sk-lysspekter__card {
+    padding: var(--space-6);
+  }
+
+  /* Grafen er 588 × 356. Holdes sentrert på 720 px så den ikke
+     dominerer seksjonen på brede skjermer. */
+  .sk-lysspekter__graph {
+    width: min(100%, 720px);
+    margin-inline: auto;
+  }
+
+  .sk-lysspekter__footnote {
+    margin-top: var(--space-5);
+    font-size: var(--fs-sm);
+  }
+}

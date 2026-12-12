@@ -1,0 +1,228 @@
+{%- comment -%}
+  sk-lysspekter.liquid
+  Lysspekter-graf + nøkkeltall for én LED-maske. Gjenbrukbar: alt innhold
+  kommer fra innstillingene og «tall»-blokkene (maks 4).
+
+  Grafen er en SVG i assets/ og vises som <img> med alt-tekst. Liquid kan
+  ikke lime inn en asset inline ut fra et filnavn, og <img> gir i tillegg
+  lazy-lasting, caching og en bildefil Google kan indeksere. Alt som skal
+  leses av kunder, søkemotorer og AI-boter (tall, bølgelengder, forbehold)
+  står derfor som ekte tekst i HTML-en, ikke inne i grafen.
+
+  Ingen priser her. Se CLAUDE.md «Prices and campaigns».
+{%- endcomment -%}
+
+<link rel="stylesheet" href="{{ 'section-sk-lysspekter.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'section-sk-lysspekter.css' | asset_url }}"></noscript>
+
+{%- liquid
+  assign eyebrow = section.settings.eyebrow
+  assign heading = section.settings.heading
+  assign intro = section.settings.intro
+  assign graph = section.settings.graph_asset | strip
+  assign graph_alt = section.settings.graph_alt
+  assign footnote = section.settings.footnote
+-%}
+
+<section
+  class="sk-lysspekter"
+  {%- if heading != blank %} aria-labelledby="sk-lysspekter-title-{{ section.id }}"{% endif -%}
+>
+  <div class="page-width">
+    <div class="sk-lysspekter__inner">
+      {%- if eyebrow != blank or heading != blank or intro != blank -%}
+        <div class="sk-lysspekter__header">
+          {%- if eyebrow != blank -%}
+            <p class="sk-lysspekter__eyebrow">{{ eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if heading != blank -%}
+            <h2 class="sk-lysspekter__heading" id="sk-lysspekter-title-{{ section.id }}">
+              {{- heading | escape -}}
+            </h2>
+          {%- endif -%}
+          {%- if intro != blank -%}
+            <div class="sk-lysspekter__intro">{{ intro }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="sk-lysspekter__stats">
+          {%- for block in section.blocks -%}
+            <div class="sk-lysspekter__stat" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                <span class="sk-lysspekter__stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    {%- case block.settings.icon -%}
+                      {%- when 'effekt' -%}
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+                      {%- when 'tid' -%}
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                      {%- when 'bolgelengde' -%}
+                        <path d="M2.5 12c1.6-5.5 3.2-5.5 4.75 0s3.2 5.5 4.75 0 3.2-5.5 4.75 0 3.2 5.5 4.75 0"/>
+                      {%- when 'batteri' -%}
+                        <rect x="2.5" y="7.5" width="16" height="9" rx="2"/>
+                        <path d="M21.5 10.5v3M6 10.5v3M9.5 10.5v3M13 10.5v3"/>
+                    {%- endcase -%}
+                  </svg>
+                </span>
+              {%- endif -%}
+              <dt class="sk-lysspekter__stat-label">{{ block.settings.label | escape }}</dt>
+              <dd class="sk-lysspekter__stat-value">
+                <span class="sk-lysspekter__stat-number">{{ block.settings.value | escape }}</span>
+                {%- if block.settings.unit != blank -%}
+                  <span class="sk-lysspekter__stat-unit">{{ block.settings.unit | escape }}</span>
+                {%- endif -%}
+              </dd>
+              {%- if block.settings.note != blank -%}
+                <dd class="sk-lysspekter__stat-note">{{ block.settings.note | escape }}</dd>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      <figure class="sk-lysspekter__card">
+        {%- if graph != blank -%}
+          <img
+            class="sk-lysspekter__graph"
+            src="{{ graph | asset_url }}"
+            alt="{{ graph_alt | escape }}"
+            width="588"
+            height="356"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- endif -%}
+
+        {%- if footnote != blank -%}
+          <figcaption class="sk-lysspekter__footnote">{{ footnote | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SK – Lysspekter",
+  "tag": "section",
+  "class": "sk-lp-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Etikett",
+      "default": "LYSSPEKTER"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Lyset i masken"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Ingress (valgfri)"
+    },
+    {
+      "type": "text",
+      "id": "graph_asset",
+      "label": "SVG-graf (filnavn i assets)",
+      "info": "For eksempel skinora-radiance-spektrum.svg",
+      "default": "skinora-radiance-spektrum.svg"
+    },
+    {
+      "type": "text",
+      "id": "graph_alt",
+      "label": "Alt-tekst for grafen",
+      "info": "Beskriv bølgelengdene. Leses av skjermlesere, Google og AI-boter.",
+      "default": "Lysspekter for masken med topper ved hver bølgelengde"
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Fotnote",
+      "default": "Effekt målt som punktmåling mot LED-flaten. Snittet over ansiktet er lavere. Spekteret er et estimat basert på oppgitte bølgelengder."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tall",
+      "name": "Tall",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikon",
+          "options": [
+            { "value": "none", "label": "Ingen" },
+            { "value": "effekt", "label": "Effekt (sol)" },
+            { "value": "tid", "label": "Tid (klokke)" },
+            { "value": "bolgelengde", "label": "Bølgelengde (bølge)" },
+            { "value": "batteri", "label": "Batteri" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etikett (over tallet)",
+          "default": "Økt"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Verdi",
+          "default": "10"
+        },
+        {
+          "type": "text",
+          "id": "unit",
+          "label": "Enhet"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Undertekst",
+          "default": "Per behandling"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SK – Lysspekter (Radiance)",
+      "settings": {
+        "heading": "Lyset i Skinora® Radiance",
+        "graph_asset": "skinora-radiance-spektrum.svg",
+        "graph_alt": "Lysspekter for Skinora Radiance med rødt lys på 630 nm og nær-infrarødt på 830 og 1072 nm"
+      },
+      "blocks": [
+        { "type": "tall", "settings": { "label": "Effekt", "value": "37", "unit": "mW/cm²", "note": "Rødt + nær-infrarødt" } },
+        { "type": "tall", "settings": { "label": "Økt", "value": "10", "unit": "minutter", "note": "Per behandling" } },
+        { "type": "tall", "settings": { "label": "Bølgelengder", "value": "3", "note": "630 · 830 · 1072 nm" } },
+        { "type": "tall", "settings": { "label": "Batteri", "value": "ca. 15", "unit": "økter", "note": "Per lading" } }
+      ]
+    },
+    {
+      "name": "SK – Lysspekter (Clear)",
+      "settings": {
+        "heading": "Lyset i Skinora® Clear",
+        "graph_asset": "skinora-clear-spektrum.svg",
+        "graph_alt": "Lysspekter for Skinora Clear med blått lys på 415 nm, rødt på 630 nm og nær-infrarødt på 830 nm"
+      },
+      "blocks": [
+        { "type": "tall", "settings": { "label": "Effekt opptil", "value": "47", "unit": "mW/cm²", "note": "Blått + nær-infrarødt" } },
+        { "type": "tall", "settings": { "label": "Økt", "value": "10", "unit": "minutter", "note": "Per behandling" } },
+        { "type": "tall", "settings": { "label": "Bølgelengder", "value": "3", "note": "415 · 630 · 830 nm" } },
+        { "type": "tall", "settings": { "label": "Batteri", "value": "ca. 15", "unit": "økter", "note": "Per lading" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
