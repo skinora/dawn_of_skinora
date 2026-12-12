@@ -157,7 +157,7 @@
   /* Grafen er 588 × 356. Ubegrenset ville den blitt over 650 px høy i full
      bredde, så den holdes sentrert på 960 px. */
   .sk-lysspekter__graph {
-    max-width: 960px;
+    width: min(100%, 960px);
     margin-inline: auto;
   }
 
