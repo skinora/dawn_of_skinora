@@ -1,0 +1,350 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "guide": {
+      "type": "sk-collection-guide",
+      "blocks": {
+        "proof_clinic": {
+          "type": "proof",
+          "settings": {
+            "title": "Anbefalt av Karoline på The Skin",
+            "text": "Kosmetisk dermatologisk sykepleier i Skien"
+          }
+        },
+        "proof_tara": {
+          "type": "proof",
+          "settings": {
+            "title": "Vinner «High tech»",
+            "text": "Taras Pro Age Favoritter 2026, kåret av leserne"
+          }
+        },
+        "proof_standards": {
+          "type": "proof",
+          "settings": {
+            "title": "Sikkerhetsstandarder",
+            "text": "IEC 60601-2-57 · ISO 10993 · RoHS"
+          }
+        },
+        "proof_lager": {
+          "type": "proof",
+          "settings": {
+            "title": "Sendes fra norsk lager",
+            "text": "2–4 virkedager, gratis frakt i hele Norge"
+          }
+        },
+        "row_face": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Skinora Radiance Face",
+            "product": "skinora-radiance-face",
+            "nm": "630, 830 og <strong>1072</strong>",
+            "mw": "Moden hud i ansiktet",
+            "price": "",
+            "highlight": true
+          }
+        },
+        "row_neck": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Skinora Radiance Neck",
+            "product": "skinora-radiance-neck",
+            "nm": "630, 830 og <strong>1072</strong>",
+            "mw": "Hals og dekolletasje",
+            "price": "",
+            "highlight": true
+          }
+        },
+        "row_clear": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Skinora Clear",
+            "product": "skinora-clear",
+            "nm": "415, 630 og 830",
+            "mw": "Uren hud og utbrudd",
+            "price": "",
+            "highlight": true
+          }
+        },
+        "row_omnilux": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Omnilux Contour Face",
+            "nm": "633 og 830",
+            "mw": "Moden hud i ansiktet",
+            "price": "5 290 kr",
+            "highlight": false
+          }
+        },
+        "row_currentbody": {
+          "type": "compare_row",
+          "settings": {
+            "name": "CurrentBody (original)",
+            "nm": "633 og 830",
+            "mw": "Moden hud i ansiktet",
+            "price": "3 809 kr",
+            "highlight": false
+          }
+        },
+        "row_shark": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Shark CryoGlow",
+            "nm": "415 og 630–830",
+            "mw": "Ansiktet, med kjøling under øynene",
+            "price": "4 299 kr",
+            "highlight": false
+          }
+        },
+        "note_face": {
+          "type": "product_note",
+          "settings": {
+            "product": "skinora-radiance-face",
+            "name": "Radiance Face",
+            "text": "Velg denne hvis du vil ha fastere, jevnere og mer uthvilt hud i ansiktet. 630, 830 og 1072 nm."
+          }
+        },
+        "note_set": {
+          "type": "product_note",
+          "settings": {
+            "product": "skinora-radiance-face-neck-1",
+            "name": "Radiance Face + Neck",
+            "text": "Velg dette hvis du vil behandle hele området fra panne til dekolletasje. Det mest komplette valget.",
+            "link": "/products/skinora-radiance-face"
+          }
+        },
+        "note_neck": {
+          "type": "product_note",
+          "settings": {
+            "product": "skinora-radiance-neck",
+            "name": "Radiance Neck",
+            "text": "Velg denne hvis hals og dekolletasje er det du legger mest merke til. 630, 830 og 1072 nm."
+          }
+        },
+        "note_clear": {
+          "type": "product_note",
+          "settings": {
+            "product": "skinora-clear",
+            "name": "Clear",
+            "text": "Velg denne hvis du har uren hud og vil ha roligere hud med færre utbrudd. 415, 630 og 830 nm."
+          }
+        },
+        "choice_1": {
+          "type": "choice",
+          "settings": {
+            "title": "1. Start med hva huden trenger.",
+            "text": "Mot fine linjer, glød og fasthet er rødt og nær-infrarødt lys best undersøkt. Mot uren hud og utbrudd er blått lys det relevante. En maske med sju farger og mange programmer gjør ikke nødvendigvis noe av det bedre."
+          }
+        },
+        "choice_light": {
+          "type": "choice",
+          "settings": {
+            "title": "2. Krev oppgitt lysstyrke.",
+            "text": "Antall lysdioder sier lite om hvor mye lys som når huden. Se etter lysstyrken i mW/cm² og anbefalt behandlingstid, som til sammen gir dosen. Tre av de åtte maskene i sammenligningen vår oppgir ikke lysstyrken i det hele tatt. Radiance Face gir opptil 37 mW/cm² når masken ligger mot huden."
+          }
+        },
+        "choice_nm": {
+          "type": "choice",
+          "settings": {
+            "title": "3. Se på bølgelengdene i nanometer.",
+            "text": "Seriøse produsenter oppgir bølgelengdene i nm, ikke bare fargene. Radiance Face og Radiance Neck bruker 630, 830 og 1072 nm. Clear bruker 415, 630 og 830 nm."
+          }
+        },
+        "choice_3": {
+          "type": "choice",
+          "settings": {
+            "title": "4. Passform og dekning.",
+            "text": "Lyset virker best når masken ligger tett mot huden. En myk silikonmaske følger ansiktet bedre enn en stiv maske med luft mellom lyset og huden. Glem ikke halsen – det er der mange først ser tegn til alder."
+          }
+        },
+        "choice_4": {
+          "type": "choice",
+          "settings": {
+            "title": "5. Kjøp med trygghet.",
+            "text": "Velg et merke som oppgir hvem som står bak, og som har CE-merking og øyebeskyttelse. Hos oss kan du prøve i 30 dager, og du får pengene tilbake hvis masken ikke er noe for deg."
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "text": "Rens huden og tørk den."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "text": "Ta på masken og start behandlingen – 10–15 minutter."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "text": "Fortsett med den vanlige hudpleien din."
+          }
+        },
+        "faq_works": {
+          "type": "faq",
+          "settings": {
+            "question": "Fungerer en LED-maske?",
+            "answer": "Rødt og nær-infrarødt lys er undersøkt i en rekke studier av hud, og mange opplever jevnere tone og mer glød etter noen uker med jevn bruk. Det som teller, er regelmessighet: typisk 3–5 ganger i uken i minst 8–12 uker. En LED-maske gir ikke samme effekt som behandling hos hudlege, men er et skånsomt tillegg til hudpleien du allerede har."
+          }
+        },
+        "faq_best": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvilken LED-maske er best?",
+            "answer": "Det finnes ingen uavhengig norsk test som kårer en vinner. Velg etter hudbehov: rødt og nær-infrarødt lys mot rynker og slapp hud, blått lys mot uren hud. Masken bør oppgi bølgelengder og lysstyrke og ligge tett mot huden. Se <a href=\"/blogs/nyheter/led-maske-best-i-test\">vår sammenligning av åtte LED-masker</a>."
+          }
+        },
+        "faq_choose": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvilken maske skal jeg velge?",
+            "answer": "Radiance Face er for moden hud, glød og fasthet, med rødt og nær-infrarødt lys. Clear er for hud som er utsatt for utbrudd, med blått og rødt lys. Radiance Neck dekker hals, kjeve og dekolletasje. Vil du ha både ansikt og hals, er Face + Neck-pakken rimeligere enn å kjøpe dem hver for seg."
+          }
+        },
+        "faq_red": {
+          "type": "faq",
+          "settings": {
+            "question": "Hva er forskjellen på LED-maske og rødlysmaske?",
+            "answer": "«LED-maske» er samlebetegnelsen. En rødlysmaske er en LED-maske som bruker rødt og ofte nær-infrarødt lys. Radiance Face og Radiance Neck er rødlysmasker. Clear har i tillegg blått lys (415 nm) for uren hud."
+          }
+        },
+        "faq_safe": {
+          "type": "faq",
+          "settings": {
+            "question": "Er LED-maske farlig?",
+            "answer": "LED-masker bruker synlig og nær-infrarødt lys uten UV-stråling, og de fleste tåler dem godt. Bruk øyebeskyttelsen og hold deg til anbefalt tid. Har du epilepsi, lysfølsom hud eller bruker lysømfintlige medisiner, bør du snakke med lege før du begynner."
+          }
+        },
+        "faq_often": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvor ofte bør jeg bruke masken?",
+            "answer": "10–15 minutter, 3–5 ganger i uken, på ren og tørr hud. Mer er ikke nødvendigvis bedre. Det er jevn bruk over tid som teller."
+          }
+        },
+        "faq_pregnant": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan jeg bruke LED-maske når jeg er gravid?",
+            "answer": "Det finnes lite forskning på LED-masker under graviditet. Snakk med lege eller jordmor før du bruker masken mens du er gravid eller ammer."
+          }
+        },
+        "faq_botox": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan jeg bruke LED-maske etter Botox eller filler?",
+            "answer": "Vent til huden har roet seg etter behandlingen, og spør behandleren din først. Se <a href=\"/blogs/nyheter/nar-kan-du-bruke-led-maske-etter-botox-filler-laser-og-microneedling\">guiden vår om ventetid etter Botox, filler, laser og microneedling</a>."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Hva hvis den ikke passer meg?",
+            "answer": "Du kan prøve masken i 30 dager. Hvis den ikke er noe for deg, får du pengene tilbake."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Hvor raskt får jeg masken?",
+            "answer": "Vi sender fra norsk lager, og leveringstiden er 2–4 virkedager. Frakten er gratis i hele Norge."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan jeg dele opp betalingen?",
+            "answer": "Ja, du kan betale med Klarna i kassen."
+          }
+        }
+      },
+      "block_order": [
+        "proof_clinic",
+        "proof_tara",
+        "proof_standards",
+        "proof_lager",
+        "row_face",
+        "row_neck",
+        "row_clear",
+        "row_omnilux",
+        "row_currentbody",
+        "row_shark",
+        "note_face",
+        "note_set",
+        "note_neck",
+        "note_clear",
+        "choice_1",
+        "choice_light",
+        "choice_nm",
+        "choice_3",
+        "choice_4",
+        "step_1",
+        "step_2",
+        "step_3",
+        "faq_works",
+        "faq_best",
+        "faq_choose",
+        "faq_red",
+        "faq_safe",
+        "faq_often",
+        "faq_pregnant",
+        "faq_botox",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ],
+      "settings": {
+        "heading": "LED-maske",
+        "intro": "LED-masker utviklet i Norge: rødt og nær-infrarødt lys for moden hud og hals, blått lys for uren hud. 10–15 minutter, hjemme hos deg.",
+        "trust_1": "Prøv i 30 dager – pengene tilbake",
+        "trust_2": "Gratis frakt i hele Norge",
+        "trust_3": "Del opp betalingen med Klarna",
+        "trust_4": "Utviklet i Norge",
+        "button_grid": "Se maskene",
+        "button_guide": "Hvilken passer meg?",
+        "card_button": "Se masken",
+        "what_heading": "Hva er en LED-maske?",
+        "what_text": "<p>En LED-maske er en myk maske med lysdioder som gir huden lys med bestemte bølgelengder. Rødt og nær-infrarødt lys brukes mot fine linjer og slapp hud, blått lys mot uren hud. Skinora-maskene er anbefalt av hudklinikken The Skin, og du kan prøve dem i 30 dager med pengene tilbake. Lyset varmer ikke, og maskene avgir ikke UV-lys.</p><p>Rødt lys (630 nm) virker i de øvre hudlagene. Nær-infrarødt lys (830 og 1072 nm) er usynlig og når dypere ned i huden, der kollagen og elastin dannes. Blått lys (415 nm) virker helt ytterst i huden og brukes mot hud som er utsatt for utbrudd. Les mer om hver farge i <a href=\"/blogs/nyheter/hva-hver-led-farge-faktisk-gjor\">guiden vår til LED-farger</a>.</p><p>Forskjellen mellom maskene ligger ikke i hvor mange farger de har, men i hvilke bølgelengder som brukes, hvor sterkt lyset er, og om masken ligger tett mot huden. Er det rødt og infrarødt lys mot rynker du er ute etter, finner du det under <a href=\"/collections/rodlysmaske\">rødlysmasker</a>.</p>",
+        "choose_heading": "Slik velger du LED-maske",
+        "mature_heading": "Én maske per hudbehov",
+        "mature_text": "<p>Mange LED-masker selges med mange farger og programmer som skal gjøre alt. Vi har heller laget én maske per hudbehov: Radiance Face for moden hud i ansiktet, Radiance Neck for hals og dekolletasje og Clear for uren hud. Ingen apper og ingen kompliserte programmer. Ta på masken, slapp av i 10–15 minutter, og fortsett med hudpleien din.</p>",
+        "use_heading": "Slik bruker du den",
+        "use_note": "Bruk masken 3–5 ganger i uken. Lysbehandling virker gradvis, så bruk den jevnlig i 8–12 uker før du vurderer resultatet.",
+        "faq_heading": "Spørsmål og svar",
+        "cta_heading": "Prøv i 30 dager – pengene tilbake",
+        "cta_text": "Bruk masken hjemme i en måned. Er du ikke fornøyd, får du pengene tilbake.",
+        "cta_button": "Velg din maske",
+        "proof_label": "Derfor velger de Skinora",
+        "proof_image": "shopify://shop_images/Karoline-TheSkinMedispa_jpg.webp",
+        "proof_image_alt": "Karoline Mørch Lilledrange, kosmetisk dermatologisk sykepleier ved The Skin i Skien",
+        "proof_quote": "«Vi har testet flere LED-masker. Skinora var den som ga best passform og effekt. Nå er det den vi anbefaler.»",
+        "proof_name": "Karoline Mørch Lilledrange, kosmetisk dermatologisk sykepleier ved <a href=\"https://the-skin.no/om-oss/\">The Skin</a> i Skien, som også forhandler Skinora",
+        "proof_rating_text": "fra [antall] anmeldelser av maskene i nettbutikken vår",
+        "proof_icon_color": "#00b67a",
+        "compare_heading": "Skinora mot de kjente LED-maskene",
+        "compare_text": "<p>Tallene for de andre maskene er produsentenes egne, hentet fra produktsidene deres 11. desember 2026. Prisene er ordinære priser hos norske forhandlere eller hos produsenten.</p>",
+        "compare_col_name": "Maske",
+        "compare_col_nm": "Lys (nm)",
+        "compare_col_mw": "Laget for",
+        "compare_col_price": "Pris",
+        "compare_note": "<p><strong>Dette viser tabellen:</strong> Skinora har én maske per hudbehov, og Radiance-maskene er de eneste i tabellen med 1072 nm. Shark CryoGlow har både blått og rødt lys i samme maske, men oppgir ikke lysstyrken. Se alle åtte maskene med fordeler og ulemper i <a href=\"/blogs/nyheter/led-maske-best-i-test\">LED-maske best i test</a>.</p>",
+        "science_heading": "Hva forskningen viser",
+        "science_text": "<p>I en randomisert, kontrollert studie med 136 deltakere fikk de som ble behandlet med rødt eller bredspektret lys to ganger i uken, signifikant høyere kollagentetthet og glattere hud etter 30 behandlinger enn kontrollgruppen (Wunsch og Matuschka, 2014). En nyere dobbeltblind studie av en hjemmemaske med rødt og nær-infrarødt lys fant signifikant bedring i kråkeføtter sammenlignet med en maske uten virksomt lys (Park mfl., 2025).</p><p>Blått lys er undersøkt mot mild til moderat akne, ofte i kombinasjon med rødt lys. Les mer om <a href=\"/blogs/nyheter/blatt-lys-mot-akne-hvordan-bla-led-behandling-virker\">blått lys mot akne</a> og i <a href=\"/blogs/nyheter/rodlysmaske-hva-forskningen-faktisk-har-undersokt\">gjennomgangen vår av forskningen på rødt lys</a>. Mange av studiene er små, og resultatene varierer fra person til person. Felles for dem er jevn bruk over flere uker.</p>",
+        "safety_heading": "Er LED-maske trygt?",
+        "safety_text": "<p>American Academy of Dermatology skriver at rødt lys ser ut til å være trygt på kort sikt, og LED-masker avgir ikke UV-lys. Radiance Face oppfyller IEC 60601-2-57, sikkerhetsstandarden for utstyr med lys som ikke er laser, ISO 10993 for hudvennlig materiale og RoHS for farlige stoffer i elektronikk. Radiance Face og Clear leveres med øyebeskyttelse i silikon.</p><p>Har du epilepsi, bruker du legemidler som gjør huden lysømfintlig, har du rosacea eller er du gravid, snakk med lege før du begynner. Les mer om <a href=\"/blogs/nyheter/gravid-hudpleie-sikkerhet-led-masker-under-graviditet\">LED-maske under graviditet</a>.</p>"
+      }
+    }
+  },
+  "order": [
+    "guide"
+  ]
+}
