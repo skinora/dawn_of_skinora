@@ -31,7 +31,7 @@
         "deadline_iso": "",
         "deadline_label": "Tilbudet slutter om",
         "demand_text": "Stor pågang",
-        "aria_label": "Kampanje på Skinora Clear",
+        "aria_label": "Kampanje på Skinora® Clear",
         "product": "skinora-clear"
       }
     },
@@ -331,7 +331,7 @@
       "settings": {
         "eyebrow": "ÆRLIG SNAKK",
         "heading": "Skinora® Clear er ikke for alle.",
-        "intro": "<p>Vi har bygget Skinora Clear for én type kunde. Hvis du kjenner deg igjen i punktene under, er ikke dette riktig produkt for deg — og det er helt greit. Vi vil heller at du finner det som virker.</p>",
+        "intro": "<p>Vi har bygget Skinora® Clear for én type kunde. Hvis du kjenner deg igjen i punktene under, er ikke dette riktig produkt for deg — og det er helt greit. Vi vil heller at du finner det som virker.</p>",
         "closing": "<h3>Hvis du nikker nei til alle fire — er du nøyaktig den vi bygget dette for.</h3><p>Vi gir deg 30 dager på å bevise det for deg selv.</p>",
         "cta_label": "PRØV RISIKOFRITT I 30 DAGER →",
         "cta_url": "#kjop",
@@ -348,7 +348,7 @@
         "unit": "kr",
         "once_label": "Én gang",
         "lead": "I klinikken betaler du 800–1 500 kr for hver behandling.",
-        "kicker": "Skinora koster som noen få økter – så er masken din. Bruk den hjemme, så ofte du vil.",
+        "kicker": "Skinora® koster som noen få økter – så er masken din. Bruk den hjemme, så ofte du vil.",
         "show_cta": true,
         "cta_label": "Prøv risikofritt i 30 dager",
         "cta_link": "/products/skinora-clear",
@@ -519,7 +519,7 @@
           "type": "review",
           "settings": {
             "priority": 10,
-            "text": "Hver eneste måned, en uke før mensen, kom de samme betente kvisene langs kjeven og haken. Jeg avlyste dater, droppet trening og la et tykt lag foundation før jeg gikk ut for å hente posten. Etter 5 uker med Skinora er utbruddene færre, mindre røde, og de gror på dager i stedet for uker. I går gikk jeg på jobb uten sminke. Bare det er verdt hver krone.",
+            "text": "Hver eneste måned, en uke før mensen, kom de samme betente kvisene langs kjeven og haken. Jeg avlyste dater, droppet trening og la et tykt lag foundation før jeg gikk ut for å hente posten. Etter 5 uker med Skinora® er utbruddene færre, mindre røde, og de gror på dager i stedet for uker. I går gikk jeg på jobb uten sminke. Bare det er verdt hver krone.",
             "author": "Ida L., 28, Bergen",
             "concern_tag": "Rødhet & utbrudd · 10 min, 5x/uke",
             "usage_tag": "",
@@ -535,7 +535,7 @@
           "type": "review",
           "settings": {
             "priority": 10,
-            "text": "To runder med antibiotika, retinol som svidde, syrer som gjorde huden tynn og rød – jeg hadde brukt over 30 000 kr på huden min uten å bli bedre. Skinora var ærlig talt et siste forsøk før jeg booket ny time hos hudlege. Etter 6 uker er huden roligere enn den har vært siden 20-årene. Jeg ser meg selv i speilet uten å lete etter feil for første gang på årevis.",
+            "text": "To runder med antibiotika, retinol som svidde, syrer som gjorde huden tynn og rød – jeg hadde brukt over 30 000 kr på huden min uten å bli bedre. Skinora® var ærlig talt et siste forsøk før jeg booket ny time hos hudlege. Etter 6 uker er huden roligere enn den har vært siden 20-årene. Jeg ser meg selv i speilet uten å lete etter feil for første gang på årevis.",
             "author": "Emilie K., 34, Oslo",
             "concern_tag": "Tørr, uren hud · 10 min, 4x/uke",
             "usage_tag": "",
@@ -875,10 +875,10 @@
       ],
       "settings": {
         "eyebrow": "OPPDAG MER",
-        "heading": "Andre Skinora-produkter",
+        "heading": "Andre Skinora®-produkter",
         "subheading": "Bygg ditt komplette LED-rituale – designet for ansikt, hals og kropp.",
         "show_section_cta": true,
-        "section_cta_text": "Se alle Skinora-produkter",
+        "section_cta_text": "Se alle Skinora®-produkter",
         "section_cta_url": "shopify://collections/all",
         "background_color": ""
       }

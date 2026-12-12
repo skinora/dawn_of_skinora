@@ -27,7 +27,7 @@
         "deadline_iso": "",
         "deadline_label": "Tilbudet slutter om",
         "demand_text": "Stor pågang",
-        "aria_label": "Kampanje på Skinora Radiance Face"
+        "aria_label": "Kampanje på Skinora® Radiance Face"
       }
     },
     "hero": {
@@ -61,7 +61,7 @@
         "image": "shopify://shop_images/skinora-in-use.webp",
         "image_mobile": "shopify://shop_images/skinora-radiance-face-in-use_2.webp",
         "hero_video_url": "",
-        "eyebrow": "Skinora Radiance Face",
+        "eyebrow": "Skinora® Radiance Face",
         "title": "LED-masken du bruker i sofaen",
         "text_line_1": "Rødt og nær-infrarødt lys fra hver diode · 10–15 minutter om kvelden",
         "rating_source": "store",
@@ -163,7 +163,7 @@
       ],
       "settings": {
         "eyebrow": "LYSSPEKTER",
-        "heading": "Lyset i Skinora Radiance",
+        "heading": "Lyset i Skinora® Radiance",
         "graph_asset": "skinora-radiance-spektrum.svg",
         "graph_alt": "Lysspekter for Skinora Radiance med rødt lys på 630 nm og nær-infrarødt på 830 og 1072 nm",
         "footnote": "Effekt målt som punktmåling mot LED-flaten. Snittet over ansiktet er lavere. Spekteret er et estimat basert på oppgitte bølgelengder."
@@ -285,7 +285,7 @@
         "image": "shopify://shop_images/Karoline-TheSkinMedispa_jpg.webp",
         "image_alt": "The Skin hudklinikk  anbefaler Skinora LED masker",
         "image_focus_y": 30,
-        "quote": "Vi har testet flere LED-masker. Skinora var den som ga best passform og effekt. Nå er det den vi anbefaler.",
+        "quote": "Vi har testet flere LED-masker. Skinora® var den som ga best passform og effekt. Nå er det den vi anbefaler.",
         "name": "Karoline Mørch Lilledrange",
         "role": "Dermatologisk sykepleier",
         "clinic": "The Skin",
@@ -887,10 +887,10 @@
       "name": "LP Cross-sell",
       "settings": {
         "eyebrow": "OPPDAG MER",
-        "heading": "Andre Skinora-produkter",
+        "heading": "Andre Skinora®-produkter",
         "subheading": "Masker for ansikt, hals og kropp.",
         "show_section_cta": true,
-        "section_cta_text": "Se alle Skinora-produkter",
+        "section_cta_text": "Se alle Skinora®-produkter",
         "section_cta_url": "",
         "background_color": ""
       }

@@ -81,11 +81,11 @@
         "reason_2_text": "Myk og lett, og den sitter tett. Behandlingen blir en stund for deg selv",
         "reason_3_title": "Du ser det selv i speilet",
         "reason_3_text": "Med jevnlig bruk er det speilet ditt som overbeviser deg, ikke oss.",
-        "body": "<p>Skinora selges gjennom norske hudklinikker, som hjemmebehandling mellom timene. Det er den samme masken du får her.</p>",
+        "body": "<p>Skinora® selges gjennom norske hudklinikker, som hjemmebehandling mellom timene. Det er den samme masken du får her.</p>",
         "image": "shopify://shop_images/Karoline-TheSkinMedispa_jpg.webp",
         "image_alt": "The Skin hudklinikk  anbefaler Skinora LED masker",
         "image_focus_y": 30,
-        "quote": "Vi har testet flere LED-masker. Skinora var den som ga best passform og effekt. Nå er det den vi anbefaler.",
+        "quote": "Vi har testet flere LED-masker. Skinora® var den som ga best passform og effekt. Nå er det den vi anbefaler.",
         "name": "Karoline Mørch Lilledrange",
         "role": "Dermatologisk sykepleier",
         "clinic": "The Skin",
@@ -101,7 +101,7 @@
       "name": "SK Led Light Work",
       "settings": {
         "sk_led_light_work_eyebrow": "VITENSKAPEN BAK SKINORA LED",
-        "sk_led_light_work_heading": "Hvordan Fungerer Skinora LED Lys",
+        "sk_led_light_work_heading": "Hvordan Fungerer Skinora® LED Lys",
         "sk_led_light_work_subheading": "Oppdag hver bølgelengdes rolige effekt, steg for steg"
       },
       "disabled": true
@@ -153,7 +153,7 @@
       ],
       "settings": {
         "eyebrow": "LYSSPEKTER",
-        "heading": "Lyset i Skinora Clear",
+        "heading": "Lyset i Skinora® Clear",
         "graph_asset": "skinora-clear-spektrum.svg",
         "graph_alt": "Lysspekter for Skinora Clear med blått lys på 415 nm, rødt på 630 nm og nær-infrarødt på 830 nm",
         "footnote": "Effekt målt som punktmåling mot LED-flaten. Snittet over ansiktet er lavere. Spekteret er et estimat basert på oppgitte bølgelengder."
@@ -167,7 +167,7 @@
         "unit": "kr",
         "once_label": "Én gang",
         "lead": "I klinikken betaler du 800–1 500 kr for hver behandling.",
-        "kicker": "Skinora koster som noen få økter – så er masken din. Bruk den hjemme, så ofte du vil.",
+        "kicker": "Skinora® koster som noen få økter – så er masken din. Bruk den hjemme, så ofte du vil.",
         "show_cta": true,
         "cta_label": "Prøv risikofritt i 30 dager",
         "cta_link": "",
@@ -212,7 +212,7 @@
       "type": "sk-product-faq-accordion",
       "name": "SK Product FAQ",
       "settings": {
-        "title": "Spørsmål og svar om Skinora Clear",
+        "title": "Spørsmål og svar om Skinora® Clear",
         "open_first_item": false
       }
     },
@@ -235,7 +235,7 @@
       "type": "sk-pdp-text-media",
       "settings": {
         "heading": "Laget for hud som lett får utbrudd",
-        "text": "<p>Skinora Clear er en LED-maske for ansiktet, laget for deg som vil ha roligere og klarere hud. Utbruddene kommer og går. Rødheten blir sittende. Huden føles urolig, også i voksen alder. Masken er utviklet i Norge og bruker blått og rødt lys, uten syrer.</p>",
+        "text": "<p>Skinora® Clear er en LED-maske for ansiktet, laget for deg som vil ha roligere og klarere hud. Utbruddene kommer og går. Rødheten blir sittende. Huden føles urolig, også i voksen alder. Masken er utviklet i Norge og bruker blått og rødt lys, uten syrer.</p>",
         "product_image_no": 2,
         "image_alt": "",
         "image_side": "right"
@@ -316,7 +316,7 @@
       ],
       "settings": {
         "heading": "Hvorfor blått og rødt lys sammen",
-        "intro": "<p>Skinora Clear har tre bølgelengder og to programmer. Hver bølgelengde har sin oppgave:</p>",
+        "intro": "<p>Skinora® Clear har tre bølgelengder og to programmer. Hver bølgelengde har sin oppgave:</p>",
         "numbered": false,
         "outro": "<p>Blått lys alene tar bare én del av jobben. Med rødt og nær-infrarødt lys i samme maske får huden også ro til å hente seg inn.</p>",
         "product_image_no": 0,
