@@ -82,7 +82,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "text": "Ta på masken og start behandlingen – 10–15 minutter."
+            "text": "Ta på masken og start behandlingen – 10 minutter."
           }
         },
         "step_3": {
@@ -109,7 +109,7 @@
           "type": "faq",
           "settings": {
             "question": "Hvor ofte skal jeg bruke masken?",
-            "answer": "Bruk masken 10–15 minutter, 3–5 ganger i uken. De fleste får best resultat med en jevn rutine over 8–12 uker."
+            "answer": "Bruk masken 10 minutter, 3–5 ganger i uken. De fleste får best resultat med en jevn rutine over 8–12 uker."
           }
         },
         "faq_4": {

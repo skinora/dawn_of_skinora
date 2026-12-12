@@ -269,7 +269,7 @@
           "type": "card",
           "settings": {
             "title": "",
-            "text": "Bruk den 10–15 minutter, 3–5 ganger i uken.",
+            "text": "Bruk den 10 minutter, 3–5 ganger i uken.",
             "depth": 0
           }
         }
@@ -280,7 +280,7 @@
         "card_3"
       ],
       "settings": {
-        "heading": "10–15 minutter, noen kvelder i uken",
+        "heading": "10 minutter, noen kvelder i uken",
         "intro": "",
         "numbered": true,
         "outro": "<p>Du kan lese, høre på en podkast eller bare ligge stille. Ta fuktighetskrem etterpå, som vanlig. Roligere hud kommer med jevn bruk over uker. Det er rutinen som gjør forskjellen.</p>"

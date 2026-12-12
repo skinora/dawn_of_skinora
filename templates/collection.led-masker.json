@@ -180,7 +180,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "text": "Ta på masken og start behandlingen – 10–15 minutter."
+            "text": "Ta på masken og start behandlingen – 10 minutter."
           }
         },
         "step_3": {
@@ -228,7 +228,7 @@
           "type": "faq",
           "settings": {
             "question": "Hvor ofte bør jeg bruke masken?",
-            "answer": "10–15 minutter, 3–5 ganger i uken, på ren og tørr hud. Mer er ikke nødvendigvis bedre. Det er jevn bruk over tid som teller."
+            "answer": "10 minutter, 3–5 ganger i uken, på ren og tørr hud. Mer er ikke nødvendigvis bedre. Det er jevn bruk over tid som teller."
           }
         },
         "faq_pregnant": {
@@ -304,7 +304,7 @@
       ],
       "settings": {
         "heading": "LED-maske",
-        "intro": "LED-masker utviklet i Norge: rødt og nær-infrarødt lys for moden hud og hals, blått lys for uren hud. 10–15 minutter, hjemme hos deg.",
+        "intro": "LED-masker utviklet i Norge: rødt og nær-infrarødt lys for moden hud og hals, blått lys for uren hud. 10 minutter, hjemme hos deg.",
         "trust_1": "Prøv i 30 dager – pengene tilbake",
         "trust_2": "Gratis frakt i hele Norge",
         "trust_3": "Del opp betalingen med Klarna",
@@ -316,7 +316,7 @@
         "what_text": "<p>En LED-maske er en myk maske med lysdioder som gir huden lys med bestemte bølgelengder. Rødt og nær-infrarødt lys brukes mot fine linjer og slapp hud, blått lys mot uren hud. Skinora-maskene er anbefalt av hudklinikken The Skin, og du kan prøve dem i 30 dager med pengene tilbake. Lyset varmer ikke, og maskene avgir ikke UV-lys.</p><p>Rødt lys (630 nm) virker i de øvre hudlagene. Nær-infrarødt lys (830 og 1072 nm) er usynlig og når dypere ned i huden, der kollagen og elastin dannes. Blått lys (415 nm) virker helt ytterst i huden og brukes mot hud som er utsatt for utbrudd. Les mer om hver farge i <a href=\"/blogs/nyheter/hva-hver-led-farge-faktisk-gjor\">guiden vår til LED-farger</a>.</p><p>Forskjellen mellom maskene ligger ikke i hvor mange farger de har, men i hvilke bølgelengder som brukes, hvor sterkt lyset er, og om masken ligger tett mot huden. Er det rødt og infrarødt lys mot rynker du er ute etter, finner du det under <a href=\"/collections/rodlysmaske\">rødlysmasker</a>.</p>",
         "choose_heading": "Slik velger du LED-maske",
         "mature_heading": "Én maske per hudbehov",
-        "mature_text": "<p>Mange LED-masker selges med mange farger og programmer som skal gjøre alt. Vi har heller laget én maske per hudbehov: Radiance Face for moden hud i ansiktet, Radiance Neck for hals og dekolletasje og Clear for uren hud. Ingen apper og ingen kompliserte programmer. Ta på masken, slapp av i 10–15 minutter, og fortsett med hudpleien din.</p>",
+        "mature_text": "<p>Mange LED-masker selges med mange farger og programmer som skal gjøre alt. Vi har heller laget én maske per hudbehov: Radiance Face for moden hud i ansiktet, Radiance Neck for hals og dekolletasje og Clear for uren hud. Ingen apper og ingen kompliserte programmer. Ta på masken, slapp av i 10 minutter, og fortsett med hudpleien din.</p>",
         "use_heading": "Slik bruker du den",
         "use_note": "Bruk masken 3–5 ganger i uken. Lysbehandling virker gradvis, så bruk den jevnlig i 8–12 uker før du vurderer resultatet.",
         "faq_heading": "Spørsmål og svar",

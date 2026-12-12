@@ -31,7 +31,7 @@
         "step_jpiYgV": {
           "type": "step",
           "settings": {
-            "title": "10–15 minutter",
+            "title": "10 minutter",
             "text": "Masken slår seg av automatisk."
           }
         }
@@ -50,7 +50,7 @@
         "video_position": "left",
         "show_controls": false,
         "eyebrow": "SLIK BRUKES DEN",
-        "heading": "10–15 minutter. Sofaen. Ferdig.",
+        "heading": "10 minutter. Sofaen. Ferdig.",
         "text": "<p>Ta på masken, velg program og len deg tilbake. Den slår seg av selv. Ingen gel, ingen oppvarming – bare en rolig pause i hverdagen.</p>",
         "button_label": "Prøv hjemme i 30 dager",
         "button_link": "#product-form",
@@ -264,7 +264,7 @@
           "type": "card",
           "settings": {
             "title": "",
-            "text": "Bruk den 10–15 minutter, 3–5 ganger i uken.",
+            "text": "Bruk den 10 minutter, 3–5 ganger i uken.",
             "depth": 0
           }
         }
@@ -275,7 +275,7 @@
         "card_3"
       ],
       "settings": {
-        "heading": "10–15 minutter, noen kvelder i uken",
+        "heading": "10 minutter, noen kvelder i uken",
         "intro": "",
         "numbered": true,
         "outro": "<p>Du kan lese, høre på en podkast eller bare ligge stille. Ta serum eller halskrem etterpå, som vanlig. Resultatene kommer med jevn bruk over uker. Det er rutinen som gjør forskjellen.</p>"
