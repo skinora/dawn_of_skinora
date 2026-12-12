@@ -154,10 +154,58 @@
       },
       "disabled": true
     },
-    "sk_product_led_stats_fwHqcw": {
-      "type": "sk-product-led-stats",
-      "name": "SK – LED Stats",
-      "settings": {}
+    "sk_lysspekter_radiance": {
+      "type": "sk-lysspekter",
+      "blocks": {
+        "tall_1": {
+          "type": "tall",
+          "settings": {
+            "label": "Effekt",
+            "value": "37",
+            "unit": "mW/cm²",
+            "note": "Punktmåling, rødt + nær-infrarødt"
+          }
+        },
+        "tall_2": {
+          "type": "tall",
+          "settings": {
+            "label": "Økt",
+            "value": "10",
+            "unit": "minutter",
+            "note": "Per behandling"
+          }
+        },
+        "tall_3": {
+          "type": "tall",
+          "settings": {
+            "label": "Bølgelengder",
+            "value": "3",
+            "note": "630 · 830 · 1072 nm"
+          }
+        },
+        "tall_4": {
+          "type": "tall",
+          "settings": {
+            "label": "Batteri",
+            "value": "ca. 15",
+            "unit": "økter",
+            "note": "Per lading"
+          }
+        }
+      },
+      "block_order": [
+        "tall_1",
+        "tall_2",
+        "tall_3",
+        "tall_4"
+      ],
+      "settings": {
+        "eyebrow": "LYSSPEKTER",
+        "heading": "Lyset i Skinora Radiance",
+        "graph_asset": "skinora-radiance-spektrum.svg",
+        "graph_alt": "Lysspekter for Skinora Radiance med rødt lys på 630 nm og nær-infrarødt på 830 og 1072 nm",
+        "footnote": "Effekt målt som punktmåling mot LED-flaten. Snittet over ansiktet er lavere. Spekteret er et estimat basert på oppgitte bølgelengder."
+      }
     },
     "sk_clinic_comparison_kP7m2x": {
       "type": "skinora-clinic-comparison",
@@ -379,7 +427,7 @@
     "sk_product_clinic_proof_zqhBML",
     "sk_pdp_bolgelengder",
     "sk_led_light_work_mDz86m",
-    "sk_product_led_stats_fwHqcw",
+    "sk_lysspekter_radiance",
     "sk_pdp_silikon",
     "sk_clinic_comparison_kP7m2x",
     "sk_product_how_to_use_dbAJA9",
