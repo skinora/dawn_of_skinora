@@ -163,7 +163,7 @@
             "label": "Effekt",
             "value": "37",
             "unit": "mW/cm²",
-            "note": "Punktmåling, rødt + nær-infrarødt"
+            "note": "Rødt + nær-infrarødt"
           }
         },
         "tall_2": {
