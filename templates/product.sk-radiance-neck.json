@@ -287,6 +287,8 @@
         "card_1": {
           "type": "card",
           "settings": {
+            "background_image": "shopify://shop_images/skinora-radiance-neck-led-specs.webp",
+            "scrim_strength": 60,
             "title": "630 nm – rødt lys",
             "text": "Virker i de øvre hudlagene og gir huden et friskere uttrykk.",
             "depth": 1

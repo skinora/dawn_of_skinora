@@ -17,6 +17,8 @@
   Alle bilder har width/height (ingen layout shift) og lastes lat.
 {%- endcomment -%}
 {%- liquid
+  assign bg_image = section.settings.background_image
+  assign bg_tone = section.settings.text_tone | default: 'onlight'
   assign pc_image = section.settings.image
   if pc_image == blank and section.settings.product_image_no > 0
     assign pc_idx = section.settings.product_image_no | minus: 1
@@ -34,9 +36,38 @@
 -%}
 
 <section
-  class="sk-pdp-cards{% if section.settings.numbered %} sk-pdp-cards--numbered{% endif %}"
+  class="sk-pdp-cards{% if section.settings.numbered %} sk-pdp-cards--numbered{% endif %}{% if bg_image != blank %} sk-pdp-cards--media sk-pdp-cards--{{ bg_tone }}{% endif %}"
   {% if section.settings.heading != blank %}aria-labelledby="sk-pdp-cards-{{ section.id }}"{% endif %}
 >
+  {%- comment -%}
+    Valgfritt bakgrunnsbilde, samme mønster som sk-lp-why-choose og
+    sk-lysspekter: bilde (0), scrim (1), innhold (2). Uten bilde rendres
+    seksjonen som før.
+  {%- endcomment -%}
+  {%- if bg_image != blank -%}
+    <div class="sk-pdp-cards__bg" aria-hidden="true">
+      <img
+        src="{{ bg_image | image_url: width: 1800 }}"
+        srcset="
+          {{ bg_image | image_url: width: 800 }} 800w,
+          {{ bg_image | image_url: width: 1400 }} 1400w,
+          {{ bg_image | image_url: width: 1800 }} 1800w,
+          {{ bg_image | image_url: width: 2400 }} 2400w
+        "
+        sizes="100vw"
+        alt=""
+        width="{{ bg_image.width }}"
+        height="{{ bg_image.height }}"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+    <div
+      class="sk-pdp-cards__scrim"
+      aria-hidden="true"
+      style="--pc-scrim: {{ section.settings.scrim_strength | default: 45 }}%;"
+    ></div>
+  {%- endif -%}
   <div class="page-width">
     <div class="sk-pdp-cards__inner">
       {%- if section.settings.heading != blank -%}
@@ -186,6 +217,41 @@
       "id": "image_alt",
       "label": "Alt-tekst",
       "info": "Si hva bildet viser, og nevn produktnavnet. Tomt felt = bildets egen alt-tekst."
+    },
+    {
+      "type": "header",
+      "content": "Bakgrunnsbilde (valgfritt)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Tomt felt = seksjonen ser ut som før. Settes et bilde, ligger det bak hele seksjonen med glasskort foran."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Bakgrunnsbilde"
+    },
+    {
+      "type": "select",
+      "id": "text_tone",
+      "label": "Tekst og glass",
+      "info": "Velg etter hvor lyst bildet er.",
+      "options": [
+        { "value": "onlight", "label": "Mørk tekst på hvitt glass (lyst bilde)" },
+        { "value": "ondark", "label": "Lys tekst på mørkt glass (mørkt bilde)" }
+      ],
+      "default": "onlight"
+    },
+    {
+      "type": "range",
+      "id": "scrim_strength",
+      "label": "Demping av bildet",
+      "info": "Høyere verdi = roligere bilde og mer lesbar tekst.",
+      "min": 20,
+      "max": 85,
+      "step": 5,
+      "unit": "%",
+      "default": 45
     }
   ],
   "blocks": [
