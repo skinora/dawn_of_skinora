@@ -340,7 +340,13 @@
         "science_heading": "Hva forskningen viser",
         "science_text": "<p>I en randomisert, kontrollert studie med 136 deltakere fikk de som ble behandlet med rødt eller bredspektret lys to ganger i uken, signifikant høyere kollagentetthet og glattere hud etter 30 behandlinger enn kontrollgruppen (Wunsch og Matuschka, 2014). En nyere dobbeltblind studie av en hjemmemaske med rødt og nær-infrarødt lys fant signifikant bedring i kråkeføtter sammenlignet med en maske uten virksomt lys (Park mfl., 2025).</p><p>Blått lys er undersøkt mot mild til moderat akne, ofte i kombinasjon med rødt lys. Les mer om <a href=\"/blogs/nyheter/blatt-lys-mot-akne-hvordan-bla-led-behandling-virker\">blått lys mot akne</a> og i <a href=\"/blogs/nyheter/rodlysmaske-hva-forskningen-faktisk-har-undersokt\">gjennomgangen vår av forskningen på rødt lys</a>. Mange av studiene er små, og resultatene varierer fra person til person. Felles for dem er jevn bruk over flere uker.</p>",
         "safety_heading": "Er LED-maske trygt?",
-        "safety_text": "<p>American Academy of Dermatology skriver at rødt lys ser ut til å være trygt på kort sikt, og LED-masker avgir ikke UV-lys. Radiance Face oppfyller IEC 60601-2-57, sikkerhetsstandarden for utstyr med lys som ikke er laser, ISO 10993 for hudvennlig materiale og RoHS for farlige stoffer i elektronikk. Radiance Face og Clear leveres med øyebeskyttelse i silikon.</p><p>Har du epilepsi, bruker du legemidler som gjør huden lysømfintlig, har du rosacea eller er du gravid, snakk med lege før du begynner. Les mer om <a href=\"/blogs/nyheter/gravid-hudpleie-sikkerhet-led-masker-under-graviditet\">LED-maske under graviditet</a>.</p>"
+        "safety_text": "<p>American Academy of Dermatology skriver at rødt lys ser ut til å være trygt på kort sikt, og LED-masker avgir ikke UV-lys. Radiance Face oppfyller IEC 60601-2-57, sikkerhetsstandarden for utstyr med lys som ikke er laser, ISO 10993 for hudvennlig materiale og RoHS for farlige stoffer i elektronikk. Radiance Face og Clear leveres med øyebeskyttelse i silikon.</p><p>Har du epilepsi, bruker du legemidler som gjør huden lysømfintlig, har du rosacea eller er du gravid, snakk med lege før du begynner. Les mer om <a href=\"/blogs/nyheter/gravid-hudpleie-sikkerhet-led-masker-under-graviditet\">LED-maske under graviditet</a>.</p>",
+        "what_image": "shopify://shop_images/best-i-test-radiance-face-i-bruk.webp",
+        "what_image_alt": "Kvinne bruker Skinora Radiance Face LED-maske hjemme i sofaen",
+        "science_image": "shopify://shop_images/best-i-test-630-830-1072-nm.webp",
+        "science_image_alt": "Skinora Radiance Face med de tre bølgelengdene 630, 830 og 1072 nm",
+        "use_image": "shopify://shop_images/best-i-test-radiance-neck-i-bruk.webp",
+        "use_image_alt": "Skinora Radiance Neck i bruk over hals og dekolletasje"
       }
     }
   },

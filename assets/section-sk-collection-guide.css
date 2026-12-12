@@ -571,3 +571,19 @@
 .sk-cg__stack > * {
   min-width: 0;
 }
+
+/* ---------- Bilder i guiden ---------- */
+.sk-cg__figure {
+  margin: var(--space-5) 0 0;
+  max-width: 880px;
+}
+
+.sk-cg__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: 50% 55%;
+}

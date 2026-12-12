@@ -195,6 +195,7 @@
         <div>
           <h2>{{ cg_s.what_heading }}</h2>
           <div class="sk-cg__prose">{{ cg_s.what_text }}</div>
+          {%- if cg_s.what_image != blank -%}{%- assign cg_img_alt = cg_s.what_image_alt | default: cg_s.what_image.alt -%}<figure class="sk-cg__figure">{{ cg_s.what_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 990px) 880px, 100vw', alt: cg_img_alt }}</figure>{%- endif -%}
         </div>
       {%- endif -%}
 
@@ -257,6 +258,7 @@
         <div>
           <h2>{{ cg_s.science_heading }}</h2>
           <div class="sk-cg__prose">{{ cg_s.science_text }}</div>
+          {%- if cg_s.science_image != blank -%}{%- assign cg_img_alt = cg_s.science_image_alt | default: cg_s.science_image.alt -%}<figure class="sk-cg__figure">{{ cg_s.science_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 990px) 880px, 100vw', alt: cg_img_alt }}</figure>{%- endif -%}
         </div>
       {%- endif -%}
 
@@ -285,6 +287,7 @@
           {%- if cg_s.use_note != blank -%}
             <p class="sk-cg__note">{{ cg_s.use_note }}</p>
           {%- endif -%}
+          {%- if cg_s.use_image != blank -%}{%- assign cg_img_alt = cg_s.use_image_alt | default: cg_s.use_image.alt -%}<figure class="sk-cg__figure">{{ cg_s.use_image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 990px) 880px, 100vw', alt: cg_img_alt }}</figure>{%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -562,6 +565,36 @@
       "type": "richtext",
       "id": "what_text",
       "label": "Hva er … (tekst)"
+    },
+    {
+      "type": "image_picker",
+      "id": "what_image",
+      "label": "Bilde under «Hva er …»"
+    },
+    {
+      "type": "text",
+      "id": "what_image_alt",
+      "label": "Alt-tekst for bildet under «Hva er …»"
+    },
+    {
+      "type": "image_picker",
+      "id": "science_image",
+      "label": "Bilde under forskning"
+    },
+    {
+      "type": "text",
+      "id": "science_image_alt",
+      "label": "Alt-tekst for bildet under forskning"
+    },
+    {
+      "type": "image_picker",
+      "id": "use_image",
+      "label": "Bilde under «Slik bruker du den»"
+    },
+    {
+      "type": "text",
+      "id": "use_image_alt",
+      "label": "Alt-tekst for bildet under «Slik bruker du den»"
     },
     {
       "type": "text",
