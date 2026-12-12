@@ -124,7 +124,7 @@
 
 @media (max-width: 749px) {
   .sk-lysspekter__card {
-    padding: var(--space-4);
+    padding: var(--space-3);
   }
 
   .sk-lysspekter__stats {
@@ -133,8 +133,10 @@
     margin-top: var(--space-4);
   }
 
+  /* 8 px sidepolstring: «630 · 830 · 1072 nm» og «47 mW/cm²» skal faa plass
+     paa én linje i 2×2-rutenettet paa 360 px. */
   .sk-lysspekter__stat {
-    padding: var(--space-3);
+    padding: var(--space-3) var(--space-2);
   }
 
   .sk-lysspekter__stat-number {

@@ -112,8 +112,8 @@
         "tall_1": {
           "type": "tall",
           "settings": {
-            "label": "Effekt",
-            "value": "opptil 47",
+            "label": "Effekt opptil",
+            "value": "47",
             "unit": "mW/cm²",
             "note": "Punktmåling, blått + nær-infrarødt"
           }
