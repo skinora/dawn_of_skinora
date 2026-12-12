@@ -319,7 +319,13 @@
         "science_heading": "Hva forskningen viser",
         "science_text": "<p>I en randomisert, kontrollert studie med 136 deltakere fikk de som ble behandlet med rødt eller bredspektret lys to ganger i uken, signifikant høyere kollagentetthet og glattere hud etter 30 behandlinger enn kontrollgruppen (Wunsch og Matuschka, 2014). En nyere dobbeltblind studie av en hjemmemaske med rødt og nær-infrarødt lys fant signifikant bedring i kråkeføtter sammenlignet med en maske uten virksomt lys (Park mfl., 2025).</p><p>Mange av studiene er små, og resultatene varierer fra person til person. Felles for dem er jevn bruk over flere uker. Les mer i <a href=\"/blogs/nyheter/rodlysmaske-hva-forskningen-faktisk-har-undersokt\">gjennomgangen vår av forskningen på rødlysmasker</a>.</p>",
         "safety_heading": "Er rødlysmaske trygt?",
-        "safety_text": "<p>American Academy of Dermatology skriver at rødt lys ser ut til å være trygt på kort sikt, og LED-masker avgir ikke UV-lys. Radiance Face oppfyller IEC 60601-2-57, sikkerhetsstandarden for utstyr med lys som ikke er laser, ISO 10993 for hudvennlig materiale og RoHS for farlige stoffer i elektronikk. Radiance Face og Clear leveres med øyebeskyttelse i silikon.</p><p>Bruker du legemidler som gjør huden lysømfintlig, har du rosacea eller er du gravid, snakk med lege før du begynner. Les mer om <a href=\"/blogs/nyheter/gravid-hudpleie-sikkerhet-led-masker-under-graviditet\">LED-maske under graviditet</a>.</p>"
+        "safety_text": "<p>American Academy of Dermatology skriver at rødt lys ser ut til å være trygt på kort sikt, og LED-masker avgir ikke UV-lys. Radiance Face oppfyller IEC 60601-2-57, sikkerhetsstandarden for utstyr med lys som ikke er laser, ISO 10993 for hudvennlig materiale og RoHS for farlige stoffer i elektronikk. Radiance Face og Clear leveres med øyebeskyttelse i silikon.</p><p>Bruker du legemidler som gjør huden lysømfintlig, har du rosacea eller er du gravid, snakk med lege før du begynner. Les mer om <a href=\"/blogs/nyheter/gravid-hudpleie-sikkerhet-led-masker-under-graviditet\">LED-maske under graviditet</a>.</p>",
+        "what_image": "shopify://shop_images/hero-julegave-til-henne-50-ar-1794000470044.webp",
+        "what_image_alt": "Kvinne slapper av i sofaen med Skinora Radiance Face rødlysmaske",
+        "science_image": "shopify://shop_images/best-i-test-630-830-1072-nm.webp",
+        "science_image_alt": "Illustrasjon av huden i snitt: rødt lys 630 nm, nær-infrarødt 830 nm og dypt nær-infrarødt 1072 nm når stadig dypere",
+        "use_image": "shopify://shop_images/radiance-face_eske-apen-skra-venstre.jpg",
+        "use_image_alt": "Skinora Radiance Face rødlysmaske i åpen eske på et bord"
       }
     }
   },
