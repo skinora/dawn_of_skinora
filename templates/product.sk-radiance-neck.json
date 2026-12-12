@@ -287,8 +287,6 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "background_image": "shopify://shop_images/skinora-radiance-neck-led-specs.webp",
-            "scrim_strength": 60,
             "title": "630 nm – rødt lys",
             "text": "Virker i de øvre hudlagene og gir huden et friskere uttrykk.",
             "depth": 1
@@ -317,6 +315,8 @@
         "card_3"
       ],
       "settings": {
+        "background_image": "shopify://shop_images/skinora-radiance-neck-led-specs.webp",
+        "scrim_strength": 60,
         "heading": "Hvorfor tre bølgelengder",
         "intro": "<p>Huden på halsen er tynnere enn i ansiktet. Radiance Neck har tre bølgelengder, som virker på hvert sitt nivå i huden:</p>",
         "numbered": false,

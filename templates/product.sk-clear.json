@@ -294,8 +294,6 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "background_image": "shopify://shop_images/skinora-clear-led-specs.webp",
-            "scrim_strength": 60,
             "title": "415 nm – blått lys",
             "text": "Virker i hudoverflaten, der bakteriene som bidrar til utbrudd holder til.",
             "depth": 1
@@ -324,6 +322,8 @@
         "card_3"
       ],
       "settings": {
+        "background_image": "shopify://shop_images/skinora-clear-led-specs.webp",
+        "scrim_strength": 60,
         "heading": "Hvorfor blått og rødt lys sammen",
         "intro": "<p>Skinora® Clear har tre bølgelengder og to programmer. Hver bølgelengde har sin oppgave:</p>",
         "numbered": false,
