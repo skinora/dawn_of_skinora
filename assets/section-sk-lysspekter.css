@@ -217,3 +217,104 @@
     font-size: var(--fs-sm);
   }
 }
+
+/* =============================================================
+   VARIANT --media — bakgrunnsbilde bak, glasskort foran
+   Samme mønster som sk-lp-why-choose: bilde (0) → scrim (1) → innhold (2).
+   Slås kun på når seksjonen har et bakgrunnsbilde.
+   ============================================================= */
+.sk-lysspekter--media {
+  position: relative;
+  isolation: isolate;
+}
+
+.sk-lysspekter--media .sk-lysspekter__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sk-lysspekter--media .sk-lysspekter__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.sk-lysspekter--media .sk-lysspekter__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ls-scrim-ink) calc(var(--ls-scrim, 45%) - 10%), transparent) 0%,
+    color-mix(in srgb, var(--ls-scrim-ink) var(--ls-scrim, 45%), transparent) 45%,
+    color-mix(in srgb, var(--ls-scrim-ink) calc(var(--ls-scrim, 45%) + 8%), transparent) 100%
+  );
+}
+
+.sk-lysspekter--media .page-width {
+  position: relative;
+  z-index: 2;
+}
+
+.sk-lysspekter--media .sk-lysspekter__stat {
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* ---------- Tone: mørk tekst på hvitt glass (lyse bilder) ---------- */
+.sk-lysspekter--onlight {
+  --ls-scrim-ink: var(--paper-0);
+}
+
+.sk-lysspekter--onlight .sk-lysspekter__stat {
+  background: color-mix(in srgb, var(--paper-0) 62%, transparent);
+  border-color: color-mix(in srgb, var(--paper-0) 75%, transparent);
+  box-shadow: 0 2px 24px color-mix(in srgb, var(--ink-900) 8%, transparent);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .sk-lysspekter--onlight .sk-lysspekter__stat {
+    background: color-mix(in srgb, var(--paper-0) 92%, transparent);
+  }
+}
+
+/* ---------- Tone: lys tekst på mørkt glass (mørke bilder) ---------- */
+.sk-lysspekter--ondark {
+  --ls-scrim-ink: var(--ink-900);
+  background: var(--ink-900);
+}
+
+.sk-lysspekter--ondark .sk-lysspekter__heading,
+.sk-lysspekter--ondark .sk-lysspekter__stat-value,
+.sk-lysspekter--ondark .sk-lysspekter__stat-icon {
+  color: var(--paper-0);
+}
+
+.sk-lysspekter--ondark .sk-lysspekter__heading::before {
+  background: var(--paper-0);
+}
+
+.sk-lysspekter--ondark .sk-lysspekter__eyebrow,
+.sk-lysspekter--ondark .sk-lysspekter__intro,
+.sk-lysspekter--ondark .sk-lysspekter__stat-label,
+.sk-lysspekter--ondark .sk-lysspekter__stat-unit,
+.sk-lysspekter--ondark .sk-lysspekter__stat-note {
+  color: color-mix(in srgb, var(--paper-0) 80%, transparent);
+}
+
+.sk-lysspekter--ondark .sk-lysspekter__stat {
+  background: color-mix(in srgb, var(--paper-0) 10%, transparent);
+  border-color: color-mix(in srgb, var(--paper-0) 18%, transparent);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .sk-lysspekter--ondark .sk-lysspekter__stat {
+    background: color-mix(in srgb, var(--ink-900) 72%, transparent);
+  }
+}

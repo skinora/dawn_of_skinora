@@ -22,12 +22,41 @@
   assign graph = section.settings.graph_asset | strip
   assign graph_alt = section.settings.graph_alt
   assign footnote = section.settings.footnote
+  assign bg_image = section.settings.background_image
+  assign bg_tone = section.settings.text_tone | default: "onlight"
 -%}
 
 <section
-  class="sk-lysspekter"
+  class="sk-lysspekter{% if bg_image != blank %} sk-lysspekter--media sk-lysspekter--{{ bg_tone }}{% endif %}"
   {%- if heading != blank %} aria-labelledby="sk-lysspekter-title-{{ section.id }}"{% endif -%}
 >
+  {%- comment -%}
+    Valgfritt bakgrunnsbilde, samme mønster som sk-lp-why-choose: bilde (0),
+    scrim (1), innhold (2). Uten bilde rendres seksjonen som før.
+  {%- endcomment -%}
+  {%- if bg_image != blank -%}
+    <div class="sk-lysspekter__media" aria-hidden="true">
+      <img
+        src="{{ bg_image | image_url: width: 1800 }}"
+        srcset="
+          {{ bg_image | image_url: width: 800 }} 800w,
+          {{ bg_image | image_url: width: 1400 }} 1400w,
+          {{ bg_image | image_url: width: 1800 }} 1800w
+        "
+        sizes="100vw"
+        alt=""
+        width="{{ bg_image.width }}"
+        height="{{ bg_image.height }}"
+        loading="lazy"
+        decoding="async"
+      >
+    </div>
+    <div
+      class="sk-lysspekter__scrim"
+      aria-hidden="true"
+      style="--ls-scrim: {{ section.settings.scrim_strength | default: 45 }}%;"
+    ></div>
+  {%- endif -%}
   <div class="page-width">
     <div class="sk-lysspekter__inner">
       {%- if eyebrow != blank or heading != blank or intro != blank -%}
@@ -148,6 +177,41 @@
       "id": "footnote",
       "label": "Fotnote",
       "default": "Effekt målt ved hudkontakt. Spekteret er et estimat basert på oppgitte bølgelengder."
+    },
+    {
+      "type": "header",
+      "content": "Bakgrunnsbilde (valgfritt)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Tomt felt = hvit bakgrunn som før. Settes et bilde, ligger det bak hele seksjonen med glasskort rundt tallene. Grafen beholder hvit flate så den er lesbar."
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Bakgrunnsbilde"
+    },
+    {
+      "type": "select",
+      "id": "text_tone",
+      "label": "Tekst og glass",
+      "info": "Velg etter hvor lyst bildet er.",
+      "options": [
+        { "value": "onlight", "label": "Mørk tekst på hvitt glass (lyst bilde)" },
+        { "value": "ondark", "label": "Lys tekst på mørkt glass (mørkt bilde)" }
+      ],
+      "default": "onlight"
+    },
+    {
+      "type": "range",
+      "id": "scrim_strength",
+      "label": "Demping av bildet",
+      "info": "Høyere verdi = roligere bilde og mer lesbar tekst.",
+      "min": 20,
+      "max": 85,
+      "step": 5,
+      "unit": "%",
+      "default": 45
     }
   ],
   "blocks": [
