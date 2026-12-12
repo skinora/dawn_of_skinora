@@ -240,7 +240,7 @@
             "answer": "Det er stort sett det samme. En «infrarød maske» legger vekt på det nær-infrarøde lyset, som når dypere ned i huden enn det røde. De fleste gode maskene har begge deler, og det er kombinasjonen som er best undersøkt."
           }
         },
-        "faq_safe": {
+        "faq_rlm": {"type": "faq", "settings": {"question": "Hva er en red light mask?", "answer": "Red light mask er det engelske navnet på en rødlysmaske: en LED-maske med rødt og ofte nær-infrarødt lys som du bruker hjemme. Søker du etter en red light mask i Norge, er det disse maskene det gjelder. Radiance Face har rødt lys (630 nm) og nær-infrarødt lys (830 og 1072 nm)."}}, "faq_safe": {
           "type": "faq",
           "settings": {
             "question": "Er rødlysmaske trygt?",
@@ -273,7 +273,7 @@
         "faq_1",
         "faq_best",
         "faq_2",
-        "faq_ir",
+        "faq_ir", "faq_rlm",
         "faq_safe",
         "faq_3",
         "faq_4",
