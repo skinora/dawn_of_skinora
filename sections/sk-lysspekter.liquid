@@ -24,24 +24,64 @@
   assign footnote = section.settings.footnote
 -%}
 
-<div class="sk-lp">
-  <section
-    class="sk-lysspekter"
-    {%- if heading != blank %} aria-labelledby="sk-lysspekter-title-{{ section.id }}"{% endif -%}
-  >
-    <div class="sk-lysspekter__container">
+<section
+  class="sk-lysspekter"
+  {%- if heading != blank %} aria-labelledby="sk-lysspekter-title-{{ section.id }}"{% endif -%}
+>
+  <div class="page-width">
+    <div class="sk-lysspekter__inner">
       {%- if eyebrow != blank or heading != blank or intro != blank -%}
         <div class="sk-lysspekter__header">
           {%- if eyebrow != blank -%}
-            <p class="lp-eyebrow">{{ eyebrow | escape }}</p>
+            <p class="sk-lysspekter__eyebrow">{{ eyebrow | escape }}</p>
           {%- endif -%}
           {%- if heading != blank -%}
-            <h2 class="lp-section-heading" id="sk-lysspekter-title-{{ section.id }}">{{ heading | escape }}</h2>
+            <h2 class="sk-lysspekter__heading" id="sk-lysspekter-title-{{ section.id }}">
+              {{- heading | escape -}}
+            </h2>
           {%- endif -%}
           {%- if intro != blank -%}
             <div class="sk-lysspekter__intro">{{ intro }}</div>
           {%- endif -%}
         </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <dl class="sk-lysspekter__stats">
+          {%- for block in section.blocks -%}
+            <div class="sk-lysspekter__stat" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                <span class="sk-lysspekter__stat-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    {%- case block.settings.icon -%}
+                      {%- when 'effekt' -%}
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+                      {%- when 'tid' -%}
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                      {%- when 'bolgelengde' -%}
+                        <path d="M2.5 12c1.6-5.5 3.2-5.5 4.75 0s3.2 5.5 4.75 0 3.2-5.5 4.75 0 3.2 5.5 4.75 0"/>
+                      {%- when 'batteri' -%}
+                        <rect x="2.5" y="7.5" width="16" height="9" rx="2"/>
+                        <path d="M21.5 10.5v3M6 10.5v3M9.5 10.5v3M13 10.5v3"/>
+                    {%- endcase -%}
+                  </svg>
+                </span>
+              {%- endif -%}
+              <dt class="sk-lysspekter__stat-label">{{ block.settings.label | escape }}</dt>
+              <dd class="sk-lysspekter__stat-value">
+                <span class="sk-lysspekter__stat-number">{{ block.settings.value | escape }}</span>
+                {%- if block.settings.unit != blank -%}
+                  <span class="sk-lysspekter__stat-unit">{{ block.settings.unit | escape }}</span>
+                {%- endif -%}
+              </dd>
+              {%- if block.settings.note != blank -%}
+                <dd class="sk-lysspekter__stat-note">{{ block.settings.note | escape }}</dd>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </dl>
       {%- endif -%}
 
       <figure class="sk-lysspekter__card">
@@ -57,32 +97,13 @@
           >
         {%- endif -%}
 
-        {%- if section.blocks.size > 0 -%}
-          <dl class="sk-lysspekter__stats">
-            {%- for block in section.blocks -%}
-              <div class="sk-lysspekter__stat" {{ block.shopify_attributes }}>
-                <dt class="sk-lysspekter__stat-label">{{ block.settings.label | escape }}</dt>
-                <dd class="sk-lysspekter__stat-value">
-                  <span class="sk-lysspekter__stat-number">{{ block.settings.value | escape }}</span>
-                  {%- if block.settings.unit != blank -%}
-                    <span class="sk-lysspekter__stat-unit">{{ block.settings.unit | escape }}</span>
-                  {%- endif -%}
-                </dd>
-                {%- if block.settings.note != blank -%}
-                  <dd class="sk-lysspekter__stat-note">{{ block.settings.note | escape }}</dd>
-                {%- endif -%}
-              </div>
-            {%- endfor -%}
-          </dl>
-        {%- endif -%}
-
         {%- if footnote != blank -%}
           <figcaption class="sk-lysspekter__footnote">{{ footnote | escape }}</figcaption>
         {%- endif -%}
       </figure>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 {% schema %}
 {
@@ -134,6 +155,19 @@
       "type": "tall",
       "name": "Tall",
       "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikon",
+          "options": [
+            { "value": "none", "label": "Ingen" },
+            { "value": "effekt", "label": "Effekt (sol)" },
+            { "value": "tid", "label": "Tid (klokke)" },
+            { "value": "bolgelengde", "label": "Bølgelengde (bølge)" },
+            { "value": "batteri", "label": "Batteri" }
+          ],
+          "default": "none"
+        },
         {
           "type": "text",
           "id": "label",
