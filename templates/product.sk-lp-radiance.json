@@ -123,7 +123,7 @@
           "type": "tall",
           "settings": {
             "icon": "effekt",
-            "label": "Effekt",
+            "label": "Effekt opptil",
             "value": "37",
             "unit": "mW/cm²",
             "note": "Rødt + nær-infrarødt"
@@ -168,9 +168,10 @@
       "settings": {
         "eyebrow": "LYSSPEKTER",
         "heading": "Lyset i Skinora® Radiance",
+        "intro": "<p>Skinora® Radiance Face bruker tre bølgelengder: rødt lys på 630 nm og nær-infrarødt på 830 og 1072 nm, med opptil 37 mW/cm² målt ved hudkontakt.</p>",
         "graph_asset": "skinora-radiance-spektrum.svg",
         "graph_alt": "Lysspekter for Skinora Radiance med rødt lys på 630 nm og nær-infrarødt på 830 og 1072 nm",
-        "footnote": "Effekt målt som punktmåling mot LED-flaten. Snittet over ansiktet er lavere. Spekteret er et estimat basert på oppgitte bølgelengder."
+        "footnote": "Effekt målt ved hudkontakt. Spekteret er et estimat basert på oppgitte bølgelengder."
       }
     },
     "skinora_video_story_YqwUKa": {

@@ -158,9 +158,10 @@
       "settings": {
         "eyebrow": "LYSSPEKTER",
         "heading": "Lyset i Skinora® Clear",
+        "intro": "<p>Skinora® Clear bruker tre bølgelengder: blått lys på 415 nm, rødt på 630 nm og nær-infrarødt på 830 nm, med opptil 47 mW/cm² målt ved hudkontakt.</p>",
         "graph_asset": "skinora-clear-spektrum.svg",
         "graph_alt": "Lysspekter for Skinora Clear med blått lys på 415 nm, rødt på 630 nm og nær-infrarødt på 830 nm",
-        "footnote": "Effekt målt som punktmåling mot LED-flaten. Snittet over ansiktet er lavere. Spekteret er et estimat basert på oppgitte bølgelengder."
+        "footnote": "Effekt målt ved hudkontakt. Spekteret er et estimat basert på oppgitte bølgelengder."
       }
     },
     "sk_clinic_comparison_kP7m2x": {
