@@ -544,18 +544,18 @@
         endif
       -%}
       {%- comment -%}
-        Tittelen bærer det sterkeste salgsargumentet: mens TARA-merket er på,
-        er det prisen Radiance Face vant. Fra-prisen står da i beskrivelsen
-        under. Uten merket står fra-prisen i tittelen, som før.
+        Søket «rødlysmaske» gir mest guider og tester. Mens TARA-merket er på, sier
+        tittelen derfor hva siden hjelper med, pluss fra-prisen. Uten merket brukes
+        tittelen under.
       {%- endcomment -%}
       {%- if settings.tara_badge_enabled -%}
-        <title>Rødlysmaske (red light mask) – Tara-vinner 2026 | Skinora</title>
+        <title>Rødlysmaske: slik velger du riktig{% if sk_col_from != blank %} – fra {{ sk_col_from }}{% endif %} | Skinora</title>
       {%- else -%}
         <title>Rødlysmaske (red light mask) for moden hud{% if sk_col_from != blank %} – fra {{ sk_col_from }}{% endif %} | Skinora</title>
       {%- endif -%}
       <meta
         name="description"
-        content="Red light mask på norsk: rødlysmaske med rødt lys, 830 og 1072 nm for moden hud. Anbefalt av The Skin. {% if sk_col_from != blank %}Fra {{ sk_col_from }}, gratis frakt{% else %}Gratis frakt{% endif %} og 30 dager pengene tilbake."
+        content="Hva er en rødlysmaske, virker den, og hvilken bør du velge? Se bølgelengder, forskning og priser side om side. {% if sk_col_from != blank %}Fra {{ sk_col_from }}, gratis frakt{% else %}Gratis frakt{% endif %} og 30 dager pengene tilbake."
       >
     {%- else -%}
       <title>

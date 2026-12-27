@@ -15,7 +15,7 @@
         "proof_clinic": {
           "type": "proof",
           "settings": {
-            "title": "Anbefalt av Karoline på The Skin",
+            "title": "Anbefalt av fagperson",
             "text": "Kosmetisk dermatologisk sykepleier i Skien"
           }
         },
@@ -147,7 +147,7 @@
           "type": "choice",
           "settings": {
             "title": "2. Krev oppgitt lysstyrke.",
-            "text": "Antall lysdioder sier lite om hvor mye lys som når huden. Se etter lysstyrken i mW/cm² og anbefalt behandlingstid, som til sammen gir dosen. Tre av de åtte maskene i sammenligningen vår oppgir ikke lysstyrken i det hele tatt. Radiance Face gir opptil 37 mW/cm² når masken ligger mot huden."
+            "text": "Antall lysdioder sier lite om hvor mye lys som når huden. Se etter lysstyrken i mW/cm² og anbefalt behandlingstid, som til sammen gir dosen. Fem av de tolv maskene i sammenligningen vår oppgir ikke lysstyrken i det hele tatt. Radiance Face gir opptil 37 mW/cm² når masken ligger mot huden."
           }
         },
         "choice_nm": {
@@ -200,7 +200,7 @@
           "type": "faq",
           "settings": {
             "question": "Hvilken LED-maske er best?",
-            "answer": "Det finnes ingen uavhengig norsk test som kårer en vinner. Velg etter hudbehov: rødt og nær-infrarødt lys mot rynker og slapp hud, blått lys mot uren hud. Masken bør oppgi bølgelengder og lysstyrke og ligge tett mot huden. Se <a href=\"/blogs/nyheter/led-maske-best-i-test\">vår sammenligning av åtte LED-masker</a>."
+            "answer": "Velg etter hudbehov: rødt og nær-infrarødt lys mot rynker og slapp hud, blått lys mot uren hud. Masken bør oppgi bølgelengder og lysstyrke og ligge tett mot huden. Vår fagperson, en kosmetisk dermatologisk sykepleier, har testet tolv LED-masker på passform og effekt, og Radiance Face kom best ut. Klinikken hun jobber ved, forhandler Skinora. Se <a href=\"/blogs/nyheter/led-maske-best-i-test\">sammenligningen av de tolv maskene</a>."
           }
         },
         "faq_choose": {
@@ -313,7 +313,7 @@
         "button_guide": "Hvilken passer meg?",
         "card_button": "Se masken",
         "what_heading": "Hva er en LED-maske?",
-        "what_text": "<p>En LED-maske er en myk maske med lysdioder som gir huden lys med bestemte bølgelengder. Rødt og nær-infrarødt lys brukes mot fine linjer og slapp hud, blått lys mot uren hud. Skinora-maskene er anbefalt av hudklinikken The Skin, og du kan prøve dem i 30 dager med pengene tilbake. Lyset varmer ikke, og maskene avgir ikke UV-lys.</p><p>Rødt lys (630 nm) virker i de øvre hudlagene. Nær-infrarødt lys (830 og 1072 nm) er usynlig og når dypere ned i huden, der kollagen og elastin dannes. Blått lys (415 nm) virker helt ytterst i huden og brukes mot hud som er utsatt for utbrudd. Les mer om hver farge i <a href=\"/blogs/nyheter/hva-hver-led-farge-faktisk-gjor\">guiden vår til LED-farger</a>.</p><p>Forskjellen mellom maskene ligger ikke i hvor mange farger de har, men i hvilke bølgelengder som brukes, hvor sterkt lyset er, og om masken ligger tett mot huden. Er det rødt og infrarødt lys mot rynker du er ute etter, finner du det under <a href=\"/collections/rodlysmaske\">rødlysmasker</a>.</p>",
+        "what_text": "<p>En LED-maske er en maske med lysdioder som gir huden lys med bestemte bølgelengder. Rødt lys (rundt 630 nm) og nær-infrarødt lys (rundt 830 nm) brukes mot fine linjer og slapp hud, blått lys (rundt 415 nm) mot uren hud. Masken brukes hjemme, vanligvis 10 minutter, 3–5 ganger i uken. Lyset varmer ikke, og maskene avgir ikke UV-lys.</p><p>Rødt lys (630 nm) virker i de øvre hudlagene. Nær-infrarødt lys (830 og 1072 nm) er usynlig og når dypere ned i huden, der kollagen og elastin dannes. Blått lys (415 nm) virker helt ytterst i huden og brukes mot hud som er utsatt for utbrudd. Les mer om hver farge i <a href=\"/blogs/nyheter/hva-hver-led-farge-faktisk-gjor\">guiden vår til LED-farger</a>.</p><p>Forskjellen mellom maskene ligger ikke i hvor mange farger de har, men i hvilke bølgelengder som brukes, hvor sterkt lyset er, og om masken ligger tett mot huden. Er det rødt og infrarødt lys mot rynker du er ute etter, finner du det under <a href=\"/collections/rodlysmaske\">rødlysmasker</a>.</p>",
         "choose_heading": "Slik velger du LED-maske",
         "mature_heading": "Én maske per hudbehov",
         "mature_text": "<p>Mange LED-masker selges med mange farger og programmer som skal gjøre alt. Vi har heller laget én maske per hudbehov: Radiance Face for moden hud i ansiktet, Radiance Neck for hals og dekolletasje og Clear for uren hud. Ingen apper og ingen kompliserte programmer. Ta på masken, slapp av i 10 minutter, og fortsett med hudpleien din.</p>",
@@ -325,7 +325,7 @@
         "cta_button": "Velg din maske",
         "proof_label": "Derfor velger de Skinora",
         "proof_image": "shopify://shop_images/Karoline-TheSkinMedispa_jpg.webp",
-        "proof_image_alt": "Karoline Mørch Lilledrange, kosmetisk dermatologisk sykepleier ved The Skin i Skien",
+        "proof_image_alt": "Vår fagperson, kosmetisk dermatologisk sykepleier",
         "proof_quote": "«Vi har testet flere LED-masker. Skinora var den som ga best passform og effekt. Nå er det den vi anbefaler.»",
         "proof_name": "Karoline Mørch Lilledrange, kosmetisk dermatologisk sykepleier ved <a href=\"https://the-skin.no/om-oss/\">The Skin</a> i Skien, som også forhandler Skinora",
         "proof_rating_text": "fra [antall] anmeldelser av maskene i nettbutikken vår",
@@ -336,7 +336,7 @@
         "compare_col_nm": "Lys (nm)",
         "compare_col_mw": "Laget for",
         "compare_col_price": "Pris",
-        "compare_note": "<p><strong>Dette viser tabellen:</strong> Skinora har én maske per hudbehov, og Radiance-maskene er de eneste i tabellen med 1072 nm. Shark CryoGlow har både blått og rødt lys i samme maske, men oppgir ikke lysstyrken. Se alle åtte maskene med fordeler og ulemper i <a href=\"/blogs/nyheter/led-maske-best-i-test\">LED-maske best i test</a>.</p>",
+        "compare_note": "<p><strong>Dette viser tabellen:</strong> Skinora har én maske per hudbehov, og Radiance-maskene er de eneste i tabellen med 1072 nm. Shark CryoGlow har både blått og rødt lys i samme maske, men oppgir ikke lysstyrken. Se alle tolv maskene med fordeler og ulemper i <a href=\"/blogs/nyheter/led-maske-best-i-test\">LED-maske best i test</a>.</p>",
         "science_heading": "Hva forskningen viser",
         "science_text": "<p>I en randomisert, kontrollert studie med 136 deltakere fikk de som ble behandlet med rødt eller bredspektret lys to ganger i uken, signifikant høyere kollagentetthet og glattere hud etter 30 behandlinger enn kontrollgruppen (Wunsch og Matuschka, 2014). En nyere dobbeltblind studie av en hjemmemaske med rødt og nær-infrarødt lys fant signifikant bedring i kråkeføtter sammenlignet med en maske uten virksomt lys (Park mfl., 2025).</p><p>Blått lys er undersøkt mot mild til moderat akne, ofte i kombinasjon med rødt lys. Les mer om <a href=\"/blogs/nyheter/blatt-lys-mot-akne-hvordan-bla-led-behandling-virker\">blått lys mot akne</a> og i <a href=\"/blogs/nyheter/rodlysmaske-hva-forskningen-faktisk-har-undersokt\">gjennomgangen vår av forskningen på rødt lys</a>. Mange av studiene er små, og resultatene varierer fra person til person. Felles for dem er jevn bruk over flere uker.</p>",
         "safety_heading": "Er LED-maske trygt?",
