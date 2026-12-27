@@ -140,7 +140,7 @@
                   aria-selected="false"
                 >
                   <a
-                    href="{{ product.url }}"
+                    href="{% render 'sk-product-url', handle: product.handle, url: product.url %}"
                     class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
                     tabindex="-1"
                   >

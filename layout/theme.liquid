@@ -3,6 +3,24 @@
   <head>
     {% comment %}theme-check-disable RemoteAsset{% endcomment %}
     <meta charset="utf-8">
+    {%- comment -%}
+      Settet Radiance Face + Neck har ingen egen synlig produktside: det velges på
+      Radiance Face-siden. Produktet må forbli aktivt og publisert (kjøpsvalget
+      henter /products/<handle>.js), så en vanlig URL-redirect virker ikke.
+      Står først i <head> slik at verken innhold eller sporing rekker å laste.
+      Beholder query og hash, men fjerner "variant", som tilhører settet.
+    {%- endcomment -%}
+    {%- if request.page_type == 'product' and product.handle == 'skinora-radiance-face-neck-1' and request.design_mode != true -%}
+      {%- capture sk_set_target -%}{%- render 'sk-product-url', handle: product.handle, url: product.url -%}{%- endcapture -%}
+      <script>
+        (function () {
+          var params = new URLSearchParams(window.location.search);
+          params.delete('variant');
+          var query = params.toString();
+          window.location.replace({{ sk_set_target | json }} + (query ? '?' + query : '') + window.location.hash);
+        })();
+      </script>
+    {%- endif -%}
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="var(--ink-900)">
@@ -1478,6 +1496,9 @@
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+    {%- if request.page_type == 'product' and product.handle == 'skinora-radiance-face-neck-1' and request.design_mode != true -%}
+      <noscript><a href="{% render 'sk-product-url', handle: product.handle, url: product.url %}">Radiance Face + Neck velges på siden til Radiance Face</a></noscript>
+    {%- endif -%}
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

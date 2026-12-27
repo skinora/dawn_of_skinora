@@ -97,7 +97,7 @@
               >
                 <div>
                   {%- if line_item.url != blank -%}
-                    <a href="{{ line_item.url }}">{{ line_item.title | escape }}</a>
+                    <a href="{% render 'sk-product-url', handle: line_item.product.handle, url: line_item.url %}">{{ line_item.title | escape }}</a>
                   {%- else -%}
                     <p>{{ line_item.title | escape }}</p>
                   {%- endif -%}

@@ -9,7 +9,7 @@
 
 <div class="cb-card">
   <!-- IMAGE -->
-  <a href="{{ product.url }}" class="cb-card__image-link">
+  <a href="{% render 'sk-product-url', handle: product.handle, url: product.url %}" class="cb-card__image-link">
     <div class="cb-card__image-wrapper">
       {%- if product.featured_media -%}
         <img
@@ -43,7 +43,7 @@
   <div class="cb-card__content">
     <!-- TITLE -->
     <h3 class="cb-card__title">
-      <a href="{{ product.url }}">
+      <a href="{% render 'sk-product-url', handle: product.handle, url: product.url %}">
         {{ product.title }}
       </a>
     </h3>

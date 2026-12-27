@@ -1,0 +1,18 @@
+{%- comment -%}
+  Produktlenke for kort, søk og handlekurv.
+
+  Settet Radiance Face + Neck selges som et valg på Radiance Face-siden og har
+  ingen egen synlig produktside (se videresendingen øverst i layout/theme.liquid).
+  Lenker til settet peker derfor på Radiance Face. Produktet må forbli aktivt og
+  publisert: kjøpsvalget henter det via /products/<handle>.js.
+  Alle andre produkter får sin egen lenke uendret.
+
+  Bruk: href="{% render 'sk-product-url', handle: product.handle, url: product.url %}"
+{%- endcomment -%}
+{%- liquid
+  if handle == 'skinora-radiance-face-neck-1'
+    echo url | split: '?' | first | replace: 'skinora-radiance-face-neck-1', 'skinora-radiance-face'
+  else
+    echo url
+  endif
+-%}

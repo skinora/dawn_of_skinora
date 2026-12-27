@@ -23,7 +23,7 @@
           {%- capture rp_before -%}{%- render 'sk-lp-pricing', product: rp_p, part: 'for-pris' -%}{%- endcapture -%}
           <li class="sk-arp__card">
             {%- if rp_p.featured_image -%}
-              <a class="sk-arp__media" href="{{ rp_p.url }}" tabindex="-1" aria-hidden="true">
+              <a class="sk-arp__media" href="{% render 'sk-product-url', handle: rp_p.handle, url: rp_p.url %}" tabindex="-1" aria-hidden="true">
                 {{
                   rp_p.featured_image
                   | image_url: width: 480
@@ -36,13 +36,13 @@
               </a>
             {%- endif -%}
             <div class="sk-arp__body">
-              <h3 class="sk-arp__title"><a href="{{ rp_p.url }}">{{ rp_p.title }}</a></h3>
+              <h3 class="sk-arp__title"><a href="{% render 'sk-product-url', handle: rp_p.handle, url: rp_p.url %}">{{ rp_p.title }}</a></h3>
               {% render 'sk-star-rating', sr_product: rp_p %}
               <p class="sk-arp__price">
                 {%- if rp_before != blank -%}<s>{{ rp_before }}</s> {% endif -%}
                 <span>{{ rp_price }}</span>
               </p>
-              <a class="btn btn--secondary sk-arp__button" href="{{ rp_p.url }}">{{ section.settings.button_label }}</a>
+              <a class="btn btn--secondary sk-arp__button" href="{% render 'sk-product-url', handle: rp_p.handle, url: rp_p.url %}">{{ section.settings.button_label }}</a>
             </div>
           </li>
         {%- endfor -%}
