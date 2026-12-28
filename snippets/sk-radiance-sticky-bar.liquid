@@ -46,8 +46,9 @@
         {%- if selected_variant.compare_at_price and selected_variant.compare_at_price > selected_variant.price -%}
           {%- assign sticky_savings_pct = selected_variant.compare_at_price
             | minus: selected_variant.price
-            | times: 100
+            | times: 100.0
             | divided_by: selected_variant.compare_at_price
+            | round
           -%}
           <span class="sk-price__badge">Spar {{ sticky_savings_pct }}%</span>
         {%- endif -%}

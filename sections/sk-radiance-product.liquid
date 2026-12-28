@@ -2,6 +2,32 @@
 
 {{ 'section-sk-radiance-product.css' | asset_url | stylesheet_tag }}
 
+{%- if section.settings.discount_loud -%}
+  {%- comment -%} Rabatten vises ett sted (hovedprisen), stort og tydelig. Skjules i tilbudskort og kjøpslinje. {%- endcomment -%}
+  <style>
+    .sk-offer-card .sk-price__badge,
+    .sk-radiance-sticky-bottom-bar .sk-price__badge {
+      display: none !important;
+    }
+    .sk-shared-price .sk-price {
+      align-items: center;
+    }
+    .sk-shared-price .sk-price__badge:not(:empty) {
+      display: inline-block;
+      background: #c42d78 !important;
+      color: #ffffff !important;
+      font-size: 22px !important;
+      font-weight: 700 !important;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 8px 14px !important;
+      border-radius: 8px;
+    }
+  </style>
+{%- endif -%}
+
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 
 {%- assign product_info_reference = product.metafields.custom.product_info
@@ -392,8 +418,9 @@
                       {%- if base_variant.compare_at_price and base_variant.compare_at_price > base_variant.price -%}
                         {%- assign savings_pct = base_variant.compare_at_price
                           | minus: base_variant.price
-                          | times: 100
+                          | times: 100.0
                           | divided_by: base_variant.compare_at_price
+                          | round
                         -%}
                         <span class="sk-price__badge">Spar {{ savings_pct }}%</span>
                       {%- endif -%}
@@ -467,8 +494,9 @@
                       {%- if bundle_variant.compare_at_price and bundle_variant.compare_at_price > bundle_variant.price -%}
                         {%- assign bundle_savings_pct = bundle_variant.compare_at_price
                           | minus: bundle_variant.price
-                          | times: 100
+                          | times: 100.0
                           | divided_by: bundle_variant.compare_at_price
+                          | round
                         -%}
                         <span class="sk-price__badge">Spar {{ bundle_savings_pct }}%</span>
                       {%- endif -%}
@@ -754,6 +782,12 @@
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "discount_loud",
+      "label": "Vis rabatten stort, bare ved hovedprisen",
+      "default": false
+    },
     {
       "type": "header",
       "content": "Sertifisering"
