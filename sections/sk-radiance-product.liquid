@@ -5,7 +5,7 @@
 {%- if section.settings.discount_loud -%}
   {%- comment -%} Rabatten vises ett sted (hovedprisen), stort og tydelig. Skjules i tilbudskort og kjøpslinje. {%- endcomment -%}
   <style>
-    .sk-offer-card .sk-price__badge,
+    .sk-offer-card[data-sk-offer-card="single"] .sk-price__badge,
     .sk-radiance-sticky-bottom-bar .sk-price__badge {
       display: none !important;
     }
