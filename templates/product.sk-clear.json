@@ -15,7 +15,7 @@
         "ce_text": "CE-merket",
         "demand_show": false,
         "demand_text": "Stor pågang – disse forsvinner raskt",
-        "honesty_show": true,
+        "honesty_show": false,
         "honesty_heading": "Fastpris — 365 dager i året.",
         "honesty_body": "<p>Ingen rabattkupp. Ingen falske «før»-priser.</p>",
         "discount_loud": true
