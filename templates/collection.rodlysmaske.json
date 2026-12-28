@@ -240,11 +240,28 @@
             "answer": "Det er stort sett det samme. En «infrarød maske» legger vekt på det nær-infrarøde lyset, som når dypere ned i huden enn det røde. De fleste gode maskene har begge deler, og det er kombinasjonen som er best undersøkt."
           }
         },
-        "faq_rlm": {"type": "faq", "settings": {"question": "Hva er en red light mask?", "answer": "Red light mask er det engelske navnet på en rødlysmaske: en LED-maske med rødt og ofte nær-infrarødt lys som du bruker hjemme. Søker du etter en red light mask i Norge, er det disse maskene det gjelder. Radiance Face har rødt lys (630 nm) og nær-infrarødt lys (830 og 1072 nm)."}}, "faq_safe": {
+        "faq_rlm": {
+          "type": "faq",
+          "settings": {
+            "question": "Hva er en red light mask?",
+            "answer": "Red light mask er det engelske navnet på en rødlysmaske: en LED-maske med rødt og ofte nær-infrarødt lys som du bruker hjemme. Søker du etter en red light mask i Norge, er det disse maskene det gjelder. Radiance Face har rødt lys (630 nm) og nær-infrarødt lys (830 og 1072 nm)."
+          }
+        },
+        "faq_safe": {
           "type": "faq",
           "settings": {
             "question": "Er rødlysmaske trygt?",
             "answer": "Rødt lys ser ut til å være trygt på kort sikt, og masken avgir ikke UV-lys. Bruk øyebeskyttelsen som følger med. Snakk med lege først hvis du bruker legemidler som gjør huden lysømfintlig, har rosacea eller er gravid."
+          }
+        },
+        "row_shark": {
+          "type": "compare_row",
+          "settings": {
+            "name": "Shark CryoGlow",
+            "nm": "415, 630 og 830",
+            "mw": "Ikke oppgitt",
+            "price": "4 299 kr",
+            "highlight": false
           }
         }
       },
@@ -258,6 +275,7 @@
         "row_currentbody",
         "row_lumared",
         "row_theraface",
+        "row_shark",
         "note_face",
         "note_set",
         "note_neck",
@@ -273,7 +291,8 @@
         "faq_1",
         "faq_best",
         "faq_2",
-        "faq_ir", "faq_rlm",
+        "faq_ir",
+        "faq_rlm",
         "faq_safe",
         "faq_3",
         "faq_4",
@@ -310,12 +329,12 @@
         "proof_rating_text": "fra [antall] anmeldelser av maskene i nettbutikken vår",
         "proof_icon_color": "#00b67a",
         "compare_heading": "Radiance Face mot de kjente maskene",
-        "compare_text": "<p>Tallene er produsentenes egne, hentet fra produktsidene deres 11. desember 2026. Konkurrentenes priser er ordinære priser hos norske forhandlere eller hos produsenten.</p>",
+        "compare_text": "<p>Oppdatert 28. desember 2026. Tallene er produsentenes egne, hentet fra produktsidene deres i november og desember 2026. Konkurrentenes priser er ordinære priser hos norske forhandlere eller hos produsenten.</p>",
         "compare_col_name": "Maske",
         "compare_col_nm": "Lys (nm)",
         "compare_col_mw": "Lysstyrke (mW/cm²)",
         "compare_col_price": "Pris",
-        "compare_note": "<p><strong>Dette viser tabellen:</strong> Radiance Face er den eneste av disse med 1072 nm, og den rimeligste. LumaRed og TheraFace oppgir sterkere lys, men sterkere er ikke automatisk bedre. Det er dosen, altså lysstyrke ganger tid, som teller. Se alle tolv maskene med fordeler og ulemper i <a href=\"/blogs/nyheter/led-maske-best-i-test\">LED-maske best i test</a>.</p>",
+        "compare_note": "<p><strong>Dette viser tabellen:</strong> Radiance Face er den eneste av disse med 1072 nm, og den rimeligste. LumaRed og TheraFace oppgir sterkere lys, og Shark CryoGlow oppgir ikke lysstyrken i det hele tatt. Men sterkere lys er ikke automatisk bedre. Det er dosen, altså lysstyrke ganger tid, som teller. Se alle tolv maskene med fordeler og ulemper i <a href=\"/blogs/nyheter/led-maske-best-i-test\">LED-maske best i test</a>.</p>",
         "science_heading": "Hva forskningen viser",
         "science_text": "<p>I en randomisert, kontrollert studie med 136 deltakere fikk de som ble behandlet med rødt eller bredspektret lys to ganger i uken, signifikant høyere kollagentetthet og glattere hud etter 30 behandlinger enn kontrollgruppen (Wunsch og Matuschka, 2014). En nyere dobbeltblind studie av en hjemmemaske med rødt og nær-infrarødt lys fant signifikant bedring i kråkeføtter sammenlignet med en maske uten virksomt lys (Park mfl., 2025).</p><p>Mange av studiene er små, og resultatene varierer fra person til person. Felles for dem er jevn bruk over flere uker. Les mer i <a href=\"/blogs/nyheter/rodlysmaske-hva-forskningen-faktisk-har-undersokt\">gjennomgangen vår av forskningen på rødlysmasker</a>.</p>",
         "safety_heading": "Er rødlysmaske trygt?",
