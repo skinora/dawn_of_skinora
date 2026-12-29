@@ -1,11 +1,11 @@
 /* =============================================================
    sk-cart-neck-upsell — hals-tilbudet i handlekurven
    (snippets/sk-cart-neck-upsell.liquid), i skuffen og på /cart.
-   Knappen er .btn--secondary fra buttons.css: kassaknappen er den
-   eneste fylte knappen i kurven.
+   Knappen er .btn--primary fra buttons.css.
    ============================================================= */
 
 .sk-neck-upsell {
+  position: relative;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 80px minmax(0, 1fr);
@@ -13,7 +13,7 @@
   align-items: start;
   width: 100%;
   margin: 0 0 var(--space-4);
-  padding: var(--space-3);
+  padding: var(--space-5) var(--space-3) var(--space-3);
   /* Stiplet: et valgfritt tillegg, ikke noe som alt ligger i kurven. */
   border: 2px dashed var(--ink-400);
   border-radius: var(--radius-panel);
@@ -21,6 +21,22 @@
   color: var(--ink-700);
   font-family: var(--ff-sans);
   text-align: left;
+}
+
+/* Rabatten i prosent, på rammen i øvre høyre hjørne. */
+.sk-neck-upsell__badge {
+  position: absolute;
+  top: 0;
+  right: var(--space-4);
+  transform: translateY(-50%);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-tag);
+  background: var(--accent-green);
+  color: var(--paper-0);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  white-space: nowrap;
 }
 
 .sk-neck-upsell__img {
@@ -91,11 +107,6 @@
   grid-column: 1 / -1;
   width: 100%;
   min-height: 44px;
-}
-
-/* buttons.css gir .btn--secondary en varm hover-flate; her holdes den hvit. */
-.sk-neck-upsell .sk-neck-upsell__btn:hover {
-  background: var(--paper-150);
 }
 
 .sk-neck-upsell .sk-neck-upsell__btn:focus-visible {

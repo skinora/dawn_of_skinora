@@ -59,6 +59,15 @@
       data-neck-product="{{ nu_neck.id }}"
       data-set-variant="{{ nu_set.selected_or_first_available_variant.id }}"
     >
+      {%- if nu_was > nu_extra -%}
+        {%- comment -%} Rundes ned, så merket aldri lover mer enn rabatten er. {%- endcomment -%}
+        <span class="sk-neck-upsell__badge">
+          {{- '' -}}
+          <span aria-hidden="true">−</span><span class="visually-hidden">Spar </span>
+          {{- nu_was | minus: nu_extra | times: 100 | divided_by: nu_was }} %
+          {{- '' -}}
+        </span>
+      {%- endif -%}
       {%- if nu_neck.featured_image -%}
         <img
           class="sk-neck-upsell__img"
@@ -89,7 +98,7 @@
           {%- endif -%}
         </p>
       </div>
-      <button type="button" class="btn btn--secondary btn--sm sk-neck-upsell__btn" data-neck-upsell-add>
+      <button type="button" class="btn btn--primary sk-neck-upsell__btn" data-neck-upsell-add>
         Ja, ta med halsen
       </button>
       <p class="sk-neck-upsell__error" role="alert" data-neck-upsell-error></p>
