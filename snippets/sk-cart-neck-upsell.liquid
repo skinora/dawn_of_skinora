@@ -38,6 +38,12 @@
       assign nu_neck = all_products['skinora-radiance-neck']
       assign nu_set = all_products['skinora-radiance-face-neck-1']
       assign nu_extra = nu_set.price | minus: nu_face.price
+      # Full pris på Neck («Sammenlign med» i Shopify). Uten den vises
+      # «Kjøpt alene» med dagens pris i stedet.
+      assign nu_was = 0
+      if nu_neck.compare_at_price > nu_neck.price
+        assign nu_was = nu_neck.compare_at_price
+      endif
       if nu_set.available and nu_neck.price > 0 and nu_extra > 0
         assign nu_show = true
       endif
@@ -71,7 +77,14 @@
         <p class="sk-neck-upsell__product">Radiance Neck</p>
         <p class="sk-neck-upsell__prices">
           <span class="sk-neck-upsell__extra">+ {{ nu_extra | money_without_trailing_zeros }}</span>
-          {%- if nu_neck.price > nu_extra %}
+          {%- if nu_was > nu_extra %}
+            <s class="sk-neck-upsell__was">
+              {{- '' -}}
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              {{ nu_was | money_without_trailing_zeros -}}
+            </s>
+            <span class="sk-neck-upsell__save">Spar {{ nu_was | minus: nu_extra | money_without_trailing_zeros }}</span>
+          {%- elsif nu_neck.price > nu_extra %}
             <span class="sk-neck-upsell__alone">Kjøpt alene: {{ nu_neck.price | money_without_trailing_zeros }}</span>
           {%- endif -%}
         </p>

@@ -56,15 +56,29 @@
 .sk-neck-upsell__prices {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
   line-height: var(--lh-relaxed);
 }
 
 .sk-neck-upsell__extra {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
   color: var(--ink-900);
+}
+
+.sk-neck-upsell__was {
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+}
+
+.sk-neck-upsell__save {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--accent-green);
+  color: var(--paper-0);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
 }
 
 .sk-neck-upsell__alone {
