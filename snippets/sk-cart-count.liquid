@@ -1,0 +1,15 @@
+{%- comment -%}
+  sk-cart-count — antall masker i kurven, slik kunden ser det
+  ----------------------------------------------------------------------------
+  Settet Face + Neck er én vare i Shopify, men vises som to masker i kurven
+  (snippets/sk-cart-set-rows.liquid). Kurvikonet må telle likt.
+{%- endcomment -%}
+{%- liquid
+  assign cc_count = cart.item_count
+  for cc_item in cart.items
+    if cc_item.product.handle == 'skinora-radiance-face-neck-1'
+      assign cc_count = cc_count | plus: cc_item.quantity
+    endif
+  endfor
+  echo cc_count
+-%}

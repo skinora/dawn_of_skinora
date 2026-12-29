@@ -165,6 +165,11 @@
 
                   <tbody role="rowgroup">
                     {%- for item in cart.items -%}
+                      {%- capture set_rows -%}{%- render 'sk-cart-set-rows', item: item, context: 'drawer' -%}{%- endcapture -%}
+                      {%- if set_rows != blank -%}
+                        {{ set_rows }}
+                        {%- continue -%}
+                      {%- endif -%}
                       <tr
                         id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                         class="cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"

@@ -132,3 +132,43 @@
     width: auto;
   }
 }
+
+/* Settet Face + Neck vist som to masker (snippets/sk-cart-set-rows.liquid) */
+.sk-set-row__save {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-xs);
+}
+
+.sk-set-row__qty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink-700);
+}
+
+.sk-set-row__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.sk-set-row__remove:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 2px;
+}
+
+.sk-set-row__remove .svg-wrapper {
+  width: 20px;
+  height: 20px;
+}

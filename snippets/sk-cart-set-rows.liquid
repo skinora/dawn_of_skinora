@@ -1,0 +1,126 @@
+{%- comment -%}
+  sk-cart-set-rows — settet Face + Neck vist som to masker i kurven
+  ----------------------------------------------------------------------------
+  Kurven inneholder ÉN linje (Shopify-bundlen), for det er den som gir
+  settprisen. Kunden ser to: Radiance Face og Radiance Neck, hver med sin
+  pris. Face står til sin vanlige pris, Neck får resten, så de to alltid
+  summerer til linjens faktiske beløp, også med rabattkode.
+
+  Søppelbøtta på én av dem bytter settet mot den andre masken
+  (assets/sk-cart-neck-upsell.js).
+
+  Skriver ut ingenting hvis varen ikke er settet eller et av produktene
+  mangler. Kalleren viser da den vanlige linjen.
+
+  Parametre:
+    item    : varelinjen
+    context : 'drawer' | 'cart'
+{%- endcomment -%}
+{%- if item.product.handle == 'skinora-radiance-face-neck-1' -%}
+  {%- liquid
+    assign sr_face = all_products['skinora-radiance-face']
+    assign sr_neck = all_products['skinora-radiance-neck']
+    assign sr_n = item.index | plus: 1
+  -%}
+  {%- if sr_face.price > 0 and sr_neck.price > 0 and item.variant.price > sr_face.price -%}
+    {%- liquid
+      assign sr_face_price = item.final_line_price | times: sr_face.price | divided_by: item.variant.price
+      assign sr_neck_price = item.final_line_price | minus: sr_face_price
+      assign sr_parts = 'face,neck' | split: ','
+    -%}
+    {%- for sr_part in sr_parts -%}
+      {%- liquid
+        if sr_part == 'face'
+          assign sr_p = sr_face
+          assign sr_keep = sr_neck
+          assign sr_price = sr_face_price
+        else
+          assign sr_p = sr_neck
+          assign sr_keep = sr_face
+          assign sr_price = sr_neck_price
+        endif
+        assign sr_was = sr_p.price
+        if sr_p.compare_at_price > sr_was
+          assign sr_was = sr_p.compare_at_price
+        endif
+        assign sr_was = sr_was | times: item.quantity
+      -%}
+      {%- capture sr_total -%}
+        <div class="cart-item__price-wrapper">
+          {%- if sr_was > sr_price -%}
+            <s class="sk-cart-campaign__line-was">
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              {{- sr_was | money_without_trailing_zeros -}}
+            </s>
+          {%- endif -%}
+          <span class="price price--end">{{ sr_price | money }}</span>
+        </div>
+      {%- endcapture -%}
+      <tr
+        class="cart-item sk-set-row"
+        id="{% if context == 'cart' %}CartItem-{% else %}CartDrawer-Item-{% endif %}{{ sr_n }}{% if sr_part == 'neck' %}-neck{% endif %}"
+        {% if context != 'cart' %}role="row"{% endif %}
+        data-set-row="{{ sr_part }}"
+      >
+        <td class="cart-item__media" {% if context != 'cart' %}role="cell" headers="CartDrawer-ColumnProductImage"{% endif %}>
+          {%- if sr_p.featured_image -%}
+            <img
+              class="cart-item__image"
+              src="{{ sr_p.featured_image | image_url: width: 300 }}"
+              alt="{{ sr_p.featured_image.alt | escape }}"
+              loading="lazy"
+              width="150"
+              height="{{ 150 | divided_by: sr_p.featured_image.aspect_ratio | ceil }}"
+            >
+          {%- endif -%}
+        </td>
+        <td class="cart-item__details" {% if context != 'cart' %}role="cell" headers="CartDrawer-ColumnProduct"{% endif %}>
+          <a href="{{ sr_p.url }}" class="cart-item__name h4 break">{{ sr_p.title | escape }}</a>
+          {%- if sr_was > sr_price -%}
+            <span class="sk-neck-upsell__save sk-set-row__save">Spar {{ sr_was | minus: sr_price | money_without_trailing_zeros }}</span>
+          {%- endif -%}
+          {%- if sr_part == 'neck' and item.line_level_discount_allocations.size > 0 -%}
+            <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
+              {%- for discount in item.line_level_discount_allocations -%}
+                <li class="discounts__discount">
+                  {{- 'icon-discount.svg' | inline_asset_content -}}
+                  {{ discount.discount_application.title | escape }}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </td>
+        <td class="cart-item__totals right{% if context == 'cart' %} medium-hide large-up-hide{% endif %}" {% if context != 'cart' %}role="cell" headers="CartDrawer-ColumnTotal"{% endif %}>
+          {{ sr_total }}
+        </td>
+        <td class="cart-item__quantity" {% if context != 'cart' %}role="cell" headers="CartDrawer-ColumnQuantity"{% endif %}>
+          {%- comment -%}
+            Kurvskjemaet sender updates[] i linjerekkefølge til kassen. Settet er
+            én linje og må derfor ha nøyaktig ETT felt, ellers forskyves
+            antallene på varene etter det.
+          {%- endcomment -%}
+          {%- if sr_part == 'face' -%}
+            <input type="hidden" name="updates[]" value="{{ item.quantity }}">
+          {%- endif -%}
+          <div class="sk-set-row__qty">
+            <span>Antall: {{ item.quantity }}</span>
+            <button
+              type="button"
+              class="sk-set-row__remove"
+              aria-label="{{ 'sections.cart.remove_title' | t: title: sr_p.title | escape }}"
+              data-set-remove="{{ context }}"
+              data-set-variant="{{ item.variant.id }}"
+              data-keep-variant="{{ sr_keep.selected_or_first_available_variant.id }}"
+            >
+              <span class="svg-wrapper">{{- 'icon-remove.svg' | inline_asset_content -}}</span>
+            </button>
+          </div>
+          <p class="sk-neck-upsell__error" role="alert" data-neck-upsell-error></p>
+        </td>
+        {%- if context == 'cart' -%}
+          <td class="cart-item__totals right small-hide">{{ sr_total }}</td>
+        {%- endif -%}
+      </tr>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}

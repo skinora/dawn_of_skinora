@@ -77,6 +77,11 @@
 
               <tbody>
                 {%- for item in cart.items -%}
+                  {%- capture set_rows -%}{%- render 'sk-cart-set-rows', item: item, context: 'cart' -%}{%- endcapture -%}
+                  {%- if set_rows != blank -%}
+                    {{ set_rows }}
+                    {%- continue -%}
+                  {%- endif -%}
                   <tr class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
                     <td class="cart-item__media">
                       {% if item.image %}

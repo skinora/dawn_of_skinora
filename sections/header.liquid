@@ -115,14 +115,14 @@
           href="{{ routes.cart_url }}"
           class="header__icon header__icon--cart link focus-inset"
           id="cart-icon-bubble"
-          aria-label="{{ 'sections.cart.title' | t }} ({{ cart.item_count }})"
+          aria-label="{{ 'sections.cart.title' | t }} ({% render 'sk-cart-count' %})"
         >
           <span class="svg-wrapper{% if cart == empty %} cart-empty{% endif %}">
             {{ 'icon-cart-empty.svg' | inline_asset_content }}
           </span>
           {% if cart != empty %}
             <div class="cart-count-bubble">
-              <span aria-hidden="true">{{ cart.item_count }}</span>
+              <span aria-hidden="true">{% render 'sk-cart-count' %}</span>
             </div>
           {% endif %}
         </a>
