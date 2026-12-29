@@ -119,6 +119,7 @@
     "cart_type": "drawer",
     "show_vendor": false,
     "show_cart_note": false,
+    "cart_neck_upsell": true,
     "cart_drawer_collection": "",
     "kampanje_aktiv": true,
     "kampanje_sluttdato_iso": "2026-11-30",

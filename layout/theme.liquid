@@ -132,6 +132,15 @@
       {{ 'sk-bw-ladder.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
+    {%- comment -%}
+      Hals-tilbudet i handlekurven (snippets/sk-cart-neck-upsell.liquid), i
+      skuffen og på /cart. Her og ikke i snippeten, av samme grunn som over.
+    {%- endcomment -%}
+    {%- if settings.cart_neck_upsell -%}
+      {{ 'sk-cart-neck-upsell.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'sk-cart-neck-upsell.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
     {%- comment -%} TARA-nominasjonsmerket – lastes kun når det er på og bildet er satt {%- endcomment -%}
     {%- if settings.tara_badge_enabled and settings.tara_badge_image != blank -%}
       {{ 'tara-badge.css' | asset_url | stylesheet_tag }}

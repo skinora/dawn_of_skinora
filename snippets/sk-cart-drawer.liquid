@@ -533,6 +533,7 @@
                     {%- endfor -%}
                   </tbody>
                 </table>
+                {% render 'sk-cart-neck-upsell', context: 'drawer' %}
                 {% render 'cart-reassurance', context: 'drawer', part: 'shipping_line' %}
               </div>
             {%- endif -%}

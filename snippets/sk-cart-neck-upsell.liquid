@@ -1,0 +1,85 @@
+{%- comment -%}
+  sk-cart-neck-upsell — hals-tilbudet i handlekurven
+  ----------------------------------------------------------------------------
+  Ligger Radiance Face i kurven, tilbys settet Face + Neck: knappen bytter én
+  Face mot ett sett (assets/sk-cart-neck-upsell.js). Settet er en Shopify-
+  bundle, så prisen er den kunden faktisk betaler, uten rabattkode.
+
+  Vises bare når alt dette stemmer:
+    – bryteren «Vis hals-tilbud i kurven» er på (Temainnstillinger → Handlekurv)
+    – Face ligger i kurven, og verken Neck eller settet gjør det
+    – settet er på lager, og koster mer enn Face alene
+
+  Prisene regnes ut fra produktene i Shopify. Skriv aldri et tall her.
+
+  Betinget i Liquid, aldri skjult med CSS: skuffen og /cart rendres på nytt på
+  serveren ved hver kurvendring, så tilbudet følger kurven av seg selv.
+
+  Parametre:
+    context : 'drawer' (standard) | 'cart'
+{%- endcomment -%}
+{%- if settings.cart_neck_upsell and cart.item_count > 0 -%}
+  {%- liquid
+    assign nu_context = context | default: 'drawer'
+    assign nu_face = null
+    assign nu_blocked = false
+
+    for nu_item in cart.items
+      case nu_item.product.handle
+        when 'skinora-radiance-face'
+          assign nu_face = nu_item.product
+        when 'skinora-radiance-neck', 'skinora-radiance-face-neck-1'
+          assign nu_blocked = true
+      endcase
+    endfor
+
+    assign nu_show = false
+    if nu_face and nu_blocked == false
+      assign nu_neck = all_products['skinora-radiance-neck']
+      assign nu_set = all_products['skinora-radiance-face-neck-1']
+      assign nu_extra = nu_set.price | minus: nu_face.price
+      if nu_set.available and nu_neck.price > 0 and nu_extra > 0
+        assign nu_show = true
+      endif
+    endif
+  -%}
+  {%- if nu_show -%}
+    <div
+      class="sk-neck-upsell sk-neck-upsell--{{ nu_context }}"
+      role="group"
+      aria-labelledby="NeckUpsellTitle-{{ nu_context }}"
+      data-neck-upsell="{{ nu_context }}"
+      data-face-product="{{ nu_face.id }}"
+      data-neck-product="{{ nu_neck.id }}"
+      data-set-variant="{{ nu_set.selected_or_first_available_variant.id }}"
+    >
+      {%- if nu_neck.featured_image -%}
+        <img
+          class="sk-neck-upsell__img"
+          src="{{ nu_neck.featured_image | image_url: width: 240 }}"
+          alt=""
+          width="80"
+          height="{{ 80 | divided_by: nu_neck.featured_image.aspect_ratio | ceil }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+      <div class="sk-neck-upsell__body">
+        <p class="sk-neck-upsell__title" id="NeckUpsellTitle-{{ nu_context }}">
+          Halsen glemmer vi. Helt til vi ser den på bilder.
+        </p>
+        <p class="sk-neck-upsell__sub">Ta den med i rutinen fra første kveld.</p>
+        <p class="sk-neck-upsell__product">Radiance Neck</p>
+        <p class="sk-neck-upsell__prices">
+          <span class="sk-neck-upsell__extra">+ {{ nu_extra | money_without_trailing_zeros }}</span>
+          {%- if nu_neck.price > nu_extra %}
+            <span class="sk-neck-upsell__alone">Kjøpt alene: {{ nu_neck.price | money_without_trailing_zeros }}</span>
+          {%- endif -%}
+        </p>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm sk-neck-upsell__btn" data-neck-upsell-add>
+        Ja, ta med halsen
+      </button>
+      <p class="sk-neck-upsell__error" role="alert" data-neck-upsell-error></p>
+    </div>
+  {%- endif -%}
+{%- endif -%}

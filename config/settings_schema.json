@@ -1447,6 +1447,13 @@
         "default": false
       },
       {
+        "type": "checkbox",
+        "id": "cart_neck_upsell",
+        "label": "Vis hals-tilbud i kurven",
+        "info": "Tilbyr Radiance Neck når bare Radiance Face ligger i kurven. Prisene hentes fra produktene.",
+        "default": false
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.cart.settings.cart_drawer.header"
       },
