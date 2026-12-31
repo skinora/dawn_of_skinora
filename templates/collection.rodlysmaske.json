@@ -223,7 +223,7 @@
           "type": "choice",
           "settings": {
             "title": "2. Krev oppgitt lysstyrke.",
-            "text": "Antall lysdioder sier lite om hvor mye lys som når huden. Se etter lysstyrken i mW/cm² og anbefalt behandlingstid, som til sammen gir dosen. Fem av de tolv maskene i sammenligningen vår oppgir ikke lysstyrken i det hele tatt. Radiance Face gir opptil 37 mW/cm² når masken ligger mot huden."
+            "text": "Antall lysdioder sier lite om hvor mye lys som når huden. Se etter lysstyrken i mW/cm² og anbefalt behandlingstid, som til sammen gir dosen. Fem av de tolv maskene i sammenligningen vår oppgir ikke lysstyrken i det hele tatt. Radiance Face gir opptil 37 mW/cm² når masken ligger mot huden, målt over hele ansiktet og ikke i ett punkt."
           }
         },
         "faq_best": {

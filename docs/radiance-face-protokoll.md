@@ -48,7 +48,7 @@ Regel: **830 som base hver økt, 1072 som 1–2 dybde-økter i uka fra uke 3.**
 - Rådfør lege ved lysfølsomme medisiner eller kroniske øyesykdommer. Bruk øyebeskyttelsen.
 - Veiledning, ikke medisinsk råd. 30 dagers åpent kjøp.
 
-**Tillitsanker:** 630 + 830 + 1072 nm · opptil 37 mW/cm² målt ved hudkontakt (UPRtek) · 114 LED-punkter.
+**Tillitsanker:** 630 + 830 + 1072 nm · opptil 37 mW/cm² målt over hele ansiktet ved hudkontakt, ikke i ett punkt (UPRtek) · 114 LED-punkter.
 
 ---
 

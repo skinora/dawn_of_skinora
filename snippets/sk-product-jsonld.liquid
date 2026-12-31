@@ -15,6 +15,8 @@
   # Irradians = testverdi konvertert W/m² → mW/cm² (÷10), single output / masken alene på full effekt.
   # NB: legg til instrument + testdato i sk_irr_method før dette går til PROD (målt-påstand krever rapport).
   assign sk_specs = false
+  # Hvor irradiansen er maalt. Standard er hudkontakt; Radiance Face er maalt over hele ansiktsflaten, ikke i ett punkt.
+  assign sk_irr_scope = 'Measured at skin contact'
   assign sk_bundle = false
   assign sk_irr_method = 'Method: UPRtek MK350 spectroradiometer, January 2026. Report available on request.'
   case product.handle
@@ -23,6 +25,7 @@
       assign sk_wavelengths = '630 nm, 830 nm, 1072 nm'
       assign sk_irr_mw = '37'
       assign sk_irr_w = '372'
+      assign sk_irr_scope = 'Measured at skin contact across the whole face area of the mask, not at a single point'
       assign sk_led = '114'
     when 'skinora-radiance-neck'
       assign sk_specs = true
@@ -46,7 +49,7 @@
       assign sk_irr_w = '370'
       assign sk_led = '114 (Face), 118 (Neck)'
   endcase
-  assign sk_irr_desc = 'Measured at skin contact; equivalent to ' | append: sk_irr_w | append: ' W/m². ' | append: sk_irr_method
+  assign sk_irr_desc = sk_irr_scope | append: '; equivalent to ' | append: sk_irr_w | append: ' W/m². ' | append: sk_irr_method
 -%}
 <script type="application/ld+json">
   {
